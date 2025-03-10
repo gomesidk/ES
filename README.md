@@ -92,8 +92,8 @@ Take a look at the following links to learn some techniques:
 
 ## 🟢 User Story 1: View Carbon Footprint
 
-**As** a sustainable user,
-**I want** to view my carbon footprint,
+**As** a sustainable user,  
+**I want** to view my carbon footprint,  
 **So that** I can improve my lifestyle as a sustainable user.
 
 ### Mockup
@@ -115,8 +115,8 @@ Take a look at the following links to learn some techniques:
 
 ## 🟢 User Story 2: Log Daily Activities
 
-**As** a user,
-**I want** to log my daily activities,
+**As** a user,  
+**I want** to log my daily activities,  
 **So that** I can keep track of how they impact my carbon footprint.
 
 ### Value and Effort
@@ -127,9 +127,11 @@ Take a look at the following links to learn some techniques:
 
 ## 🟢 User Story 3: Calculate Journey Footprint
 
-**As** a user,
-**I want** to enter my starting location, destination and mode of transportation,
-**So that**  I can easily calculate the carbon footprint of my journey.
+**As** a user,  
+**I want** to enter my starting location, destination, and mode of transportation,  
+**So that** I can easily calculate the carbon footprint of my journey.
+
+### Value and Effort
 
 ### Value and Effort
 - **Value (MoSCoW):** Should-have  
@@ -137,7 +139,7 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 4:Receive Quizzes for Accurate Tracking
+## 🟢 User Story 4: Receive Quizzes for Accurate Tracking
 
 **As** a user,  
 **I want** to receive weekly/daily quizzes,  
