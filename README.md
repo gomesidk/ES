@@ -33,11 +33,11 @@ Please contact us!
 
 Thank you!
 
-* team member name and email
-* team member name and email
-* team member name and email
-* team member name and email
-* team member name and email
+* Ana Figueiredo Alves- up202306248@up.pt
+* Carolina Lima Roque- up202305062@up.pt
+* João Marques Gomes- up@up.pt
+* Luís André Pinho Pinhal Moreira da Silva - up202304347@up.pt
+* Gonçalo da Cruz Martins- up202306967@up.pt
 
 ---
 ## Business Modelling
@@ -89,6 +89,102 @@ Take a look at the following links to learn some techniques:
 ## Requirements
 
 ### User Stories
+
+## 🟢 User Story 1: View Carbon Footprint
+
+**As** a sustainable user,
+**I want** to view my carbon footprint,
+**So that** I can improve my lifestyle as a sustainable user.
+
+### Mockup
+
+![Mockup Inicial](Mockup_pag_inicial.png)
+
+### Acceptance Tests
+
+**Given** that the user is authenticated and accesses the application's main page,
+**When** the page is fully loaded,
+**Then** the user's current carbon footprint should be displayed clearly in the main page.
+
+### Value and Effort:
+- **Value (MoSCoW)**: Must-have
+- **Effort (Fibonnacci)**: 7
+
+---
+
+
+## 🟢 User Story 2: Log Daily Activities
+
+**As** a user,
+**I want** to log my daily activities,
+**So that** I can keep track of how they impact my carbon footprint.
+
+### Value and Effort
+- **Value (MoSCoW):** Must-have  
+- **Effort (Fibonacci):** 5
+
+---
+
+## 🟢 User Story 3: Calculate Journey Footprint
+
+**As** a user,
+**I want** to enter my starting location, destination and mode of transportation,
+**So that**  I can easily calculate the carbon footprint of my journey.
+
+### Value and Effort
+- **Value (MoSCoW):** Should-have  
+- **Effort (Fibonacci):** 8
+
+---
+
+## 🟢 User Story 4:Receive Quizzes for Accurate Tracking
+
+**As** a user,  
+**I want** to receive weekly/daily quizzes,  
+**So that** the app can more accurately recalculate my carbon footprint and remind me to submit my daily activities.
+
+### Value and Effort
+- **Value (MoSCoW):** Should-have  
+- **Effort (Fibonacci):** 5
+
+---
+
+## 🟢 User Story 5: Get Suggestions for Improvement
+
+**As** a user,  
+**I want** to receive suggestions on my daily activities,  
+**So that** I can improve my carbon footprint.
+
+### Value and Effort
+- **Value (MoSCoW):** Could-have  
+- **Effort (Fibonacci):** 3
+
+---
+
+## 🟢 User Story 6: Compare with Other Users
+
+**As** a user,  
+**I want** to see the carbon footprint of other users,  
+**So that** I can compare my performance relative to others.
+
+### Value and Effort
+- **Value (MoSCoW):** Could-have  
+- **Effort (Fibonacci):** 5
+
+---
+
+## 🟢 User Story 7: Earn Rewards for Sustainability
+
+**As** a user,  
+**I want** to earn rewards for reducing my carbon footprint,  
+**So that** I feel motivated to adopt sustainable habits.
+
+### Value and Effort
+- **Value (MoSCoW):** Could-have  
+- **Effort (Fibonacci):** 8
+
+---
+
 <!-- 
 In this section, you should describe all kinds of requirements for your module: functional and non-functional requirements.
 
