@@ -35,7 +35,7 @@ Thank you!
 
 * Ana Figueiredo Alves- up202306248@up.pt
 * Carolina Lima Roque- up202305062@up.pt
-* João Marques Gomes- up@up.pt
+* João Marques Gomes- up202306716@up.pt
 * Luís André Pinho Pinhal Moreira da Silva - up202304347@up.pt
 * Gonçalo da Cruz Martins- up202306967@up.pt
 
@@ -296,6 +296,8 @@ You can find below information and references related with the project managemen
 -->
 
 ### Sprint 0
+
+![image](https://github.com/user-attachments/assets/b4276d94-22aa-4ed9-bf83-3765cfc6cbd0)
 
 ### Sprint 1
 
