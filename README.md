@@ -65,6 +65,40 @@ To learn more about how to write a good product vision, please see:
 
 
 ### Features and Assumptions
+
+
+#### High-Level Features
+
+* Automatic Movement Detection & Transportation Confirmation: The app detects when the user has traveled and sends a notification asking which mode of transport was used.
+ 
+* Carbon Footprint Tracking & Calculation: Measures the user’s carbon footprint based on transportation choices and participation in sustainable events.
+  
+
+* Daily Sustainability Quiz: Users receive a daily quiz with sustainability-related questions.
+
+
+* Sustainable Events & Registration:  Users can browse and register for events such as beach cleanups, tree planting, and eco-workshops. Event details include title, description, location, date, and available spots.
+
+* Points and Rewards System: Users earn points exclusively by participating in sustainable events. Every three months, the user with the highest score wins a reward.
+
+* Ranking System: Users can compare their carbon footprint and event participation with others. The ranking system updates periodically based on the number of events attended.
+
+* Push Notifications reminders: The app sends notifications to remind users to complete the daily quiz. Notifications also remind users to log their transportation choices when movement is detected, helping them track their carbon footprint.
+
+
+#### Assumptions and Dependencies
+
+* The app relies on Firebase for backend services, including authentication, database management, and notifications.
+* Internet connectivity is required for event registration, ranking updates, and data synchronization.
+* Google Maps API is integrated for event location display and validation of user travel routes.
+* Google Activity Recognition API is used to detect movement and transportation modes.
+* Carbon Interface API is used to calculate the carbon footprint of transportation choices.
+* Event Verification System: Organizers may confirm attendance to prevent fraudulent point accumulation.
+* Users are expected to manually confirm their transportation mode for accurate tracking.
+
+
+
+
 <!-- 
 Indicate an  initial/tentative list of high-level features - high-level capabilities or desired services of the system that are necessary to deliver benefits to the users.
  - Feature XPTO - a few words to briefly describe the feature
