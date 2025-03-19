@@ -64,39 +64,38 @@ To learn more about how to write a good product vision, please see:
 -->
 
 
-### Features and Assumptions
-
+### Features and Assumptionszz
 
 #### High-Level Features
-
-* Automatic Movement Detection & Transportation Confirmation: The app detects when the user has traveled and sends a notification asking which mode of transport was used.
- 
-* Carbon Footprint Tracking & Calculation: Measures the user’s carbon footprint based on transportation choices and participation in sustainable events.
   
+  * Automatic Movement Detection & Transportation Reminder: The app detects when the user is moving and sends a notification asking if they are traveling and by which mode of transport. This feature is meant to remind users to log their transportation in the app for carbon footprint tracking.
 
-* Daily Sustainability Quiz: Users receive a daily quiz with sustainability-related questions.
+  * Carbon Footprint Tracking: The app calculates the user’s carbon footprint based on the transportation methods they log.
 
+  * Daily Sustainability Quiz: Users receive a daily quiz with sustainability-related questions to increase awareness. Notifications remind users to complete the quiz.
 
-* Sustainable Events & Registration:  Users can browse and register for events such as beach cleanups, tree planting, and eco-workshops. Event details include title, description, location, date, and available spots.
+  * Sustainable Events and Registration: Users can browse and register for events such as beach cleanups, tree planting, and eco-friendly workshops.
 
-* Points and Rewards System: Users earn points exclusively by participating in sustainable events. Every three months, the user with the highest score wins a reward.
+  * Points and Rewards System: Users earn points exclusively by participating in sustainable events. At the end of each three-month period, the user with the highest score receives a reward.
 
-* Ranking System: Users can compare their carbon footprint and event participation with others. The ranking system updates periodically based on the number of events attended.
-
-* Push Notifications reminders: The app sends notifications to remind users to complete the daily quiz. Notifications also remind users to log their transportation choices when movement is detected, helping them track their carbon footprint.
+  * Ranking System: Users can compare their carbon footprint and event participation with others. The ranking system updates periodically based on the number of events attended.
 
 
 #### Assumptions and Dependencies
 
-* The app relies on Firebase for backend services, including authentication, database management, and notifications.
-* Internet connectivity is required for event registration, ranking updates, and data synchronization.
-* Google Maps API is integrated for event location display and validation of user travel routes.
-* Google Activity Recognition API is used to detect movement and transportation modes.
-* Carbon Interface API is used to calculate the carbon footprint of transportation choices.
-* Event Verification System: Organizers may confirm attendance to prevent fraudulent point accumulation.
-* Users are expected to manually confirm their transportation mode for accurate tracking.
+  * The app relies on Firebase for backend services, including authentication, database management, and notifications.
 
+  * Internet connectivity is required for event registration, ranking updates, and data synchronization.
 
+  * Google Maps API is integrated for event location display and validation of user travel routes.
+
+  * Google Activity Recognition API are used to detect movement and transportation modes.
+
+  * Carbon Interface API is used to calculate the carbon footprint of transportation choices.
+
+  * Event Verification System: Organizers may confirm attendance to prevent fraudulent point accumulation.
+
+  * Users are expected to manually confirm their transportation mode for accurate tracking.
 
 
 <!-- 
@@ -332,11 +331,6 @@ You can find below information and references related with the project managemen
 ![image](https://github.com/user-attachments/assets/b4276d94-22aa-4ed9-bf83-3765cfc6cbd0)
 
 ### Sprint 1
-
-![image](https://github.com/user-attachments/assets/b8751c0e-42d5-43cb-917a-3a839f5aeca3)
-![image](https://github.com/user-attachments/assets/7bcbd53a-6166-4aa3-a44b-a098deddf45b)
-![image](https://github.com/user-attachments/assets/4e809ef3-d93b-4c8d-8930-f43cb862d78e)
-
 
 ### Sprint 2
 
