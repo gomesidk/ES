@@ -117,15 +117,13 @@ Take a look at the following links to learn some techniques:
 * [Top 7 Killer Elevator Pitch Examples, by toggl.com](https://blog.toggl.com/elevator-pitch-examples/)
 -->
 
-## Requirements
-
 ### User Stories
 
 ## 🟢 User Story 1: View Carbon Footprint
 
 **As** a sustainable user,  
 **I want** to view my carbon footprint,  
-**So that** I can improve my lifestyle as a sustainable user.
+**So that** I can track my environmental impact and make improvements.
 
 ### Mockup
 
@@ -144,11 +142,11 @@ Take a look at the following links to learn some techniques:
 ---
 
 
-## 🟢 User Story 2: Log Daily Activities
+## 🟢 User Story 2: Automatic Journey Detection & Carbon Footprint Calculation
 
 **As** a user,  
-**I want** to log my daily activities,  
-**So that** I can keep track of how they impact my carbon footprint.
+**I want** the application to automatically detect my travels and notify me, 
+**So that**  I can confirm journey details (distance, mode of transport) and calculate my carbon footprint.
 
 
 ### Value and Effort
@@ -157,11 +155,11 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 3: Calculate Journey Footprint
+## 🟢 User Story 3: Log Daily Activities in the Format of Quizzes
 
 **As** a user,  
-**I want** to enter my starting location, destination, and mode of transportation,  
-**So that** I can easily calculate the carbon footprint of my journey.
+**I want** I want to log my daily activities through a simple quiz,
+**So that** I can track their impact and help the app recalculate my carbon footprint more accurately.
 
 ### Value and Effort
 
@@ -171,11 +169,11 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 4: Receive Quizzes for Accurate Tracking
+## 🟢 User Story 4: Sustainable Events
 
-**As** a user,  
-**I want** to receive weekly/daily quizzes,  
-**So that** the app can more accurately recalculate my carbon footprint and remind me to submit my daily activities.
+**As** a sustainable user from the University of Porto,
+**I want** to discover sustainable events in the Porto region,
+**So that** I can take meaningful actions to help the environment and reduce my carbon footprint.
 
 ### Value and Effort
 - **Value (MoSCoW):** Should-have  
@@ -183,39 +181,40 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 5: Get Suggestions for Improvement
+
+## 🟢 User Story 5: Compare with Other Users
 
 **As** a user,  
-**I want** to receive suggestions on my daily activities,  
-**So that** I can improve my carbon footprint.
+**I want** to see a leaderboard ranking users based on their carbon footprint, 
+**So that** I can compare my performance with others and improve my sustainable habits.
 
 ### Value and Effort
-- **Value (MoSCoW):** Could-have  
-- **Effort (Fibonacci):** 3
-
----
-
-## 🟢 User Story 6: Compare with Other Users
-
-**As** a user,  
-**I want** to see the carbon footprint of other users,  
-**So that** I can compare my performance relative to others.
-
-### Value and Effort
-- **Value (MoSCoW):** Could-have  
+- **Value (MoSCoW):** Should-have  
 - **Effort (Fibonacci):** 5
 
 ---
 
-## 🟢 User Story 7: Earn Rewards for Sustainability
+## 🟢 User Story 6: Earn Rewards for Sustainability
 
 **As** a user,  
-**I want** to earn rewards for reducing my carbon footprint,  
-**So that** I feel motivated to adopt sustainable habits.
+**I want** to earn points for participating in sustainable events,
+**So that** I can redeem them for rewards like tickets to local events and stay motivated to engage in more sustainable initiatives.
+
+### Value and Effort
+- **Value (MoSCoW):** Should-have  
+- **Effort (Fibonacci):** 8
+
+---
+
+## 🟢 User Story 7: Get Personalized Sustainability Tips
+
+**As** a user,  
+**I want** receive personalized tips for living more sustainably, 
+**So that** I can make small, practical changes in my daily life to reduce my carbon footprint.
 
 ### Value and Effort
 - **Value (MoSCoW):** Could-have  
-- **Effort (Fibonacci):** 8
+- **Effort (Fibonacci):** 4
 
 ---
 
