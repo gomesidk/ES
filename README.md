@@ -64,7 +64,7 @@ To learn more about how to write a good product vision, please see:
 -->
 
 
-### Features and Assumptionszz
+### Features and Assumptions
 
 #### High-Level Features
   
@@ -149,6 +149,7 @@ Take a look at the following links to learn some techniques:
 **As** a user,  
 **I want** to log my daily activities,  
 **So that** I can keep track of how they impact my carbon footprint.
+
 
 ### Value and Effort
 - **Value (MoSCoW):** Must-have  
