@@ -149,6 +149,12 @@ Take a look at the following links to learn some techniques:
 **So that**  I can confirm journey details (distance, mode of transport) and calculate my carbon footprint.
 
 
+### Acceptance Tests
+
+**Given** that the user is authenticated and has the journey detection feature enabled,
+**When** the user completes a journey,
+**Then** the application should automatically detect the journey, notify the user with the details (distance and mode of transport), and calculate the carbon footprint for that journey, allowing the user to confirm the details.
+
 ### Value and Effort
 - **Value (MoSCoW):** Must-have  
 - **Effort (Fibonacci):** 5
@@ -160,6 +166,13 @@ Take a look at the following links to learn some techniques:
 **As** a user,  
 **I want** I want to log my daily activities through a simple quiz,
 **So that** I can track their impact and help the app recalculate my carbon footprint more accurately.
+
+
+### Acceptance Tests
+
+**Given** that the user is authenticated and accesses the daily activity logging feature,
+**When** the user starts the quiz to log their daily activities,
+**Then** the user should be presented with a series of questions in a simple quiz format, allowing them to log their activities for the day.
 
 ### Value and Effort
 
@@ -175,6 +188,14 @@ Take a look at the following links to learn some techniques:
 **I want** to discover sustainable events in the Porto region,
 **So that** I can take meaningful actions to help the environment and reduce my carbon footprint.
 
+
+### Acceptance Tests
+
+**Given** that the user is in the Porto region,
+**When** the user views sustainable events,
+**Then** the application should display a list of upcoming events with details (date, location, description).
+
+
 ### Value and Effort
 - **Value (MoSCoW):** Should-have  
 - **Effort (Fibonacci):** 5
@@ -188,6 +209,15 @@ Take a look at the following links to learn some techniques:
 **I want** to see a leaderboard ranking users based on their carbon footprint, 
 **So that** I can compare my performance with others and improve my sustainable habits.
 
+
+### Acceptance Tests
+
+**Given** that the user is authenticated,
+**When** the user accesses the leaderboard,
+**Then** the application should display a ranking of users based on their carbon footprint and the user should be able to see their position relative to others.
+
+
+
 ### Value and Effort
 - **Value (MoSCoW):** Should-have  
 - **Effort (Fibonacci):** 5
@@ -200,6 +230,13 @@ Take a look at the following links to learn some techniques:
 **I want** to earn points for participating in sustainable events,
 **So that** I can redeem them for rewards like tickets to local events and stay motivated to engage in more sustainable initiatives.
 
+
+### Acceptance Tests
+
+**Given** that the user participates in a sustainable event,
+**When** the user completes the event,
+**Then** the application should award the user points and the user should be able to view their total points and redeem them for rewards, such as tickets to local events.
+
 ### Value and Effort
 - **Value (MoSCoW):** Should-have  
 - **Effort (Fibonacci):** 8
@@ -211,6 +248,13 @@ Take a look at the following links to learn some techniques:
 **As** a user,  
 **I want** receive personalized tips for living more sustainably, 
 **So that** I can make small, practical changes in my daily life to reduce my carbon footprint.
+
+
+### Acceptance Tests
+
+**Given** that the user is authenticated and has provided relevant preferences,
+**When** the user accesses the sustainability tips section,
+**Then** the application should display personalized tips based on the user's preferences and activities and the user should be able to view and follow the suggestions to improve their sustainability habits.
 
 ### Value and Effort
 - **Value (MoSCoW):** Could-have  
