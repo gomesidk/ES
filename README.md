@@ -329,7 +329,9 @@ Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic
 
 ![DeploymentView](https://user-images.githubusercontent.com/9655877/160592491-20e85af9-0758-4e1e-a704-0db1be3ee65d.png)
 -->
-![alt text](Physical_diagram.drawio.png)
+
+![Physical Diagram](Physical_diagram.drawio.png)
+
 
 ### Vertical prototype
 <!--
@@ -363,8 +365,6 @@ You can find below information and references related with the project managemen
 -->
 
 ### Sprint 0
-
-![image](https://github.com/user-attachments/assets/b4276d94-22aa-4ed9-bf83-3765cfc6cbd0)
 
 ### Sprint 1
 
