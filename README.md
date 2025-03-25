@@ -294,7 +294,7 @@ At the end, it is good to add a rough indication of the value of the user story 
 
 <!-- 
 To better understand the context of the software system, it is useful to have a simple UML class diagram with all and only the key concepts (names, attributes) and relationships involved of the problem domain addressed by your app. 
-Also provide a short textual description of each concept (domain class). 
+Also provide a short textual description of each concept (domain class).  
 
 Example:
  <p align="center" justify="center">
@@ -337,7 +337,7 @@ Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic
 
 ![DeploymentView](https://user-images.githubusercontent.com/9655877/160592491-20e85af9-0758-4e1e-a704-0db1be3ee65d.png)
 -->
-
+![alt text](Physical_diagram.drawio.png)
 
 ### Vertical prototype
 <!--
