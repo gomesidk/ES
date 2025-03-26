@@ -450,21 +450,6 @@ We placed significant focus on the UI, ensuring that all pages follow a consiste
 
 We integrated the Google Maps Geolocation API for location tracking and the Google Maps Directions API for detecting movements. However, we still need to implement automated functions to allow users to utilize these features seamlessly.
 
-<<<<<<< HEAD
-
-
-![Captura de ecrã de 2025-03-26 15-21-05](https://github.com/user-attachments/assets/aa18384c-da1b-4cff-9011-98613d3aca3b)
-![Captura de ecrã de 2025-03-26 15-21-00](https://github.com/user-attachments/assets/b9eebd56-8f4a-4655-a1bb-da96f7438a8b)
-![Captura de ecrã de 2025-03-26 15-21-32](https://github.com/user-attachments/assets/e0ffd1f1-cf54-4fd7-a575-89dbec226575)
-![Captura de ecrã de 2025-03-26 15-21-39](https://github.com/user-attachments/assets/c251736c-17d8-43ba-a029-54350ca06d6f)
-![Captura de ecrã de 2025-03-26 15-21-36](https://github.com/user-attachments/assets/30da7e18-71d8-47b1-a970-1cb8d1657341)
-![Captura de ecrã de 2025-03-26 15-21-41](https://github.com/user-attachments/assets/0d3a0b73-61a6-4df9-93c7-fba2ad4258f0)
-![Captura de ecrã de 2025-03-26 15-26-29](https://github.com/user-attachments/assets/38bc0f3b-9a76-43ff-9e0e-70e9cdcfab40)
-![Captura de ecrã de 2025-03-26 15-26-37](https://github.com/user-attachments/assets/9dfbcd88-9e90-4a05-8890-240ec95df52b)
-
-
-## Project management
-=======
 ![alt text](flutter_screenshots/account_page.png)
 ![alt text](flutter_screenshots/sign_in_page.png)
 ![alt text](flutter_screenshots/home_page.png)
@@ -487,7 +472,6 @@ Challenges Faced:
 Learning to develop the application using Flutter Flow and dealing with platform bugs, which required us to work both within Flutter Flow and directly in Flutter programming.
 <!--
 Software project management is the art and science of planning and leading software projects, in which software projects are planned, implemented, monitored and controlled.
->>>>>>> c10507fbc0085631e970eec2bbfdfb57dcde67c2
 
 
 What we did well:
@@ -500,6 +484,9 @@ Fully committing to each task from start to finish to avoid prolonging simpler t
 
 Challenges Faced:
 Learning to develop the application using Flutter Flow and dealing with platform bugs, which required us to work both within Flutter Flow and directly in Flutter programming.
+
+
+-->
 
 
 ### Sprint 0
