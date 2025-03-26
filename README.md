@@ -180,7 +180,7 @@ Take a look at the following links to learn some techniques:
 **So that** I can track my environmental impact and make improvements.
 
 ### Mockup
-![alt text](image.png)
+![alt text](mockups/home.png)
 
 ### Acceptance Tests
 
