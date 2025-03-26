@@ -141,6 +141,11 @@ Take a look at the following links to learn some techniques:
 
 ### Acceptance Tests
 
+**Given** I am a non-registered user on the registration page,  
+**When** I fill in all required fields with valid information and submit the form,  
+**Then** my account should be created successfully,  
+**And**I should be redirected to the main application screen.
+
 ### Value and Effort:
 - **Value (MoSCoW)**: Must-have
 - **Effort (Fibonnacci)**: 2
@@ -157,10 +162,16 @@ Take a look at the following links to learn some techniques:
 ![alt text](account_registration.png)
 
 ### Acceptance Tests
+**Given** I am a registered user on the login page,
+**When** I enter my correct email and password and click the login button,
+**Then** I should be successfully logged in,
+**And** I should be redirected to the main application screen with my personalized data.
 
 ### Value and Effort:
 - **Value (MoSCoW)**: Must-have
 - **Effort (Fibonnacci)**: 2
+
+---
 
 ## 🟢 User Story 3: View Carbon Footprint
 
@@ -235,6 +246,7 @@ Take a look at the following links to learn some techniques:
 **So that** I can take meaningful actions to help the environment and reduce my carbon footprint.
 
 ### Mockup
+![alt text](events_page.png)
 
 
 ### Acceptance Tests
@@ -256,7 +268,7 @@ Take a look at the following links to learn some techniques:
 **So that** I can compare my performance with others and improve my sustainable habits.
 
 ### Mockup
-
+![alt text](leaderboard.png.jpg)
 
 ### Acceptance Tests
 
@@ -449,6 +461,17 @@ We integrated the Google Maps Geolocation API for location tracking and the Goog
 ![Captura de ecrã de 2025-03-26 15-26-37](https://github.com/user-attachments/assets/9dfbcd88-9e90-4a05-8890-240ec95df52b)
 
 ## Project management
+
+What we did well:
+Maintained effective communication among the five group members through weekly meetings, messages for quick problem-solving, and a continuous effort to reach a consensus to find the best solutions for various challenges.
+
+Clearly defined the objective of our app, both in terms of aesthetics and functionality.
+
+Areas for Improvement:
+Fully committing to each task from start to finish to avoid prolonging simpler tasks over multiple days.
+
+Challenges Faced:
+Learning to develop the application using Flutter Flow and dealing with platform bugs, which required us to work both within Flutter Flow and directly in Flutter programming.
 <!--
 Software project management is the art and science of planning and leading software projects, in which software projects are planned, implemented, monitored and controlled.
 
