@@ -44,6 +44,7 @@ Business modeling in software development involves defining the product's vision
 
 ### Product Vision
 
+Empowering college students to track their carbon footprint and adopt a sustainable lifestyle through engaging weekly quizzes, personalized tips, and a dynamic reward system that unlocks incentives based on real-world environmental events, making sustainability both fun and impactful.
 <!-- 
 Start by defining a clear and concise vision for your app, to help members of the team, contributors, and users into focusing their often disparate views into a concise, visual, and short textual form. 
 
@@ -108,6 +109,16 @@ Optionally, indicate an initial/tentative list of assumptions that you are doing
 -->
 
 ### Elevator Pitch
+
+Making eco-friendly choices can feel overwhelming—but what if it were fun and rewarding? Our app empowers college students to take control of their environmental impact in an engaging way!
+
+ - Track your footprint with weekly quizzes that calculate your carbon emissions.
+ - Get personalized tips to adopt greener habits effortlessly.
+ - Earn rewards by participating in local environmental events.
+ - Monitor progress in real-time with trip tracking and a dynamic ranking system.
+
+We make sustainability measurable, interactive, and motivating. Ready to see it in action? Let’s schedule a demo!
+
 <!-- 
 Draft a small text to help you quickly introduce and describe your product in a short time (lift travel time ~90 seconds) and a few words (~800 characters), a technique usually known as elevator pitch.
 
