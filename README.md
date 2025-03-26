@@ -304,7 +304,25 @@ Example:
   <img src="https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/images/DomainModel.png"/>
 </p>
 -->
+This diagram describes a system involving users, trips, rewards, events, and carbon footprint calculation.
 
+Class Descriptions:
+Transportation (Car, Bus, Motorcycle): Used by users to make trips, directly impacting their carbon footprint.
+
+User: Performs trips, answers quizzes, and participates in events and rewards, generating data like carbon footprint and leaderboard position.
+
+Rewards: Awarded based on the user's activities, such as trips and events, updated every three months.
+
+Events: Milestones the user can participate in, affecting rewards.
+
+Quizzes: Daily questions whose answers influence the carbon footprint calculation and provide personalized tips.
+
+Relationships:
+Trips affect the user's carbon footprint, which in turn determines their position on the leaderboard.
+
+Rewards and events are updated periodically, and quizzes help personalize the tips provided to the user.
+
+![Domain Model](diagrama_UML.drawio.png)
 
 ## Architecture and Design
 <!--
@@ -328,7 +346,29 @@ Example of _UML package diagram_ showing a _logical view_ of the Eletronic Ticke
 
 ![LogicalView](https://user-images.githubusercontent.com/9655877/160585416-b1278ad7-18d7-463c-b8c6-afa4f7ac7639.png)
 -->
+The logical architecture of the UNI Green Application is structured into distinct logical packages, which together enable the efficient operation of the app. This diagram illustrates the high-level decomposition of the system, breaking it down into key logical packages without the need for specific allocation to components or machines.
 
+At the core of the App package, the system is organized into three main logical packages: User Interface, App Logic, and Data Access.
+
+The User Interface package is responsible for all user interactions within the application. It presents data to the user and collects user input. This package communicates with the App Logic to display dynamic information and updates based on the app’s functionality.
+
+The App Logic package encapsulates the business logic of the application. It processes requests from the User Interface, applies the necessary business rules, and coordinates interactions with external systems. This layer is essential for decision-making and ensuring that the application behaves according to its design.
+
+The Data Access package is responsible for interacting with the database and external systems to retrieve and store data. It connects to Firestore/Supabase for data persistence and Firebase Auth for user authentication, ensuring that user profiles and system events are properly managed and stored.
+
+In addition to the core application components, the diagram also highlights interactions with External Systems, which are crucial for enriching the functionality of the application. These external systems include:
+
+Geolocator: This system provides location-based services, allowing the app to track and display the user’s position, which is essential for event management and carbon footprint calculations.
+
+Firestore/Supabase: This external system handles data storage and retrieval, ensuring that data is available to both the App Logic and User Interface layers.
+
+Firebase Auth: This package provides user authentication services, ensuring secure login and profile management.
+
+The separation of these packages reflects a clean, modular design where each package is responsible for a specific aspect of the application. The User Interface serves as the entry point for user interactions, while the App Logic encapsulates business rules and decision-making processes. Data Access ensures that the application can persist and retrieve data securely and efficiently. Finally, integration with the External Systems enriches the application’s functionality with essential services like geolocation and secure authentication.
+
+This logical view allows for scalability and maintainability, as each package is responsible for a well-defined functionality, which can be developed, tested, and modified independently of the others.
+
+![Logical architecture diagram](logical_architecture_app.drawio.png)
 
 ### Physical architecture
 <!--
