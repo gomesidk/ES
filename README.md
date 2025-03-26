@@ -386,13 +386,24 @@ The physical architecture diagram illustrates the deployment of the UNI Green Ap
 
 
 ### Vertical prototype
-<!--
-To help on validating all the architectural, design and technological decisions made, we usually implement a vertical prototype, a thin vertical slice of the system integrating as much technologies we can.
+In Sprint 0, we completed the implementation of login and account creation, as well as the integration with Firebase. Since storing the user's progress is essential, we structured these pages in an organized and efficient way.
 
-In this subsection please describe which feature, or part of it, you have implemented, and how, together with a snapshot of the user interface, if applicable.
+In addition to connecting with Firebase, we created a collection in Flutter Flow to store this information, allowing for personalized communication with the user by name. Furthermore, users can edit their data and switch accounts as needed.
 
-At this phase, instead of a complete user story, you can simply implement a small part of a feature that demonstrates thay you can use the technology, for example, show a screen with the app credits (name and authors).
--->
+We placed significant focus on the UI, ensuring that all pages follow a consistent design to provide a smooth, intuitive, and visually appealing user experience. This approach also facilitates future implementations, making project development more efficient and structured.
+
+We integrated the Google Maps Geolocation API for location tracking and the Google Maps Directions API for detecting movements. However, we still need to implement automated functions to allow users to utilize these features seamlessly.
+
+
+
+![Captura de ecrã de 2025-03-26 15-21-05](https://github.com/user-attachments/assets/aa18384c-da1b-4cff-9011-98613d3aca3b)
+![Captura de ecrã de 2025-03-26 15-21-00](https://github.com/user-attachments/assets/b9eebd56-8f4a-4655-a1bb-da96f7438a8b)
+![Captura de ecrã de 2025-03-26 15-21-32](https://github.com/user-attachments/assets/e0ffd1f1-cf54-4fd7-a575-89dbec226575)
+![Captura de ecrã de 2025-03-26 15-21-39](https://github.com/user-attachments/assets/c251736c-17d8-43ba-a029-54350ca06d6f)
+![Captura de ecrã de 2025-03-26 15-21-36](https://github.com/user-attachments/assets/30da7e18-71d8-47b1-a970-1cb8d1657341)
+![Captura de ecrã de 2025-03-26 15-21-41](https://github.com/user-attachments/assets/0d3a0b73-61a6-4df9-93c7-fba2ad4258f0)
+![Captura de ecrã de 2025-03-26 15-26-29](https://github.com/user-attachments/assets/38bc0f3b-9a76-43ff-9e0e-70e9cdcfab40)
+![Captura de ecrã de 2025-03-26 15-26-37](https://github.com/user-attachments/assets/9dfbcd88-9e90-4a05-8890-240ec95df52b)
 
 ## Project management
 <!--
