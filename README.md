@@ -447,6 +447,7 @@ We integrated the Google Maps Geolocation API for location tracking and the Goog
 ![Captura de ecrã de 2025-03-26 15-21-41](https://github.com/user-attachments/assets/0d3a0b73-61a6-4df9-93c7-fba2ad4258f0)
 ![Captura de ecrã de 2025-03-26 15-26-29](https://github.com/user-attachments/assets/38bc0f3b-9a76-43ff-9e0e-70e9cdcfab40)
 ![Captura de ecrã de 2025-03-26 15-26-37](https://github.com/user-attachments/assets/9dfbcd88-9e90-4a05-8890-240ec95df52b)
+![Mockup_User_Story4](Mockup_User_Story4.png)
 
 ## Project management
 
