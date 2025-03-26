@@ -449,26 +449,19 @@ We integrated the Google Maps Geolocation API for location tracking and the Goog
 ![Captura de ecrã de 2025-03-26 15-26-37](https://github.com/user-attachments/assets/9dfbcd88-9e90-4a05-8890-240ec95df52b)
 
 ## Project management
-<!--
-Software project management is the art and science of planning and leading software projects, in which software projects are planned, implemented, monitored and controlled.
 
-In the context of ESOF, we recommend each team to adopt a set of project management practices and tools capable of registering tasks, assigning tasks to team members, adding estimations to tasks, monitor tasks progress, and therefore being able to track their projects.
 
-Common practices of managing agile software development with Scrum are: backlog management, release management, estimation, Sprint planning, Sprint development, acceptance tests, and Sprint retrospectives.
+What we did well:
+Maintained effective communication among the five group members through weekly meetings, messages for quick problem-solving, and a continuous effort to reach a consensus to find the best solutions for various challenges.
 
-You can find below information and references related with the project management: 
+Clearly defined the objective of our app, both in terms of aesthetics and functionality.
 
-* Backlog management: Product backlog and Sprint backlog in a [Github Projects board](https://github.com/orgs/FEUP-LEIC-ES-2023-24/projects/64);
-* Release management: [v0](#), v1, v2, v3, ...;
-* Sprint planning and retrospectives: 
-  * plans: screenshots of Github Projects board at begin and end of each Sprint;
-  * retrospectives: meeting notes in a document in the repository, addressing the following questions:
-    * Did well: things we did well and should continue;
-    * Do differently: things we should do differently and how;
-    * Puzzles: things we don’t know yet if they are right or wrong… 
-    * list of a few improvements to implement next Sprint;
+Areas for Improvement:
+Fully committing to each task from start to finish to avoid prolonging simpler tasks over multiple days.
 
--->
+Challenges Faced:
+Learning to develop the application using Flutter Flow and dealing with platform bugs, which required us to work both within Flutter Flow and directly in Flutter programming.
+
 
 ### Sprint 0
 
