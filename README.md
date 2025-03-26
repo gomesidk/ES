@@ -137,9 +137,14 @@ Take a look at the following links to learn some techniques:
 **So that** I can access the application's features and personalize my experience.
 
 ### Mockup
-![alt text](sign_in_account.png)
+![alt text](mockups/sign_in_account.png)
 
 ### Acceptance Tests
+
+**Given** I am a non-registered user on the registration page,  
+**When** I fill in all required fields with valid information and submit the form,  
+**Then** my account should be created successfully,  
+**And**I should be redirected to the main application screen.
 
 ### Value and Effort:
 - **Value (MoSCoW)**: Must-have
@@ -154,23 +159,28 @@ Take a look at the following links to learn some techniques:
 **So that** I can access my personalized data and features.
 
 ### Mockup
-![alt text](account_registration.png)
+![alt text](mockups/account_registration.png)
 
 ### Acceptance Tests
+**Given** I am a registered user on the login page,
+**When** I enter my correct email and password and click the login button,
+**Then** I should be successfully logged in,
+**And** I should be redirected to the main application screen with my personalized data.
 
 ### Value and Effort:
 - **Value (MoSCoW)**: Must-have
 - **Effort (Fibonnacci)**: 2
 
+---
+
 ## 🟢 User Story 3: View Carbon Footprint
 
 **As** a sustainable user,  
-**I want** to view my carbon footprint,  
+**I want** to view my carbon footprint in home page,  
 **So that** I can track my environmental impact and make improvements.
 
 ### Mockup
-
-
+![alt text](mockups/home.png)
 
 ### Acceptance Tests
 
@@ -180,7 +190,7 @@ Take a look at the following links to learn some techniques:
 
 ### Value and Effort:
 - **Value (MoSCoW)**: Must-have
-- **Effort (Fibonnacci)**: 7
+- **Effort (Fibonnacci)**: 5
 
 ---
 
@@ -192,6 +202,7 @@ Take a look at the following links to learn some techniques:
 
 ### Mockup
 
+![Mockup_User_Story4](Mockup_User_Story4.png)
 
 ### Acceptance Tests
 
@@ -201,7 +212,7 @@ Take a look at the following links to learn some techniques:
 
 ### Value and Effort
 - **Value (MoSCoW):** Must-have  
-- **Effort (Fibonacci):** 5
+- **Effort (Fibonacci):** 11
 
 ---
 
@@ -211,12 +222,13 @@ Take a look at the following links to learn some techniques:
 **I want** I want to log my daily activities through a simple quiz,  
 **So that** I can track their impact and help the app recalculate my carbon footprint more accurately.
 
-### Mockup
+### Mock
 
+![Mockup_Quizzes](Mockup_Quizzes.png)
 
 ### Acceptance Tests
 
-**Given** that the user is authenticated and accesses the daily activity logging feature,  
+**Given** that the user is authenticated and accesses the daily activity logging feature in the main page,  
 **When** the user starts the quiz to log their daily activities,  
 **Then** the user should be presented with a series of questions in a simple quiz format, allowing them to log their activities for the day.
 
@@ -224,7 +236,7 @@ Take a look at the following links to learn some techniques:
 
 ### Value and Effort
 - **Value (MoSCoW):** Should-have  
-- **Effort (Fibonacci):** 8
+- **Effort (Fibonacci):** 5
 
 ---
 
@@ -235,7 +247,7 @@ Take a look at the following links to learn some techniques:
 **So that** I can take meaningful actions to help the environment and reduce my carbon footprint.
 
 ### Mockup
-
+![alt text](mockups/events.png)
 
 ### Acceptance Tests
 
@@ -256,7 +268,7 @@ Take a look at the following links to learn some techniques:
 **So that** I can compare my performance with others and improve my sustainable habits.
 
 ### Mockup
-
+![alt text](mockups/leaderboard.png)
 
 ### Acceptance Tests
 
@@ -365,7 +377,7 @@ Trips affect the user's carbon footprint, which in turn determines their positio
 
 Rewards and events are updated periodically, and quizzes help personalize the tips provided to the user.
 
-![Domain Model](diagrama_UML.drawio.png)
+![alt text](diagramas/diagrama_UML.drawio.png)
 
 ## Architecture and Design
 <!--
@@ -411,7 +423,8 @@ The separation of these packages reflects a clean, modular design where each pac
 
 This logical view allows for scalability and maintainability, as each package is responsible for a well-defined functionality, which can be developed, tested, and modified independently of the others.
 
-![Logical architecture diagram](logical_architecture_app.drawio.png)
+![Logical Diagram](diagramas/logical_architecture_app.drawio.png)
+
 
 ### Physical architecture
 <!--
@@ -425,7 +438,7 @@ Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic
 -->
 The physical architecture diagram illustrates the deployment of the UNI Green Application, a mobile platform developed using Flutter for both Student Smartphone and Admin Smartphone. Both users interact with the same backend infrastructure, which consists of several distributed components. The Student Smartphone, running the Flutter application, enables students to engage with the system’s features, including event management, carbon footprint tracking, and viewing statistics. Similarly, the Admin Smartphone uses a version of the app designed for administration, allowing admins to manage user profiles, events, and oversee the reward system. The backend of the application is powered by Google Cloud, utilizing Firebase and Firestore for real-time data persistence, user profiles, events, and statistics. The carbon footprint calculation and reward system logic are implemented in Dart, running on the backend. The application accesses various Google Server APIs such as the Geolocator API for event and user location, the Carbon Interface API to calculate the carbon footprint, and the Google Activity Recognition API for tracking user activities related to their environmental impact. Data synchronization between the mobile devices and backend is handled securely and efficiently through API calls, ensuring that users' actions are reflected in real-time. The combination of Flutter, Dart, Firebase, and Google APIs allows the system to offer a scalable, interactive, and secure platform for both students and administrators, while ensuring seamless data management and integration with external services for accurate calculations and tracking.
 
-![Physical Diagram](Physical_diagram.drawio.png)
+![Physical Diagram](diagramas/Physical_diagram.drawio.png)
 
 
 ### Vertical prototype
@@ -437,6 +450,7 @@ We placed significant focus on the UI, ensuring that all pages follow a consiste
 
 We integrated the Google Maps Geolocation API for location tracking and the Google Maps Directions API for detecting movements. However, we still need to implement automated functions to allow users to utilize these features seamlessly.
 
+<<<<<<< HEAD
 
 
 ![Captura de ecrã de 2025-03-26 15-21-05](https://github.com/user-attachments/assets/aa18384c-da1b-4cff-9011-98613d3aca3b)
@@ -447,9 +461,33 @@ We integrated the Google Maps Geolocation API for location tracking and the Goog
 ![Captura de ecrã de 2025-03-26 15-21-41](https://github.com/user-attachments/assets/0d3a0b73-61a6-4df9-93c7-fba2ad4258f0)
 ![Captura de ecrã de 2025-03-26 15-26-29](https://github.com/user-attachments/assets/38bc0f3b-9a76-43ff-9e0e-70e9cdcfab40)
 ![Captura de ecrã de 2025-03-26 15-26-37](https://github.com/user-attachments/assets/9dfbcd88-9e90-4a05-8890-240ec95df52b)
-![Mockup_User_Story4](Mockup_User_Story4.png)
+
 
 ## Project management
+=======
+![alt text](flutter_screenshots/account_page.png)
+![alt text](flutter_screenshots/sign_in_page.png)
+![alt text](flutter_screenshots/home_page.png)
+![alt text](flutter_screenshots/leaderboard_page.png)
+![alt text](flutter_screenshots/profile_page.png)
+![alt text](flutter_screenshots/profile_editing.png)
+![alt text](flutter_screenshots/profile_log_out.png)
+
+## Project management
+
+What we did well:
+Maintained effective communication among the five group members through weekly meetings, messages for quick problem-solving, and a continuous effort to reach a consensus to find the best solutions for various challenges.
+
+Clearly defined the objective of our app, both in terms of aesthetics and functionality.
+
+Areas for Improvement:
+Fully committing to each task from start to finish to avoid prolonging simpler tasks over multiple days.
+
+Challenges Faced:
+Learning to develop the application using Flutter Flow and dealing with platform bugs, which required us to work both within Flutter Flow and directly in Flutter programming.
+<!--
+Software project management is the art and science of planning and leading software projects, in which software projects are planned, implemented, monitored and controlled.
+>>>>>>> c10507fbc0085631e970eec2bbfdfb57dcde67c2
 
 
 What we did well:
