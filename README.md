@@ -202,7 +202,7 @@ Take a look at the following links to learn some techniques:
 
 ### Mockup
 
-![Mockup_User_Story4](Mockup_User_Story4.png)
+![Mockup_User_Story4](mockups/Mockup_User_Story4.png)
 
 ### Acceptance Tests
 
@@ -224,7 +224,7 @@ Take a look at the following links to learn some techniques:
 
 ### Mock
 
-![Mockup_Quizzes](Mockup_Quizzes.png)
+![Mockup_Quizzes](mockups/Mockup_Quizzes.png)
 
 ### Acceptance Tests
 
