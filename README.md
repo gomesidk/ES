@@ -215,9 +215,6 @@ Take a look at the following links to learn some techniques:
 **I want** to see a leaderboard ranking users based on their carbon footprint,  
 **So that** I can compare my performance with others and improve my sustainable habits.
 
-### Mockup
-![Mockup Leaderboard](Leaderboard_mockup.png)
-
 ### Acceptance Tests
 
 **Given** that the user is authenticated,  
