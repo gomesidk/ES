@@ -1,1 +1,0 @@
- C:\\Users\\Asus\\Documents\\FEUP\\LEIC\\2024-2025\\ES\\UniGreen\\.dart_tool\\flutter_build\\f7b3b66d34f600f027f03e94321be34b\\native_assets.yaml: 
