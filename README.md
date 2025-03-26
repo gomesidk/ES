@@ -130,7 +130,39 @@ Take a look at the following links to learn some techniques:
 
 ### User Stories
 
-## 🟢 User Story 1: View Carbon Footprint
+## 🟢 User Story 1: Account Registration
+
+**As** a non-register user,  
+**I want** to create an account,   
+**So that** I can access the application's features and personalize my experience.
+
+### Mockup
+![alt text](sign_in_account.png)
+
+### Acceptance Tests
+
+### Value and Effort:
+- **Value (MoSCoW)**: Must-have
+- **Effort (Fibonnacci)**: 2
+
+---
+
+## 🟢 User Story 2: Log In To Account
+
+**As** a registered user,  
+**I want** to be able to log in securely to my account,   
+**So that** I can access my personalized data and features.
+
+### Mockup
+![alt text](account_registration.png)
+
+### Acceptance Tests
+
+### Value and Effort:
+- **Value (MoSCoW)**: Must-have
+- **Effort (Fibonnacci)**: 2
+
+## 🟢 User Story 3: View Carbon Footprint
 
 **As** a sustainable user,  
 **I want** to view my carbon footprint,  
@@ -138,7 +170,7 @@ Take a look at the following links to learn some techniques:
 
 ### Mockup
 
-![Mockup Inicial](Mockup_pag_inicial.png)
+
 
 ### Acceptance Tests
 
@@ -152,11 +184,14 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 2: Automatic Journey Detection & Carbon Footprint Calculation
+## 🟢 User Story 4: Automatic Journey Detection & Carbon Footprint Calculation
 
 **As** a user,  
 **I want** the application to automatically detect my travels and notify me,  
 **So that** I can confirm I can confirm journey details (distance, mode of transport) and calculate my carbon footprint.
+
+### Mockup
+
 
 ### Acceptance Tests
 
@@ -164,18 +199,20 @@ Take a look at the following links to learn some techniques:
 **When** the user completes a journey,  
 **Then** the application should automatically detect the journey, notify the user with the details (distance and mode of transport), and calculate the carbon footprint for that journey, allowing the user to confirm the details.
 
-
 ### Value and Effort
 - **Value (MoSCoW):** Must-have  
 - **Effort (Fibonacci):** 5
 
 ---
 
-## 🟢 User Story 3: Log Daily Activities in the Format of Quizzes
+## 🟢 User Story 5: Log Daily Activities in the Format of Quizzes
 
 **As** a user,  
 **I want** I want to log my daily activities through a simple quiz,  
 **So that** I can track their impact and help the app recalculate my carbon footprint more accurately.
+
+### Mockup
+
 
 ### Acceptance Tests
 
@@ -191,11 +228,14 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 4: Sustainable Events
+## 🟢 User Story 6: Sustainable Events
 
 **As** a sustainable user from the University of Porto,  
 **I want** to discover sustainable events in the Porto region,  
 **So that** I can take meaningful actions to help the environment and reduce my carbon footprint.
+
+### Mockup
+
 
 ### Acceptance Tests
 
@@ -209,11 +249,14 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 5: Compare with Other Users
+## 🟢 User Story 7: Compare with Other Users
 
 **As** a user,  
 **I want** to see a leaderboard ranking users based on their carbon footprint,  
 **So that** I can compare my performance with others and improve my sustainable habits.
+
+### Mockup
+
 
 ### Acceptance Tests
 
@@ -228,7 +271,7 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 6: Earn Rewards for Sustainability
+## 🟢 User Story 8: Earn Rewards for Sustainability
 
 **As** a user,  
 **I want** to earn points for participating in sustainable events,  
@@ -247,7 +290,7 @@ Take a look at the following links to learn some techniques:
 
 ---
 
-## 🟢 User Story 7: Get Personalized Sustainability Tips
+## 🟢 User Story 9: Get Personalized Sustainability Tips
 
 **As** a user,  
 **I want** receive personalized tips for living more sustainably,  
