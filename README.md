@@ -266,7 +266,7 @@ Take a look at the following links to learn some techniques:
 **So that** I can compare my performance with others and improve my sustainable habits.
 
 ### Mockup
-![alt text](mockups/leaderboard.jpg)
+![alt text](mockups/leaderboard.png)
 
 ### Acceptance Tests
 
@@ -448,14 +448,13 @@ We placed significant focus on the UI, ensuring that all pages follow a consiste
 
 We integrated the Google Maps Geolocation API for location tracking and the Google Maps Directions API for detecting movements. However, we still need to implement automated functions to allow users to utilize these features seamlessly.
 
-![alt text](flutter_screenshots/sign_in_page.png)
 ![alt text](flutter_screenshots/account_page.png)
+![alt text](flutter_screenshots/sign_in_page.png)
+![alt text](flutter_screenshots/home_page.png)
+![alt text](flutter_screenshots/leaderboard_page.png)
 ![alt text](flutter_screenshots/profile_page.png)
-![alt text](image-1.png)
 ![alt text](flutter_screenshots/profile_editing.png)
-![alt text](image-3.png)
-![alt text](image-4.png)
-![alt text](image-5.png)
+![alt text](flutter_screenshots/profile_log_out.png)
 
 ## Project management
 
