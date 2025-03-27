@@ -1,6 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:unigreen/auth/signup.dart';
+
+import '../main.dart';
 
 class LoginPage extends StatefulWidget {
 
@@ -18,7 +22,6 @@ class _LoginPageState extends State<LoginPage> {
 
   bool _isPasswordVisible = false;
 
-  /*
   Future<User?> signInWithEmail() async {
     showDialog(
         context: context,
@@ -31,7 +34,6 @@ class _LoginPageState extends State<LoginPage> {
         password: _passwordController.text.trim(),
       );
     } on FirebaseAuthException catch (e) {
-      Utils.showSnackBar(e.message);
     }
     navigatorKey.currentState!.popUntil((route) => route.isFirst);
     return null;
@@ -64,16 +66,14 @@ class _LoginPageState extends State<LoginPage> {
       Navigator.of(context).pop();
       return userCredential.user;
     } on FirebaseAuthException catch (e) {
-      Utils.showSnackBar(e.message);
       Navigator.of(context).pop();
       return null;
     } catch (e) {
-      print("---------------------$e----------------");
       Navigator.of(context).pop();
       return null;
     }
   }
-   */
+
 
   @override
   Widget build(BuildContext context) {
@@ -185,7 +185,7 @@ class _LoginPageState extends State<LoginPage> {
                             SizedBox(
                               width: double.infinity,
                               child: ElevatedButton(
-                                onPressed: () {},
+                                onPressed: signInWithEmail,
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.blue,
                                   shape: RoundedRectangleBorder(
@@ -204,7 +204,7 @@ class _LoginPageState extends State<LoginPage> {
                             SizedBox(
                               width: double.infinity,
                               child: ElevatedButton(
-                                onPressed: () {},
+                                onPressed: signInWithGoogle,
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(

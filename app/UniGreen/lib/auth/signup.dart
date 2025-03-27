@@ -1,9 +1,14 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:unigreen/auth/login.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:email_validator/email_validator.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:unigreen/main.dart';
 
 class SignUpPage extends StatefulWidget {
-
 
   const SignUpPage({
     super.key
@@ -14,6 +19,7 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
+  User? currentUser;
   final formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -21,32 +27,24 @@ class _SignUpPageState extends State<SignUpPage> {
   final nameController = TextEditingController();
   bool _isPasswordVisible = false;
 
-  /*
   Future<void> uploadInfo() async {
     var now = DateTime.now();
     var formatter = DateFormat('yyyy-MM-dd');
     String date = formatter.format(now);
-
+    currentUser = FirebaseAuth.instance.currentUser;
     try {
-      // Check if the box is already open, otherwise open it
-      var profileBox = Hive.isBoxOpen('profiles')
-          ? Hive.box<ProfileDB>('profiles')
-          : await Hive.openBox<ProfileDB>('profiles');
-
-      // Create the profile
-      final profile = ProfileDB(
-        name: nameController.text.trim(),
-        email: emailController.text.trim(),
-        creation: DateTime.parse(date),
-        synced: false,
-      );
-
-      // Save the profile to the box (use put instead of save as 'save' is not a method for Hive boxes)
-      await profileBox.put('userProfile', profile);  // Ensure consistent key
-
-      print("Profile info saved successfully.");
+      if (currentUser != null) {
+        await FirebaseFirestore.instance
+            .collection('Users')
+            .doc(currentUser!.uid)
+            .set({
+          'email': emailController.text.trim(),
+          'creationDate': date,
+          'name': nameController.text.trim(),
+        });
+      }
     } catch (e) {
-      Utils.showSnackBar(e.toString());
+      print("Error uploading info: $e");
     }
   }
 
@@ -62,11 +60,44 @@ class _SignUpPageState extends State<SignUpPage> {
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
-      await uploadInfo();
+      //await uploadInfo();
       navigatorKey.currentState!.popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
-      Utils.showSnackBar(e.message);
       Navigator.of(context).pop();
+    }
+  }
+
+  Future<User?> signInWithGoogle() async {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+
+    try {
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) {
+        Navigator.of(context).pop();
+        return null;
+      }
+
+      final GoogleSignInAuthentication googleAuth = await googleUser
+          .authentication;
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      UserCredential userCredential = await FirebaseAuth.instance
+          .signInWithCredential(credential);
+      Navigator.of(context).pop();
+      return userCredential.user;
+    } on FirebaseAuthException catch (e) {
+      Navigator.of(context).pop();
+      return null;
+    } catch (e) {
+      Navigator.of(context).pop();
+      return null;
     }
   }
 
@@ -76,8 +107,6 @@ class _SignUpPageState extends State<SignUpPage> {
     passwordController.dispose();
     super.dispose();
   }
-
-   */
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +155,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             textAlign: TextAlign.center,
                             style: TextStyle(fontSize: 30),
                           ),
-                          SizedBox(height: 16,),
+                          const SizedBox(height: 16,),
                           TextFormField(
                             controller: nameController,
                             decoration: InputDecoration(
@@ -146,6 +175,14 @@ class _SignUpPageState extends State<SignUpPage> {
                             ),
                             style: TextStyle(color: Colors.black),
                             keyboardType: TextInputType.name,
+                            autovalidateMode: AutovalidateMode.onUserInteraction,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'You must enter a name';
+                              } else {
+                                return null;
+                              }
+                            },
                           ),
                           const SizedBox(height: 10),
                           TextFormField(
@@ -207,7 +244,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           ),
                           const SizedBox(height: 10),
                           TextFormField(
-                            controller: passwordController,
+                            controller: confirmPasswordController,
                             decoration: InputDecoration(
                               labelText: 'Password',
                               labelStyle: TextStyle(color: Colors.grey[600]),
@@ -236,6 +273,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             ),
                             obscureText: !_isPasswordVisible,
                             style: TextStyle(color: Colors.black),
+
                             autovalidateMode: AutovalidateMode.onUserInteraction,
                             validator: (value) => value != null && value.length < 6
                                 ? 'Password must be at least 6 characters long'
@@ -245,7 +283,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton(
-                              onPressed: () {},
+                              onPressed: signUp,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.blue,
                                 shape: RoundedRectangleBorder(
