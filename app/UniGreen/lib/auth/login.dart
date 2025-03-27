@@ -5,6 +5,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:unigreen/auth/signup.dart';
 
 import '../main.dart';
+import '../utils.dart';
+import 'forgotpassword.dart';
 
 class LoginPage extends StatefulWidget {
 
@@ -34,6 +36,7 @@ class _LoginPageState extends State<LoginPage> {
         password: _passwordController.text.trim(),
       );
     } on FirebaseAuthException catch (e) {
+      Utils.showSnackBar(e.message);
     }
     navigatorKey.currentState!.popUntil((route) => route.isFirst);
     return null;
@@ -70,6 +73,7 @@ class _LoginPageState extends State<LoginPage> {
       return null;
     } catch (e) {
       Navigator.of(context).pop();
+
       return null;
     }
   }
@@ -258,7 +262,11 @@ class _LoginPageState extends State<LoginPage> {
                                 children: [
                                   TextSpan(
                                     recognizer: TapGestureRecognizer()
-                                      ..onTap = () {},
+                                      ..onTap = () =>
+                                          Navigator.of(context).push(
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const ForgotPasswordPage())),
                                     text: 'Click Here',
                                     style: const TextStyle(
                                       decoration: TextDecoration.underline,

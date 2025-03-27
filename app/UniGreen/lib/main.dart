@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:unigreen/utils.dart';
 import 'firebase_options.dart';
 import 'package:flutter/material.dart';
 import 'auth/login.dart';
@@ -27,6 +28,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: Utils.messengerKey,
       home: const AuthStreamBuilder(),
     );
   }

@@ -8,6 +8,8 @@ import 'package:email_validator/email_validator.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:unigreen/main.dart';
 
+import '../utils.dart';
+
 class SignUpPage extends StatefulWidget {
 
   const SignUpPage({
@@ -29,18 +31,18 @@ class _SignUpPageState extends State<SignUpPage> {
 
   Future<void> uploadInfo() async {
     var now = DateTime.now();
-    var formatter = DateFormat('yyyy-MM-dd');
+    var formatter = DateFormat();
     String date = formatter.format(now);
     currentUser = FirebaseAuth.instance.currentUser;
     try {
       if (currentUser != null) {
         await FirebaseFirestore.instance
-            .collection('Users')
+            .collection('users')
             .doc(currentUser!.uid)
             .set({
           'email': emailController.text.trim(),
-          'creationDate': date,
-          'name': nameController.text.trim(),
+          'created_time': date,
+          'display_name': nameController.text.trim(),
         });
       }
     } catch (e) {
@@ -60,9 +62,10 @@ class _SignUpPageState extends State<SignUpPage> {
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
-      //await uploadInfo();
+      await uploadInfo();
       navigatorKey.currentState!.popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
+      Utils.showSnackBar(e.message);
       Navigator.of(context).pop();
     }
   }
@@ -94,8 +97,10 @@ class _SignUpPageState extends State<SignUpPage> {
       return userCredential.user;
     } on FirebaseAuthException catch (e) {
       Navigator.of(context).pop();
+      print(e.message);
       return null;
     } catch (e) {
+      print(e);
       Navigator.of(context).pop();
       return null;
     }
