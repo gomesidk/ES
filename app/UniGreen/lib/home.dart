@@ -4,7 +4,6 @@ import 'pages/dashboard.dart';
 import 'pages/profile.dart';
 import 'pages/statistics.dart';
 
-
 class Home extends StatefulWidget {
   final int? selectedIndex;
 
@@ -45,15 +44,15 @@ class _HomeState extends State<Home> {
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
-            label: 'Dashboard',
+            label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.add_box),
-            label: 'Statistics',
+            icon: Icon(Icons.bar_chart),
+            label: 'Leaderboard',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Community',
+            icon: Icon(Icons.clean_hands),
+            label: 'Events',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
@@ -61,8 +60,11 @@ class _HomeState extends State<Home> {
           ),
         ],
         currentIndex: _selectedIndex,
+        type: BottomNavigationBarType.fixed,
         selectedItemColor: const Color(0xFF038C65),
         unselectedItemColor: Colors.grey,
+        selectedLabelStyle: const TextStyle(fontSize: 13),
+        unselectedLabelStyle: const TextStyle(fontSize: 13),
         onTap: _onItemTapped,
       ),
     );

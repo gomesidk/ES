@@ -40,6 +40,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       Navigator.of(context).pop();
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
