@@ -45,7 +45,7 @@ class QuizFrame extends StatelessWidget {
                         ),
                       ),
                       const Divider(),
-                      quizButton(context, 'Transportation', const TransportationQuiz()),
+                      quizButton(context, 'Transportation', const transportation()),
                       quizButton(context, 'Energy Consumption', const EnergyQuiz()),
                       quizButton(context, 'Diet', const DietQuiz()),
                       quizButton(context, 'Waste and Recycling', const WasteQuiz()),

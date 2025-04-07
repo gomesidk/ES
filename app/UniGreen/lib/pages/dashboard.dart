@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unigreen/pages/quizz/frame.dart';
 
 
 class Dashboard extends StatefulWidget {
@@ -172,30 +173,41 @@ class _DashboardState extends State<Dashboard> with RouteAware{
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Column(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              "Daily Quiz",
-                              style: TextStyle(
-                                color: Colors.green,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                      ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const QuizFrame(),
+                            ),
+                          );
+                        },
+                        child: const Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "Daily Quiz",
+                                style: TextStyle(
+                                  color: Colors.green,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                      SizedBox(height: 12),
-                      Text(
+
+                      const SizedBox(height: 12),
+                      const Text(
                         "Complete the daily quiz to keep track",
                         style: TextStyle(fontSize: 14),
                       ),
-                      SizedBox(height: 12),
-                      LinearProgressIndicator(
+                      const SizedBox(height: 12),
+                      const LinearProgressIndicator(
                         value: 0.5,
                         color: Colors.green,
                         backgroundColor: Colors.white,
