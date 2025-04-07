@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -10,7 +11,7 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
-  String imageUrl ='https://cdn.iconscout.com/icon/free/png-256/free-flutter-2038877-1720090.png?f=webp';
+  String imageUrl = 'https://cdn.iconscout.com/icon/free/png-256/free-flutter-2038877-1720090.png?f=webp';
   String name = 'User123';
   String email = 'jonh.doe@gmail.com';
   String creationDate = '${DateTime.now()}';
@@ -23,19 +24,37 @@ class _ProfileState extends State<Profile> {
       _isLoading = true;
     });
 
+    SharedPreferences prefs = await SharedPreferences.getInstance();
     currentUser = FirebaseAuth.instance.currentUser;
-    if (currentUser != null) {
-      DocumentSnapshot userInfo = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(currentUser!.uid)
-          .get();
 
-      if (userInfo.exists) {
+    if (currentUser != null) {
+      String? savedName = prefs.getString('name');
+      String? savedEmail = prefs.getString('email');
+      String? savedCreationDate = prefs.getString('creationDate');
+
+      if (savedName != null && savedEmail != null && savedCreationDate != null) {
         setState(() {
-          name = userInfo['display_name'] ?? 'User123';
-          email = userInfo['email'] ?? 'jonh.doe@gmail.com';
-          creationDate = userInfo['created_time'] ?? '${DateTime.now()}';
+          name = savedName;
+          email = savedEmail;
+          creationDate = savedCreationDate;
         });
+      } else {
+        DocumentSnapshot userInfo = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(currentUser!.uid)
+            .get();
+
+        if (userInfo.exists) {
+          setState(() {
+            name = userInfo['display_name'] ?? 'User123';
+            email = userInfo['email'] ?? 'jonh.doe@gmail.com';
+            creationDate = userInfo['created_time'] ?? '${DateTime.now()}';
+          });
+
+          await prefs.setString('name', name);
+          await prefs.setString('email', email);
+          await prefs.setString('creationDate', creationDate);
+        }
       }
     }
 
@@ -54,7 +73,7 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF011526),
+        backgroundColor: const Color(0xFF011526),
         automaticallyImplyLeading: false,
         title: const Text('Profile', style: TextStyle(color: Colors.white)),
         actions: [
@@ -96,30 +115,31 @@ class _ProfileState extends State<Profile> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(name,style: const TextStyle(fontSize: 25),
-                      ),
+                      Text(name, style: const TextStyle(fontSize: 25)),
                     ],
                   ),
                   const Divider(color: Colors.transparent),
-                  const Divider(color: Colors.transparent,),
+                  const Divider(color: Colors.transparent),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(height: 30,),
-                      Text('ACCOUNT INFO', textAlign: TextAlign.left, style: TextStyle(fontWeight: FontWeight.bold),),
-                      SizedBox(height: 14,),
-                      Divider(),
-                      SizedBox(height: 10,),
-
+                      const SizedBox(height: 30),
+                      const Text(
+                        'ACCOUNT INFO',
+                        textAlign: TextAlign.left,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 14),
+                      const Divider(),
+                      const SizedBox(height: 10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Email:', textAlign: TextAlign.left),
-                          Text('$email', textAlign: TextAlign.right),
+                          const Text('Email:', textAlign: TextAlign.left),
+                          Text(email, textAlign: TextAlign.right),
                         ],
                       ),
-
-                      SizedBox(height: 10,),
+                      const SizedBox(height: 10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -127,8 +147,8 @@ class _ProfileState extends State<Profile> {
                           Text(creationDate, textAlign: TextAlign.right),
                         ],
                       ),
-                      Divider(),
-                      SizedBox(height: 30,),
+                      const Divider(),
+                      const SizedBox(height: 30),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -137,7 +157,7 @@ class _ProfileState extends State<Profile> {
                             child: Column(
                               children: [
                                 InkWell(
-                                  onTap: () { },
+                                  onTap: () {},
                                   child: Text(
                                     'Help & Support',
                                     style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
@@ -149,7 +169,7 @@ class _ProfileState extends State<Profile> {
                         ],
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -199,13 +219,13 @@ class _surelogoutState extends State<surelogout> {
         ),
         ElevatedButton(
           style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all<Color>(Colors.red),
+            backgroundColor: WidgetStateProperty.all<Color>(Colors.red),
           ),
           onPressed: () async {
             await FirebaseAuth.instance.signOut();
-            Navigator.of(context).pop(); // Close the dialog after logging out
+            Navigator.of(context).pop();
           },
-          child: const Text('Logout',style: TextStyle(color: Colors.white)),
+          child: const Text('Logout', style: TextStyle(color: Colors.white)),
         ),
       ],
     );

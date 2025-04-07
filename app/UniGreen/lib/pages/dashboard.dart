@@ -1,6 +1,8 @@
-import 'dart:convert';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -10,7 +12,38 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> with RouteAware{
+  String username = "user";
 
+  Future<void> loadInfo() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    username = prefs.getString('username') ?? 'user';
+    User? currentUser = FirebaseAuth.instance.currentUser;
+
+    if (username == 'user') {
+      try {
+        DocumentSnapshot userDoc = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(currentUser!.uid)
+            .get();
+
+        if (userDoc.exists) {
+          setState(() {
+            username = userDoc['name'] ?? 'user';
+          });
+        }
+        prefs.setString('username', username);
+
+      } catch (e) {
+        username = 'user';
+      }
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadInfo();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,9 +77,9 @@ class _DashboardState extends State<Dashboard> with RouteAware{
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  "Welcome name",
-                  style: TextStyle(
+                Text(
+                  "Welcome $username",
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -71,10 +104,10 @@ class _DashboardState extends State<Dashboard> with RouteAware{
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
+                      const Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
+                          children: [
                             Text(
                               "Your Impact So Far",
                               style: TextStyle(
@@ -139,12 +172,12 @@ class _DashboardState extends State<Dashboard> with RouteAware{
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Column(
+                  child: const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          const Expanded(
+                          Expanded(
                             child: Text(
                               "Daily Quiz",
                               style: TextStyle(
@@ -156,12 +189,12 @@ class _DashboardState extends State<Dashboard> with RouteAware{
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
-                      const Text(
+                      SizedBox(height: 12),
+                      Text(
                         "Complete the daily quiz to keep track",
                         style: TextStyle(fontSize: 14),
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
                       LinearProgressIndicator(
                         value: 0.5,
                         color: Colors.green,
@@ -177,12 +210,9 @@ class _DashboardState extends State<Dashboard> with RouteAware{
           ),
         ),
       ),
-
-
     );
   }
 
-// Helper widget for activity rows
   Widget activityRow(IconData icon) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6.0),
@@ -203,5 +233,4 @@ class _DashboardState extends State<Dashboard> with RouteAware{
       ),
     );
   }
-
 }
