@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'transportation.dart';
-import 'energy.dart';
+import 'home.dart';
 import 'diet.dart';
 import 'waste.dart';
 import 'ressources.dart';
@@ -55,7 +55,7 @@ class QuizFrame extends StatelessWidget {
                       ),
                       const Divider(),
                       quizButton(context, 'Transportation', const transportation()),
-                      quizButton(context, 'Energy Consumption', const EnergyQuiz()),
+                      quizButton(context, 'Home Activity', const HomeQuiz()),
                       quizButton(context, 'Diet', const DietQuiz()),
                       quizButton(context, 'Waste and Recycling', const WasteQuiz()),
                       quizButton(context, 'Water and Natural Resources', const WaterQuiz()),

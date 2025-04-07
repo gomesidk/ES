@@ -18,20 +18,40 @@ class _transportationState extends State<transportation> {
 
   List<Question> questions = [
     Question(
-      question: 'What is your favorite color?',
-      choices: ['Red', 'Blue', 'Green', 'Yellow'],
+      question: 'How often do you walk?',
+      choices: ['Every day', '3-4 times a week', '1-2 times a week', 'Rarely'],
     ),
     Question(
-      question: 'What is your favorite animal?',
-      choices: ['Dog', 'Cat', 'Bird', 'Fish'],
+      question: 'How often do you use a bicycle as a mode of transport?',
+      choices: ['Every day', '3-4 times a week', '1-2 times a week', 'Rarely'],
     ),
     Question(
-      question: 'What is your favorite season?',
-      choices: ['Spring', 'Summer', 'Fall', 'Winter'],
+      question: 'How often do you take public transportation (bus, train, subway)?',
+      choices: ['Everyday', 'A few times a week', 'Rarely', 'Never'],
     ),
     Question(
-      question: 'What is your favorite food?',
-      choices: ['Pizza', 'Burger', 'Pasta', 'Sushi'],
+      question: 'How often do you travel by car?',
+      choices: ['Every day', '3-4 times a week', '1-2 times a week', 'Rarely'],
+    ),
+    Question(
+      question: 'How often do you fly by plane?',
+      choices: ['Never', 'Once a year', '2-3 times a year', 'More than 3 times a year'],
+    ),
+    Question(
+      question: 'How many vehicles do you own or use?',
+      choices: ['None', '1', '2', '3 or more'],
+    ),
+    Question(
+      question: 'What type of fuel does your vehicle use?',
+      choices: ['Gasoline', 'Diesel', 'Eletric', 'Hybrid', 'Other'],
+    ),
+    Question(
+      question: 'What is the engine displacement of your vehicle? Only answer if your vehicle is not electric. Skip if your vehicle is electric.',
+      choices: ['Small car (under 1,000cc)', 'Medium car (1,000cc to 2,000cc)', 'Large car (over 2,000cc)'],
+    ),
+    Question(
+      question: 'When you travel by car, you usually:',
+      choices: ['share the ride with other people', 'drive alone'],
     ),
   ];
 
