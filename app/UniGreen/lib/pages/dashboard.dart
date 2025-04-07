@@ -167,53 +167,50 @@ class _DashboardState extends State<Dashboard> with RouteAware{
                 const SizedBox(height: 16),
 
                 // Daily Quiz Section
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const QuizFrame(),
-                            ),
-                          );
-                        },
-                        child: const Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                "Daily Quiz",
-                                style: TextStyle(
-                                  color: Colors.green,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const QuizFrame()),
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  "Daily Quiz",
+                                  style: TextStyle(
+                                    color: Colors.green,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
                         ),
-                      ),
-
-                      const SizedBox(height: 12),
-                      const Text(
-                        "Complete the daily quiz to keep track",
-                        style: TextStyle(fontSize: 14),
-                      ),
-                      const SizedBox(height: 12),
-                      const LinearProgressIndicator(
-                        value: 0.5,
-                        color: Colors.green,
-                        backgroundColor: Colors.white,
-                        minHeight: 8,
-                      ),
-                    ],
+                        SizedBox(height: 12),
+                        Text(
+                          "Complete the daily quiz to keep track",
+                          style: TextStyle(fontSize: 14),
+                        ),
+                        SizedBox(height: 12),
+                        LinearProgressIndicator(
+                          value: 0.5,
+                          color: Colors.green,
+                          backgroundColor: Colors.white,
+                          minHeight: 8,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 80),

@@ -53,37 +53,84 @@ class _transportationState extends State<transportation> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Survey Form'),
-      ),
-      body: Column(
-        children: [
-          LinearProgressIndicator(
-            value: _progress,
-            backgroundColor: Colors.grey[200],
-            color: Colors.blue,
+    return WillPopScope(
+      onWillPop: () async {
+        final shouldLeave = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Leave Quizz?'),
+            content: const Text('Are you sure you want to leave the quiz? All progress will be lost.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false), // Stay
+                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey),),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(true), // Leave
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.greenAccent),
+                child: const Text('Leave', style: TextStyle(color: Colors.black)),
+              ),
+            ],
           ),
-          Expanded(
-            child: PageView.builder(
-              controller: _pageController,
-              onPageChanged: (index) {
-                setState(() {
-                  _currentPage = index;
-                  _progress = (_currentPage + 1) / questions.length;
-                });
-              },
-              itemCount: questions.length,
-              itemBuilder: (context, index) {
-                return QuestionPage(
-                  question: questions[index].question,
-                  choices: questions[index].choices,
-                  onNext: _nextPage,
-                );
-              },
+        );
+
+        return shouldLeave ?? false;
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFF011526),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          title: const Text('Transportation', style: TextStyle(color: Colors.greenAccent)),
+          iconTheme: const IconThemeData(color: Colors.greenAccent),
+        ),
+        body: Container(          decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF011526),
+              Color(0xFF012E40),
+              Color(0xFF025959),
+              Color(0xFF02735E),
+              Color(0xFF038C65),
+            ],
+          ),
+        ),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                FractionallySizedBox(
+                  widthFactor: 0.9, // 80% of the screen width
+                  child: LinearProgressIndicator(
+                    value: _progress,
+                    backgroundColor: Colors.grey[200],
+                    color: Colors.greenAccent,
+                  ),
+                ),
+                Expanded(
+                  child: PageView.builder(
+                    controller: _pageController,
+                    onPageChanged: (index) {
+                      setState(() {
+                        _currentPage = index;
+                        _progress = (_currentPage + 1) / questions.length;
+                      });
+                    },
+                    itemCount: questions.length,
+                    itemBuilder: (context, index) {
+                      return QuestionPage(
+                        question: questions[index].question,
+                        choices: questions[index].choices,
+                        onNext: _nextPage,
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

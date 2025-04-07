@@ -12,21 +12,30 @@ class QuizFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF011526),
+      appBar: AppBar(
+        title: const Text(
+          "UNI GREEN",
+          style: TextStyle(
+              color: Colors.greenAccent,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+          ),
+        ),
+        actions: [
+          IconButton(
+              onPressed: (){},
+              icon: Icon(Icons.report_gmailerrorred)
+          )
+        ],
+        backgroundColor: Colors.transparent,
+        iconTheme: IconThemeData(color:Colors.greenAccent),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'UNI GREEN',
-                style: TextStyle(
-                  color: Colors.greenAccent,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 16),
               Expanded(
                 child: Container(
                   padding: const EdgeInsets.all(16.0),
