@@ -43,11 +43,11 @@ class _homeState extends State<HomeQuiz> {
     ),
     Question(
       question: 'How warm do you keep your home in winter?',
-      choices: ['Everyday', 'A few times a week', 'Rarely', 'Never'],
+      choices: ['Below 14C', '14-17 C', '18-21 C', 'Over 21 C'],
     ),
     Question(
-      question: 'Do you consume dairy products regularly?',
-      choices: ['Everyday', 'A few times a week', 'Rarely', 'Never'],
+      question: 'What is your annual electricity consumption? (kWh)',
+      choices: ['Less than 1,000 kWh', '1,000-2,000 kWh', '2,000-4,000 kWh', 'More than 4,000 kWh'],
     ),
   ];
 
