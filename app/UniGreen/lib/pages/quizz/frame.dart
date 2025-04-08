@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'transportation.dart';
 import 'home.dart';
 import 'diet.dart';
-import 'waste.dart';
-import 'ressources.dart';
+import 'stuff.dart';
 
 class QuizFrame extends StatelessWidget {
   const QuizFrame({Key? key}) : super(key: key);
@@ -58,8 +57,7 @@ class QuizFrame extends StatelessWidget {
                       quizButton(context, 'Transportation', const transportation()),
                       quizButton(context, 'Home Activity', const HomeQuiz()),
                       quizButton(context, 'Diet', const DietQuiz()),
-                      quizButton(context, 'Waste and Recycling', const WasteQuiz()),
-                      quizButton(context, 'Water and Natural Resources', const WaterQuiz()),
+                      quizButton(context, 'Stuff', const StuffQuiz()),
                     ],
                   ),
                 ),
