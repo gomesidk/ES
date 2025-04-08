@@ -12,31 +12,43 @@ class Dashboard extends StatefulWidget {
   State<Dashboard> createState() => _DashboardState();
 }
 
-class _DashboardState extends State<Dashboard> with RouteAware{
-  String username = "user";
+class _DashboardState extends State<Dashboard> with RouteAware {
+  late SharedPreferences prefs;
+  String username = 'user';
 
   Future<void> loadInfo() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    username = prefs.getString('username') ?? 'user';
+    prefs = await SharedPreferences.getInstance();
+    final storedName = prefs.getString('username');
+
+    if (storedName != null && storedName != 'user') {
+      setState(() {
+        username = storedName;
+      });
+      return;
+    }
+
     User? currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser == null) {
+      return;
+    }
 
-    if (username == 'user') {
-      try {
-        DocumentSnapshot userDoc = await FirebaseFirestore.instance
-            .collection('users')
-            .doc(currentUser!.uid)
-            .get();
+    try {
+      DocumentSnapshot userDoc = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(currentUser.uid)
+          .get();
 
-        if (userDoc.exists) {
-          setState(() {
-            username = userDoc['name'] ?? 'user';
-          });
-        }
-        prefs.setString('username', username);
+      if (userDoc.exists) {
+        final fetchedName = userDoc['display_name'] ?? 'user';
 
-      } catch (e) {
-        username = 'user';
+        setState(() {
+          username = fetchedName;
+        });
+
+        await prefs.setString('username', fetchedName);
       }
+    } catch (e) {
+      print("Error fetching Firestore user: $e");
     }
   }
 
@@ -44,6 +56,11 @@ class _DashboardState extends State<Dashboard> with RouteAware{
   void initState() {
     super.initState();
     loadInfo();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   @override
