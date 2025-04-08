@@ -11,12 +11,14 @@ class QuestionPage extends StatefulWidget {
   final String question;
   final List<String> choices;
   final Function(String) onNext;
+  final bool isLastQuestion;
 
   const QuestionPage({
     super.key,
     required this.question,
     required this.choices,
     required this.onNext,
+    required this.isLastQuestion,
   });
 
   @override
@@ -52,30 +54,24 @@ class _QuestionPageState extends State<QuestionPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: Row(
                   children: [
-                    Row(
-                      children: [
-                        Checkbox(
-                          value: isSelected,
-                          onChanged: (_) {
-                            setState(() {
-                              selectedChoice = choice;
-                            });
-                          },
-                          checkColor: Colors.black, // Color of the check (tick) icon inside
-                          fillColor: WidgetStateProperty.resolveWith((states) {
-                            if (states.contains(WidgetState.selected)) {
-                              return Colors.white; // Background color when selected (white)
-                            }
-                          }),
-                          side: const BorderSide(color: Colors.white), // Border color (white)
-                        ),
-                        Text(
-                          choice,
-                          style: const TextStyle(color: Colors.white), // Text color (white)
-                        ),
-                      ],
+                    Checkbox(
+                      value: isSelected,
+                      onChanged: (_) {
+                        setState(() {
+                          selectedChoice = choice;
+                        });
+                      },
+                      checkColor: Colors.black,
+                      fillColor: MaterialStateProperty.all(Colors.white),
+                      side: const BorderSide(color: Colors.white),
                     ),
-
+                    Expanded( // Wrap Text in Expanded to handle overflow
+                      child: Text(
+                        choice,
+                        style: const TextStyle(color: Colors.white),
+                        overflow: TextOverflow.ellipsis, // Ensure text truncates if too long
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -83,16 +79,12 @@ class _QuestionPageState extends State<QuestionPage> {
           }),
           const SizedBox(height: 20),
           SizedBox(
-            width: MediaQuery.of(context).size.width * 0.8, // fixed typo: 080 -> 0.8
+            width: MediaQuery.of(context).size.width * 0.8,
             child: ElevatedButton(
               style: ButtonStyle(
-                backgroundColor: WidgetStateProperty.resolveWith<Color>(
-                      (states) {
-                    return const Color(0xFF011526);
-                  },
-                ),
-                foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
-                padding: WidgetStateProperty.all<EdgeInsets>(
+                backgroundColor: MaterialStateProperty.all<Color>(const Color(0xFF011526)),
+                foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+                padding: MaterialStateProperty.all<EdgeInsets>(
                   const EdgeInsets.symmetric(vertical: 16),
                 ),
                 shape: MaterialStateProperty.all<RoundedRectangleBorder>(
@@ -101,8 +93,16 @@ class _QuestionPageState extends State<QuestionPage> {
                   ),
                 ),
               ),
-              onPressed: selectedChoice == null ? null : () => widget.onNext(selectedChoice!),
-              child: const Text("Next Question"),
+              onPressed: selectedChoice == null
+                  ? null
+                  : () {
+                if (widget.isLastQuestion) {
+                  Navigator.pop(context);  // Finish quiz, navigate back
+                } else {
+                  widget.onNext(selectedChoice!);
+                }
+              },
+              child: Text(widget.isLastQuestion ? "Finish Quiz" : "Next Question"),
             ),
           ),
         ],

@@ -143,6 +143,7 @@ class _transportationState extends State<transportation> {
                         question: questions[index].question,
                         choices: questions[index].choices,
                         onNext: _nextPage,
+                        isLastQuestion: index == questions.length - 1,
                       );
                     },
                   ),

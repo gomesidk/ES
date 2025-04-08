@@ -139,6 +139,7 @@ class _homeState extends State<HomeQuiz> {
                         question: questions[index].question,
                         choices: questions[index].choices,
                         onNext: _nextPage,
+                        isLastQuestion: index == questions.length - 1,
                       );
                     },
                   ),

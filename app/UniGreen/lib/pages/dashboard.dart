@@ -201,18 +201,18 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  "Daily Quiz",
-                                  style: TextStyle(
-                                    color: Colors.green,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "Daily Quiz",
+                                style: TextStyle(
+                                  color: Colors.green,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
-                            ],
+                            ),
+                          ],
                         ),
                         SizedBox(height: 12),
                         Text(
@@ -228,6 +228,47 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                         ),
                       ],
                     ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // New Daily Activities Section
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "Daily Activities",
+                              style: TextStyle(
+                                color: Colors.green,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 12),
+                      Text(
+                        "Track your daily activities here.",
+                        style: TextStyle(fontSize: 14),
+                      ),
+                      SizedBox(height: 12),
+                      LinearProgressIndicator(
+                        value: 0.3,
+                        color: Colors.green,
+                        backgroundColor: Colors.white,
+                        minHeight: 8,
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 80),

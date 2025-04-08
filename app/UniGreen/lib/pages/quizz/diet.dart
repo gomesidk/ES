@@ -99,19 +99,20 @@ class _dietState extends State<DietQuiz> {
           title: const Text('Diet', style: TextStyle(color: Colors.greenAccent)),
           iconTheme: const IconThemeData(color: Colors.greenAccent),
         ),
-        body: Container(          decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF011526),
-              Color(0xFF012E40),
-              Color(0xFF025959),
-              Color(0xFF02735E),
-              Color(0xFF038C65),
-            ],
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
           ),
-        ),
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
@@ -139,6 +140,7 @@ class _dietState extends State<DietQuiz> {
                         question: questions[index].question,
                         choices: questions[index].choices,
                         onNext: _nextPage,
+                        isLastQuestion: index == questions.length - 1,
                       );
                     },
                   ),
