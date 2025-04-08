@@ -3,15 +3,14 @@ import 'package:flutter/material.dart';
 
 import '../../widgets/question.dart';
 
-class transportation extends StatefulWidget {
-  const transportation({super.key});
+class Transportation extends StatefulWidget {
+  const Transportation({super.key});
 
   @override
-  State<transportation> createState() => _transportationState();
+  State<Transportation> createState() => _TransportationState();
 }
 
-class _transportationState extends State<transportation> {
-
+class _TransportationState extends State<Transportation> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
   double _progress = 0.0;
@@ -19,45 +18,89 @@ class _transportationState extends State<transportation> {
   List<Question> questions = [
     Question(
       question: 'How often do you walk?',
-      choices: ['Every day', '3-4 times a week', '1-2 times a week', 'Rarely'],
+      choices: {
+        'Every day': 5,
+        '3-4 times a week': 3,
+        '1-2 times a week': 2,
+        'Rarely': 1,
+      },
     ),
     Question(
       question: 'How often do you use a bicycle as a mode of transport?',
-      choices: ['Every day', '3-4 times a week', '1-2 times a week', 'Rarely'],
+      choices: {
+        'Every day': 5,
+        '3-4 times a week': 3,
+        '1-2 times a week': 2,
+        'Rarely': 1,
+      },
     ),
     Question(
       question: 'How often do you take public transportation (bus, train, subway)?',
-      choices: ['Everyday', 'A few times a week', 'Rarely', 'Never'],
+      choices: {
+        'Everyday': 5,
+        'A few times a week': 4,
+        'Rarely': 2,
+        'Never': 0,
+      },
     ),
     Question(
       question: 'How often do you travel by car?',
-      choices: ['Every day', '3-4 times a week', '1-2 times a week', 'Rarely'],
+      choices: {
+        'Every day': 10,
+        '3-4 times a week': 7,
+        '1-2 times a week': 4,
+        'Rarely': 2,
+      },
     ),
     Question(
       question: 'How often do you fly by plane?',
-      choices: ['Never', 'Once a year', '2-3 times a year', 'More than 3 times a year'],
+      choices: {
+        'Never': 0,
+        'Once a year': 2,
+        '2-3 times a year': 5,
+        'More than 3 times a year': 10,
+      },
     ),
     Question(
       question: 'How many vehicles do you own or use?',
-      choices: ['None', '1', '2', '3 or more'],
+      choices: {
+        'None': 0,
+        '1': 2,
+        '2': 4,
+        '3 or more': 6,
+      },
     ),
     Question(
       question: 'What type of fuel does your vehicle use?',
-      choices: ['Gasoline', 'Diesel', 'Eletric', 'Hybrid', 'Other'],
+      choices: {
+        'Gasoline': 6,
+        'Diesel': 7,
+        'Electric': 0,
+        'Hybrid': 3,
+        'Other': 5,
+      },
     ),
     Question(
       question: 'What is the engine displacement of your vehicle? Only answer if your vehicle is not electric. Skip if your vehicle is electric.',
-      choices: ['Small car (under 1,000cc)', 'Medium car (1,000cc to 2,000cc)', 'Large car (over 2,000cc)'],
+      choices: {
+        'Small car (under 1,000cc)': 3,
+        'Medium car (1,000cc to 2,000cc)': 5,
+        'Large car (over 2,000cc)': 8,
+      },
     ),
     Question(
       question: 'When you travel by car, you usually:',
-      choices: ['share the ride with other people', 'drive alone'],
+      choices: {
+        'share the ride with other people': 3,
+        'drive alone': 6,
+      },
     ),
   ];
 
-  List<String> answers = [];
+  List<Map<String, int>> answers = [];
 
-  void _nextPage(String answer) {
+  // Corrected the parameter type from Map<String, Int> to Map<String, int>
+  void _nextPage(Map<String, int> answer) {
     if (_currentPage < questions.length) {
       answers.add(answer);
     }
@@ -78,12 +121,12 @@ class _transportationState extends State<transportation> {
         final shouldLeave = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Leave Quizz?'),
+            title: const Text('Leave Quiz?'),
             content: const Text('Are you sure you want to leave the quiz? All progress will be lost.'),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false), // Stay
-                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey),),
+                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey)),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(true), // Leave
@@ -103,19 +146,20 @@ class _transportationState extends State<transportation> {
           title: const Text('Transportation', style: TextStyle(color: Colors.greenAccent)),
           iconTheme: const IconThemeData(color: Colors.greenAccent),
         ),
-        body: Container(          decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF011526),
-              Color(0xFF012E40),
-              Color(0xFF025959),
-              Color(0xFF02735E),
-              Color(0xFF038C65),
-            ],
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
           ),
-        ),
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(

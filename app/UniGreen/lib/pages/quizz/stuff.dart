@@ -19,41 +19,81 @@ class _stuffState extends State<StuffQuiz> {
   List<Question> questions = [
     Question(
       question: 'How often do you buy new clothes?',
-      choices: ['Very rarely (less than once per season)', 'A few times per season (1-3 times)', 'Frequently (1-2 times a month)', 'Almost every month (more than 2 times per month)'],
+      choices: {
+        'Very rarely (less than once per season)': 1,
+        'A few times per season (1-3 times)': 2,
+        'Frequently (1-2 times a month)': 3,
+        'Almost every month (more than 2 times per month)': 4,
+      },
     ),
     Question(
       question: 'When you buy clothes, do you prefer:',
-      choices: ['Sustainable or second-hand brands', 'Common brands, but I avoid fast fashion', 'Fast fashion (low-cost, trendy clothing)', 'I don’t care about the origin or sustainability'],
+      choices: {
+        'Sustainable or second-hand brands': -5,  // Negative value for sustainability
+        'Common brands, but I avoid fast fashion': -3,
+        'Fast fashion (low-cost, trendy clothing)': 5,
+        'I don’t care about the origin or sustainability': 6,
+      },
     ),
     Question(
       question: 'How do you handle broken or damaged products in your home (electronics, furniture, etc.)?',
-      choices: ['I try to repair or reuse them', 'I take them for professional repairs', 'I throw them away and buy new ones', 'I’ve never had a problem with this'],
+      choices: {
+        'I try to repair or reuse them': -5,  // Positive impact
+        'I take them for professional repairs': -3,
+        'I throw them away and buy new ones': 5,
+        'I’ve never had a problem with this': 0,
+      },
     ),
     Question(
       question: 'What is your predominant diet?',
-      choices: ['I never use disposable plastics', 'I occasionally use them but try to avoid them', 'I use them frequently but try to recycle', 'I use them often, without concern'],
+      choices: {
+        'I try to repair or reuse them': -5,  // Positive impact
+        'I take them for professional repairs': -3,
+        'I throw them away and buy new ones': 5,
+        'I’ve never had a problem with this': 0,
+      },
     ),
     Question(
       question: 'How often do you buy new electronic products?',
-      choices: ['Once a year or less', 'A few times a year', 'Frequently', 'Whenever a new model is released'],
+      choices: {
+        'Once a year or less': 1,
+        'A few times a year': 2,
+        'Frequently': 3,
+        'Whenever a new model is released': 5,
+      },
     ),
     Question(
       question: 'Do you recycle or donate old electronics, clothes, and other goods',
-      choices: ['Always', 'Sometimes', 'Rarely', 'Never'],
+      choices: {
+        'Always': -5,
+        'Sometimes': -3,
+        'Rarely': 3,
+        'Never': 5,
+      },
     ),
     Question(
       question: 'How often do you repair items (appliances, furniture) instead of replacing them?',
-      choices: ['Always', 'Sometimes', 'Rarely', 'Never'],
+      choices: {
+        'Always': -5,  // Positive impact
+        'Sometimes': -3,
+        'Rarely': 3,
+        'Never': 5,
+      },
     ),
     Question(
       question: 'Do you prefer buying products with a long lifespan or disposable products?',
-      choices: ['I prefer long-lasting, durable products', 'I buy whatever is cheaper', 'I  buy disposable products often', 'I don´t care about lifespan'],
+      choices: {
+        'I prefer long-lasting, durable products': -5,  // Positive for sustainability
+        'I buy whatever is cheaper': 3,
+        'I buy disposable products often': 5,
+        'I don’t care about lifespan': 4,
+      },
     ),
   ];
 
-  List<String> answers = [];
+  List<Map<String, int>> answers = [];
 
-  void _nextPage(String answer) {
+  void _nextPage(Map<String, int> answer) {
     if (_currentPage < questions.length) {
       answers.add(answer);
     }

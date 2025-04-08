@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 class Question {
   final String question;
-  final List<String> choices;
+  final Map<String, int> choices; // A map of choice to associated value
 
   Question({required this.question, required this.choices});
 }
 
 class QuestionPage extends StatefulWidget {
   final String question;
-  final List<String> choices;
-  final Function(String) onNext;
+  final Map<String, int> choices; // A map of choice to associated value
+  final Function(Map<String, int>) onNext;
   final bool isLastQuestion;
 
   const QuestionPage({
@@ -26,7 +26,7 @@ class QuestionPage extends StatefulWidget {
 }
 
 class _QuestionPageState extends State<QuestionPage> {
-  String? selectedChoice;
+  Map<String, int>? selectedChoice;
 
   @override
   Widget build(BuildContext context) {
@@ -41,13 +41,15 @@ class _QuestionPageState extends State<QuestionPage> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),
-          ...widget.choices.map((choice) {
-            final isSelected = choice == selectedChoice;
+          // Iterate over the map keys to get the choices
+          ...widget.choices.entries.map((entry) {
+            final choice = entry.key; // Choice label
+            final isSelected = choice == selectedChoice; // Check if it's selected
 
             return InkWell(
               onTap: () {
                 setState(() {
-                  selectedChoice = choice;
+                  selectedChoice = choice as Map<String, int>?; // Update selected choice
                 });
               },
               child: Padding(
@@ -58,7 +60,7 @@ class _QuestionPageState extends State<QuestionPage> {
                       value: isSelected,
                       onChanged: (_) {
                         setState(() {
-                          selectedChoice = choice;
+                          selectedChoice = choice as Map<String, int>?; // Update selected choice
                         });
                       },
                       checkColor: Colors.black,
@@ -76,7 +78,7 @@ class _QuestionPageState extends State<QuestionPage> {
                 ),
               ),
             );
-          }),
+          }).toList(),
           const SizedBox(height: 20),
           SizedBox(
             width: MediaQuery.of(context).size.width * 0.8,
@@ -97,9 +99,9 @@ class _QuestionPageState extends State<QuestionPage> {
                   ? null
                   : () {
                 if (widget.isLastQuestion) {
-                  Navigator.pop(context);  // Finish quiz, navigate back
+                  Navigator.pop(context); // Finish quiz, navigate back
                 } else {
-                  widget.onNext(selectedChoice!);
+                  widget.onNext(selectedChoice!); // Pass the selected choice to the onNext function
                 }
               },
               child: Text(widget.isLastQuestion ? "Finish Quiz" : "Next Question"),
