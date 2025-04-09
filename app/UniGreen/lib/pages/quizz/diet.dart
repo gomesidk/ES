@@ -19,41 +19,82 @@ class _dietState extends State<DietQuiz> {
   List<Question> questions = [
     Question(
       question: 'How often do you consume red meat (beef, pork)?',
-      choices: ['Every day', '3-4 times a week', '1-2 times a week', 'Rarely'],
+      choices: {
+        'Every day': 5,
+        '3-4 times a week': 4,
+        '1-2 times a week': 3,
+        'Rarely': 1,
+      },
     ),
     Question(
       question: 'Do you consume plant-based foods (vegetables, legumes, fruits) every day?',
-      choices: ['Everyday', 'A few times a week', 'Rarely', 'Never'],
+      choices: {
+        'Everyday': -5,
+        'A few times a week': -3,
+        'Rarely': -1,
+        'Never': 0,
+      },
     ),
     Question(
-      question: 'Do you regularly consume organic food??',
-      choices: ['Everyday', 'A few times a week', 'Rarely', 'Never'],
+      question: 'Do you regularly consume organic food?',
+      choices: {
+        'Everyday': -5,
+        'A few times a week': -3,
+        'Rarely': -1,
+        'Never': 0,
+      },
     ),
     Question(
       question: 'What is your predominant diet?',
-      choices: ['Vegetarian/Vegan', 'Predominantly vegetarian (occasionally meat)', 'Mixed (meat and vegetables)', 'Predominantly carnivorous (lots of red meat)'],
+      choices: {
+        'Vegetarian/Vegan': -10,
+        'Predominantly vegetarian (occasionally meat)': -5,
+        'Mixed (meat and vegetables)': 0,
+        'Predominantly carnivorous (lots of red meat)': 10,
+      },
     ),
     Question(
       question: 'How do you manage food waste in your home?',
-      choices: ['I always try to reuse or compost', 'I try to use leftovers but sometimes waste food', 'I often buy more than I can consume and throw food away', 'I don’t worry much about food waste'],
+      choices: {
+        'I always try to reuse or compost': -5,
+        'I try to use leftovers but sometimes waste food': -2,
+        'I often buy more than I can consume and throw food away': 5,
+        'I don’t worry much about food waste': 10,
+      },
     ),
     Question(
       question: 'How often do you buy processed or packaged foods (e.g., fast food, frozen foods)?',
-      choices: ['Every day', '3-4 times a week', '1-2 times a week', 'Rarely'],
+      choices: {
+        'Every day': 5,
+        '3-4 times a week': 4,
+        '1-2 times a week': 3,
+        'Rarely': 1,
+      },
     ),
     Question(
       question: 'Do you follow any sustainable eating practices (e.g., reducing food waste, buying local produce)?',
-      choices: ['Everyday', 'A few times a week', 'Rarely', 'Never'],
+      choices: {
+        'Everyday': -5,
+        'A few times a week': -3,
+        'Rarely': -1,
+        'Never': 0,
+      },
     ),
     Question(
       question: 'Do you consume dairy products regularly?',
-      choices: ['Everyday', 'A few times a week', 'Rarely', 'Never'],
+      choices: {
+        'Everyday': 5,
+        'A few times a week': 3,
+        'Rarely': 2,
+        'Never': 0,
+      },
     ),
   ];
 
-  List<String> answers = [];
+  int diet_kg = 0;
+  List<Map<String, int>> answers = [];
 
-  void _nextPage(String answer) {
+  void _nextPage(Map<String, int> answer) {
     if (_currentPage < questions.length) {
       answers.add(answer);
     }
@@ -99,19 +140,20 @@ class _dietState extends State<DietQuiz> {
           title: const Text('Diet', style: TextStyle(color: Colors.greenAccent)),
           iconTheme: const IconThemeData(color: Colors.greenAccent),
         ),
-        body: Container(          decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF011526),
-              Color(0xFF012E40),
-              Color(0xFF025959),
-              Color(0xFF02735E),
-              Color(0xFF038C65),
-            ],
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
           ),
-        ),
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
@@ -139,6 +181,7 @@ class _dietState extends State<DietQuiz> {
                         question: questions[index].question,
                         choices: questions[index].choices,
                         onNext: _nextPage,
+                        isLastQuestion: index == questions.length - 1,
                       );
                     },
                   ),

@@ -19,41 +19,79 @@ class _homeState extends State<HomeQuiz> {
   List<Question> questions = [
     Question(
       question: 'How many people live in your home?',
-      choices: ['1-2 people', '3-4 people', '5-6 people', '7 or more people'],
+      choices: {
+        '1-2 people': 1,
+        '3-4 people': 2,
+        '5-6 people': 3,
+        '7 or more people': 4,
+      },
     ),
     Question(
       question: 'How many bedrooms does your home have?',
-      choices: ['1-2 bedrooms', '3-4 bedrooms', '5 or more bedrooms'],
+      choices: {
+        '1-2 bedrooms': 1,
+        '3-4 bedrooms': 2,
+        '5 or more bedrooms': 3,
+      },
     ),
     Question(
       question: 'How is your home home/cooling system?/ How do you heat and cool your home?',
-      choices: ['Gas', 'Oil', 'Eletricity', 'Wood', 'Heatpump'],
+      choices: {
+        'Gas': 3,
+        'Oil': 4,
+        'Electricity': 2,
+        'Wood': 5,
+        'Heatpump': 1,
+      },
     ),
     Question(
       question: 'Do you generate any of your own energy? Select any that apply',
-      choices: ['Solar', 'Wind', 'Hydropower', 'Any'],
+      choices: {
+        'Solar': -5,  // Negative because it reduces carbon footprint
+        'Wind': -4,
+        'Hydropower': -3,
+        'Any': -2,
+      },
     ),
     Question(
       question: 'Is your electricity coming from renewable generation?',
-      choices: ['Yes, 100%', 'Yes, but not at 100%', 'I don´t know', 'No'],
+      choices: {
+        'Yes, 100%': -5,  // Fully renewable energy is good
+        'Yes, but not at 100%': -3,
+        'I don’t know': 0,
+        'No': 5,  // High impact if not renewable
+      },
     ),
     Question(
       question: 'Do you regularly turn off lights and not leave your appliances on standby?',
-      choices: ['Yes', 'No'],
+      choices: {
+        'Yes': -5,  // Positive impact
+        'No': 5,    // Negative impact
+      },
     ),
     Question(
       question: 'How warm do you keep your home in winter?',
-      choices: ['Below 14C', '14-17 C', '18-21 C', 'Over 21 C'],
+      choices: {
+        'Below 14C': 1,  // Lower temperature, lower energy use
+        '14-17 C': 2,
+        '18-21 C': 3,
+        'Over 21 C': 4,  // High temperature, higher energy use
+      },
     ),
     Question(
       question: 'What is your annual electricity consumption? (kWh)',
-      choices: ['Less than 1,000 kWh', '1,000-2,000 kWh', '2,000-4,000 kWh', 'More than 4,000 kWh'],
+      choices: {
+        'Less than 1,000 kWh': 1,
+        '1,000-2,000 kWh': 2,
+        '2,000-4,000 kWh': 3,
+        'More than 4,000 kWh': 4,
+      },
     ),
   ];
 
-  List<String> answers = [];
+  List<Map<String, int>> answers = [];
 
-  void _nextPage(String answer) {
+  void _nextPage(Map<String, int> answer) {
     if (_currentPage < questions.length) {
       answers.add(answer);
     }
@@ -139,6 +177,7 @@ class _homeState extends State<HomeQuiz> {
                         question: questions[index].question,
                         choices: questions[index].choices,
                         onNext: _nextPage,
+                        isLastQuestion: index == questions.length - 1,
                       );
                     },
                   ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unigreen/pages/quizz/frame.dart';
 
+
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
 
@@ -32,7 +33,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
 
         if (isFirstTime) {
           _showWelcomeDialog();
-        }
+        };
       } else {
         _checkWelcomeDialog(); // Retry on next frame
       }
