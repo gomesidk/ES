@@ -72,6 +72,20 @@ class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: const Text('Profile'),
+        ),
+        body: const Center(child: Text("Profile"))
+    );
+  }
+
+  /*
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF011526),
         automaticallyImplyLeading: false,
@@ -230,4 +244,6 @@ class _surelogoutState extends State<surelogout> {
       ],
     );
   }
+
+   */
 }

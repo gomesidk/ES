@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unigreen/auth/login.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:email_validator/email_validator.dart';
@@ -51,18 +52,34 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   Future signUp() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
     final isValid = formKey.currentState!.validate();
     if (!isValid) return;
+
+    // Show loading dialog while signing up
     showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (context) => const Center(child: CircularProgressIndicator()));
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(child: CircularProgressIndicator()),
+    );
+
     try {
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
+
+      // Clear previous preferences and set the new values
+      await prefs.clear();
       await uploadInfo();
+
+      // Set the flag for first-time user
+      prefs.setBool('isFirstTimeUser', true);
+
+      // Close the loading dialog
+      Navigator.of(context).pop();
+
+      // Pop to the main route and let Home handle it
       navigatorKey.currentState!.popUntil((route) => route.isFirst);
     } on FirebaseAuthException catch (e) {
       Utils.showSnackBar(e.message);
