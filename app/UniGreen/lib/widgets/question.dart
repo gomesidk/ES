@@ -9,7 +9,7 @@ class Question {
 
 class QuestionPage extends StatefulWidget {
   final String question;
-  final Map<String, int> choices; // A map of choice to associated value
+  final Map<String, int> choices;
   final Function(Map<String, int>) onNext;
   final bool isLastQuestion;
 
@@ -41,15 +41,14 @@ class _QuestionPageState extends State<QuestionPage> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),
-          // Iterate over the map keys to get the choices
           ...widget.choices.entries.map((entry) {
-            final choice = entry.key; // Choice label
-            final isSelected = choice == selectedChoice; // Check if it's selected
+            final choice = entry.key;
+            final isSelected = selectedChoice?.containsKey(choice) ?? false;
 
             return InkWell(
               onTap: () {
                 setState(() {
-                  selectedChoice = choice as Map<String, int>?; // Update selected choice
+                  selectedChoice = {choice: entry.value};
                 });
               },
               child: Padding(
@@ -60,18 +59,18 @@ class _QuestionPageState extends State<QuestionPage> {
                       value: isSelected,
                       onChanged: (_) {
                         setState(() {
-                          selectedChoice = choice as Map<String, int>?; // Update selected choice
+                          selectedChoice = {choice: entry.value};
                         });
                       },
                       checkColor: Colors.black,
                       fillColor: MaterialStateProperty.all(Colors.white),
                       side: const BorderSide(color: Colors.white),
                     ),
-                    Expanded( // Wrap Text in Expanded to handle overflow
+                    Expanded(
                       child: Text(
                         choice,
                         style: const TextStyle(color: Colors.white),
-                        overflow: TextOverflow.ellipsis, // Ensure text truncates if too long
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -86,23 +85,15 @@ class _QuestionPageState extends State<QuestionPage> {
               style: ButtonStyle(
                 backgroundColor: MaterialStateProperty.all<Color>(const Color(0xFF011526)),
                 foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
-                padding: MaterialStateProperty.all<EdgeInsets>(
-                  const EdgeInsets.symmetric(vertical: 16),
-                ),
+                padding: MaterialStateProperty.all<EdgeInsets>(const EdgeInsets.symmetric(vertical: 16)),
                 shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
               ),
               onPressed: selectedChoice == null
                   ? null
                   : () {
-                if (widget.isLastQuestion) {
-                  Navigator.pop(context); // Finish quiz, navigate back
-                } else {
-                  widget.onNext(selectedChoice!); // Pass the selected choice to the onNext function
-                }
+                widget.onNext(selectedChoice!);
               },
               child: Text(widget.isLastQuestion ? "Finish Quiz" : "Next Question"),
             ),

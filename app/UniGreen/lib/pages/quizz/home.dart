@@ -1,5 +1,6 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../widgets/question.dart';
 
@@ -91,19 +92,48 @@ class _homeState extends State<HomeQuiz> {
 
   List<Map<String, int>> answers = [];
 
-  void _nextPage(Map<String, int> answer) {
+  int _calculateTotal() {
+    int total = 0;
+    for (var answer in answers) {
+      total += answer.values.first;  // Assumes each answer has only one value
+    }
+    return total;
+  }
+
+  void _nextPage(Map<String, int> answer) async {
     if (_currentPage < questions.length) {
       answers.add(answer);
     }
 
-    if (_currentPage < questions.length - 1) {
+    if (_currentPage == questions.length - 1) {
+      final total = _calculateTotal();  // Calculate the sum of selected answers
+
+      try {
+        final firebaseInstance = FirebaseFirestore.instance;
+        await firebaseInstance.collection('quiz').add({
+          'home': total,
+        });
+
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setInt('home', total);
+
+        // Optional: Small delay to ensure logs are visible
+        await Future.delayed(const Duration(milliseconds: 300));
+
+        Navigator.pop(context);
+      } catch (e) {
+        print("Error storing result: $e");
+      }
+
+    } else {
       setState(() {
         _currentPage++;
-        _progress = (_currentPage + 1) / questions.length;
+        _progress = _currentPage / questions.length;
       });
-      _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
+      _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -134,22 +164,23 @@ class _homeState extends State<HomeQuiz> {
         backgroundColor: const Color(0xFF011526),
         appBar: AppBar(
           backgroundColor: Colors.transparent,
-          title: const Text('Diet', style: TextStyle(color: Colors.greenAccent)),
+          title: const Text('Home', style: TextStyle(color: Colors.greenAccent)),
           iconTheme: const IconThemeData(color: Colors.greenAccent),
         ),
-        body: Container(          decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF011526),
-              Color(0xFF012E40),
-              Color(0xFF025959),
-              Color(0xFF02735E),
-              Color(0xFF038C65),
-            ],
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
           ),
-        ),
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(

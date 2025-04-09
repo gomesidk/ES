@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'transportation.dart';
 import 'home.dart';
 import 'diet.dart';
@@ -6,6 +7,31 @@ import 'stuff.dart';
 
 class QuizFrame extends StatelessWidget {
   const QuizFrame({Key? key}) : super(key: key);
+
+  Future<void> _handleCompleteQuiz(BuildContext context) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    bool allCategoriesCompleted = prefs.containsKey('transportation') &&
+        prefs.containsKey('home') &&
+        prefs.containsKey('stuff') &&
+        prefs.containsKey('diet');
+
+    if (allCategoriesCompleted) {
+      // Optionally, set isFirstTimeUser to false
+      await prefs.setBool('isFirstTimeUser', false);
+
+      // Pop all routes until root (main)
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    } else {
+      // Show a message if some quizzes are incomplete
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please complete all quizzes before proceeding."),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,19 +41,19 @@ class QuizFrame extends StatelessWidget {
         title: const Text(
           "UNI GREEN",
           style: TextStyle(
-              color: Colors.greenAccent,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+            color: Colors.greenAccent,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
           ),
         ),
         actions: [
           IconButton(
-              onPressed: (){},
-              icon: Icon(Icons.report_gmailerrorred)
-          )
+            onPressed: () {},
+            icon: const Icon(Icons.report_gmailerrorred),
+          ),
         ],
         backgroundColor: Colors.transparent,
-        iconTheme: IconThemeData(color:Colors.greenAccent),
+        iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
       body: SafeArea(
         child: Padding(
@@ -53,13 +79,28 @@ class QuizFrame extends StatelessWidget {
                         ),
                       ),
                       const Divider(),
-                      // transportation, food, public transport, flight, waste
                       quizButton(context, 'Transportation', const Transportation()),
                       quizButton(context, 'Home Activity', const HomeQuiz()),
                       quizButton(context, 'Diet', const DietQuiz()),
                       quizButton(context, 'Stuff', const StuffQuiz()),
                     ],
                   ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => _handleCompleteQuiz(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.greenAccent,
+                    foregroundColor: Colors.black,
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text("Complete Quiz"),
                 ),
               ),
             ],

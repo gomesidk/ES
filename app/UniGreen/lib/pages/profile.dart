@@ -68,7 +68,7 @@ class _ProfileState extends State<Profile> {
     super.initState();
     _loadUserInfo();
   }
-
+ /*
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,7 +82,9 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  /*
+  */
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -102,7 +104,9 @@ class _ProfileState extends State<Profile> {
           ),
         ],
       ),
-      body: SafeArea(
+      /*
+      body:
+      SafeArea(
         child: Container(
           height: double.infinity,
           decoration: const BoxDecoration(
@@ -190,6 +194,8 @@ class _ProfileState extends State<Profile> {
           ),
         ),
       ),
+
+       */
     );
   }
 
@@ -244,6 +250,4 @@ class _surelogoutState extends State<surelogout> {
       ],
     );
   }
-
-   */
 }

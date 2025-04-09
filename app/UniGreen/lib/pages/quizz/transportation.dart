@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../widgets/question.dart';
 
 class Transportation extends StatefulWidget {
@@ -99,19 +99,55 @@ class _TransportationState extends State<Transportation> {
 
   List<Map<String, int>> answers = [];
 
-  // Corrected the parameter type from Map<String, Int> to Map<String, int>
-  void _nextPage(Map<String, int> answer) {
+  int _calculateTotal() {
+    int total = 0;
+    for (var answer in answers) {
+      total += answer.values.first;  // Assumes each answer has only one value
+    }
+    return total;
+  }
+
+  void _nextPage(Map<String, int> answer) async {
     if (_currentPage < questions.length) {
       answers.add(answer);
     }
 
-    if (_currentPage < questions.length - 1) {
+    if (_currentPage == questions.length - 1) {
+      final total = _calculateTotal(); // Calculate the sum of selected answers
+
+      try {
+        final firebaseInstance = FirebaseFirestore.instance;
+        await firebaseInstance.collection('quiz').add({
+          'transportation': total,
+        });
+
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setInt('transportation', total);
+
+        // Optional: Small delay to ensure logs are visible
+        await Future.delayed(const Duration(milliseconds: 300));
+
+        // ✅ Pop until the root (main/AuthStreamBuilder) is reached
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      } catch (e) {
+        print("Error storing result: $e");
+      }
+    } else {
       setState(() {
         _currentPage++;
-        _progress = (_currentPage + 1) / questions.length;
+        _progress = _currentPage / questions.length;
       });
-      _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
     }
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   @override

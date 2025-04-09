@@ -1,5 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../widgets/question.dart';
 
@@ -91,20 +93,47 @@ class _dietState extends State<DietQuiz> {
     ),
   ];
 
-  int diet_kg = 0;
   List<Map<String, int>> answers = [];
 
-  void _nextPage(Map<String, int> answer) {
+  int _calculateTotal() {
+    int total = 0;
+    for (var answer in answers) {
+      total += answer.values.first;  // Assumes each answer has only one value
+    }
+    return total;
+  }
+
+  void _nextPage(Map<String, int> answer) async {
     if (_currentPage < questions.length) {
       answers.add(answer);
     }
 
-    if (_currentPage < questions.length - 1) {
+    if (_currentPage == questions.length - 1) {
+      final total = _calculateTotal();  // Calculate the sum of selected answers
+
+      try {
+        final firebaseInstance = FirebaseFirestore.instance;
+        await firebaseInstance.collection('quiz').add({
+          'diet': total,
+        });
+
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setInt('diet', total);
+
+        // Optional: Small delay to ensure logs are visible
+        await Future.delayed(const Duration(milliseconds: 300));
+
+        Navigator.pop(context);
+      } catch (e) {
+        print("Error storing result: $e");
+      }
+
+    } else {
       setState(() {
         _currentPage++;
-        _progress = (_currentPage + 1) / questions.length;
+        _progress = _currentPage / questions.length;
       });
-      _pageController.nextPage(duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
+      _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     }
   }
 

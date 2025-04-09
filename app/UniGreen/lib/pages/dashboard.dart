@@ -15,9 +15,15 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> with RouteAware {
   late SharedPreferences prefs;
   bool showdaily = false;
+  late double CARBON;
   String username = 'user';
 
-  //Todo: When Quizz is completed and only then trun the isfirsttime variable into false. That way dialog will only stop showing after completion
+  late int tr,dt,hm,st;
+  late int tr_max = 62;
+  late int dt_max = 35;
+  late int hm_max = 33;
+  late int st_max = 40;
+
 
   void _checkWelcomeDialog() {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -26,19 +32,52 @@ class _DashboardState extends State<Dashboard> with RouteAware {
       final route = ModalRoute.of(context);
       if (route != null && route.isCurrent) {
         prefs = await SharedPreferences.getInstance();
-        bool isFirstTime = prefs.getBool('isFirstTimeUser') ?? true;
-        setState(() {
-          showdaily = true;
-        });
 
-        if (isFirstTime) {
+        bool allCategoriesCompleted = prefs.containsKey('transportation') &&
+            prefs.containsKey('home') &&
+            prefs.containsKey('stuff') &&
+            prefs.containsKey('diet');
+
+        if (!allCategoriesCompleted) {
           _showWelcomeDialog();
-        };
+          setState(() {
+            showdaily = true;
+          });
+        } else {
+          setState(() {
+            showdaily = false;
+          });
+        }
+
       } else {
-        _checkWelcomeDialog(); // Retry on next frame
+        _checkWelcomeDialog();
       }
     });
   }
+
+  double progress = 0.0;
+
+  Future<void> calculateCarbon() async {
+    prefs = await SharedPreferences.getInstance();
+
+    tr = prefs.getInt("transportation") ?? 0;
+    st = prefs.getInt("stuff") ?? 0;
+    dt = prefs.getInt("diet") ?? 0;
+    hm = prefs.getInt("home") ?? 0;
+
+    CARBON = (tr + st + dt + hm) / 4.0;
+
+    int completed = 0;
+    if ((prefs.getInt("transportation") ?? 0) != 0) completed++;
+    if ((prefs.getInt("stuff") ?? 0) != 0) completed++;
+    if ((prefs.getInt("diet") ?? 0) != 0) completed++;
+    if ((prefs.getInt("home") ?? 0) != 0) completed++;
+
+    setState(() {
+      progress = completed / 4.0;
+    });
+  }
+
 
   Future<void> loadInfo() async {
     prefs = await SharedPreferences.getInstance();
@@ -84,7 +123,14 @@ class _DashboardState extends State<Dashboard> with RouteAware {
   void initState() {
     super.initState();
     loadInfo();
+    calculateCarbon();
     _checkWelcomeDialog();
+  }
+
+  @override
+  void didPopNext() {
+    super.didPopNext();
+    calculateCarbon();
   }
 
   @override
@@ -157,11 +203,11 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                const Text(
                                   "Your Impact So Far",
                                   style: TextStyle(
                                     color: Colors.green,
@@ -169,15 +215,15 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                SizedBox(height: 12),
+                                const SizedBox(height: 12),
                                 Text(
-                                  "13,1",
-                                  style: TextStyle(
+                                  (CARBON.toString() ?? "--"),  // Convert CARBON to a String if it's not null
+                                  style: const TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                Text("Kg CO2"),
+                                const Text("Kg CO2"),
                               ],
                             ),
                           ),
@@ -209,10 +255,10 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          activityRow(Icons.directions_car),
-                          activityRow(Icons.home),
-                          activityRow(Icons.shopping_cart),
-                          activityRow(Icons.bolt),
+                          activityRow(Icons.directions_car, tr.toDouble(), tr_max),  // Convert int to double
+                          activityRow(Icons.home, hm.toDouble(), hm_max),  // Convert int to double
+                          activityRow(Icons.shopping_cart, dt.toDouble(), dt_max),  // Convert int to double
+                          activityRow(Icons.bolt, st.toDouble(), st_max),  // Convert int to double
                         ],
                       ),
                     ),
@@ -232,10 +278,10 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Column(
+                          child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
+                              const Row(
                                 children: [
                                   Expanded(
                                     child: Text(
@@ -250,15 +296,15 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                                 ],
                               ),
                               SizedBox(height: 12),
-                              Text(
+                              const Text(
                                 "Complete the daily quiz to keep track",
                                 style: TextStyle(fontSize: 14),
                               ),
-                              SizedBox(height: 12),
+                              const SizedBox(height: 12),
                               LinearProgressIndicator(
-                                value: 0.5,
+                                value: progress,
                                 color: Colors.green,
-                                backgroundColor: Colors.white,
+                                backgroundColor: Colors.grey[300],
                                 minHeight: 8,
                               ),
                             ],
@@ -276,19 +322,21 @@ class _DashboardState extends State<Dashboard> with RouteAware {
     );
   }
 
-  Widget activityRow(IconData icon) {
+  Widget activityRow(IconData icon, double progress, int max) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6.0),
       child: Row(
         children: [
           Icon(icon, size: 20),
           const SizedBox(width: 8),
-          Expanded(
-            child: Container(
-              height: 12,
-              decoration: BoxDecoration(
-                color: Colors.green,
-                borderRadius: BorderRadius.circular(6),
+          Expanded(  // Wrap the progress indicator with an Expanded widget
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: progress/max, // Pass the progress value (between 0.0 and 1.0)
+                backgroundColor: Colors.grey[300], // Color for the background of the progress bar
+                valueColor: const AlwaysStoppedAnimation<Color>(Colors.green), // Color for the filled part of the progress bar
+                minHeight: 12, // Height of the progress bar
               ),
             ),
           ),
