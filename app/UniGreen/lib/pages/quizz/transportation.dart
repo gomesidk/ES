@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../home.dart';
 import '../../widgets/question.dart';
 
 class Transportation extends StatefulWidget {
@@ -127,8 +128,11 @@ class _TransportationState extends State<Transportation> {
         // Optional: Small delay to ensure logs are visible
         await Future.delayed(const Duration(milliseconds: 300));
 
-        // ✅ Pop until the root (main/AuthStreamBuilder) is reached
-        Navigator.of(context).popUntil((route) => route.isFirst);
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const Home()),
+              (Route<dynamic> route) => false,
+        );
+
       } catch (e) {
         print("Error storing result: $e");
       }

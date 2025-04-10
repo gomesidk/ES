@@ -14,11 +14,11 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> with RouteAware {
   late SharedPreferences prefs;
-  bool showdaily = false;
+  bool showdaily = true;
   late double CARBON;
   String username = 'user';
 
-  late int tr,dt,hm,st;
+  late int tr,dt,hm,st = 0;
   late int tr_max = 62;
   late int dt_max = 35;
   late int hm_max = 33;
@@ -38,12 +38,15 @@ class _DashboardState extends State<Dashboard> with RouteAware {
             prefs.containsKey('stuff') &&
             prefs.containsKey('diet');
 
-        if (!allCategoriesCompleted) {
+        bool firstTime = prefs.getBool('isFirstTimeUser') ?? true;
+
+        if (!allCategoriesCompleted && firstTime) {
           _showWelcomeDialog();
+          prefs.setBool('isFirstTimeUser', false);
           setState(() {
             showdaily = true;
           });
-        } else {
+        } else if (allCategoriesCompleted){
           setState(() {
             showdaily = false;
           });

@@ -17,10 +17,8 @@ class QuizFrame extends StatelessWidget {
         prefs.containsKey('diet');
 
     if (allCategoriesCompleted) {
-      // Optionally, set isFirstTimeUser to false
       await prefs.setBool('isFirstTimeUser', false);
 
-      // Pop all routes until root (main)
       Navigator.of(context).popUntil((route) => route.isFirst);
     } else {
       // Show a message if some quizzes are incomplete
