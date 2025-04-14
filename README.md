@@ -488,6 +488,23 @@ Learning to develop the application using Flutter Flow and dealing with platform
 
 -->
 
+#### Ready (Prepared):
+
+- The user story includes a basic visual representation (mockup).
+
+- The development team has estimated the effort required for the user story.
+
+- Clear Acceptance Criteria are provided for the feature to be considered functional.
+
+- The user story is placed in the Iteration Backlog on the project board.
+
+#### Done (Completed):
+
+- The pull request has been reviewed and received approval.
+
+- Both Acceptance and Unit Tests have successfully passed.
+
+- The feature works on a real mobile device.
 
 ### Sprint 0
 Beginning
@@ -497,6 +514,12 @@ End
 
 
 ### Sprint 1
+
+Beginning
+![alt text](sprint_prints/Beginning_Sprint1.png)
+
+End
+
 
 #### Sprint review
 
