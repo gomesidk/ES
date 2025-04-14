@@ -506,12 +506,13 @@ Created an initial quiz with questions that help calculate the user's carbon foo
 
 - **What went well:**
   - Successfully built the quiz structure.
-Balanced work throughout the sprint.
-Respected eachother´s ideas 
+  - Balanced work throughout the sprint.
+  - Respected eachother´s ideas 
 
 - **What we would do differently:**
   - Improve communication within the team when making updates to the app.
   - Schedule more frequent team meetings.
+  - Have a better time management
 
 - **Puzzels:**
   - Figuring out how to calculate the carbon footprint in FlutterFlow based on the user's answers.
