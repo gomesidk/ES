@@ -500,7 +500,7 @@ End
 
 #### Sprint review
 
--**In this sprint, we did:**
+**In this sprint, we did:**
 Created an initial quiz with questions that help calculate the user's carbon footprint based on their answers.
 
 - **What went well:**
