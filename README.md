@@ -519,8 +519,8 @@ Beginning
 ![alt text](sprint_prints/Beginning_Sprint1.png)
 
 End
-![alt text](sprint_prints/end_sprint1(1).png)
-![alt text](sprint_prints/end_sprint1(2).png)
+![alt text](sprint_prints/end_sprint1_1.png)
+![alt text](sprint_prints/end_sprint1_2.png)
 
 #### Sprint review
 
