@@ -10,14 +10,14 @@ class ConsumptionQuiz extends StatefulWidget {
   const ConsumptionQuiz({super.key});
 
   @override
-  State<ConsumptionQuiz> createState() => _consumptionState();
+  State<ConsumptionQuiz> createState() => consumptionState();
 }
 
-class _consumptionState extends State<ConsumptionQuiz> {
+class consumptionState extends State<ConsumptionQuiz> {
 
   final PageController _pageController = PageController();
-  int _currentPage = 0;
-  double _progress = 0.0;
+  int CurrentPage = 0;
+  double Progress = 0.0;
 
   List<Question> questions = [
     Question(
@@ -96,7 +96,7 @@ class _consumptionState extends State<ConsumptionQuiz> {
 
   List<Map<String, int>> answers = [];
 
-  int _calculateTotal() {
+  int CalculateTotal() {
     int total = 0;
     for (var answer in answers) {
       total += answer.values.first;  // Assumes each answer has only one value
@@ -104,13 +104,13 @@ class _consumptionState extends State<ConsumptionQuiz> {
     return total;
   }
 
-  void _nextPage(Map<String, int> answer) async {
-    if (_currentPage < questions.length) {
+  void NextPage(Map<String, int> answer) async {
+    if (CurrentPage < questions.length) {
       answers.add(answer);
     }
 
-    if (_currentPage == questions.length - 1) {
-      final total = _calculateTotal(); // Calculate the sum of selected answers
+    if (CurrentPage == questions.length - 1) {
+      final total = CalculateTotal();  // Calculate the sum of selected answers
 
       try {
         final firebaseInstance = FirebaseFirestore.instance;
@@ -132,10 +132,11 @@ class _consumptionState extends State<ConsumptionQuiz> {
       } catch (e) {
         print("Error storing result: $e");
       }
+
     } else {
       setState(() {
-        _currentPage++;
-        _progress = _currentPage / questions.length;
+        CurrentPage++;
+        Progress = CurrentPage / questions.length;
       });
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
@@ -196,7 +197,7 @@ class _consumptionState extends State<ConsumptionQuiz> {
                 FractionallySizedBox(
                   widthFactor: 0.9, // 80% of the screen width
                   child: LinearProgressIndicator(
-                    value: _progress,
+                    value: Progress,
                     backgroundColor: Colors.grey[200],
                     color: Colors.greenAccent,
                   ),
@@ -206,8 +207,8 @@ class _consumptionState extends State<ConsumptionQuiz> {
                     controller: _pageController,
                     onPageChanged: (index) {
                       setState(() {
-                        _currentPage = index;
-                        _progress = (_currentPage + 1) / questions.length;
+                        CurrentPage = index;
+                        Progress = (CurrentPage + 1) / questions.length;
                       });
                     },
                     itemCount: questions.length,
@@ -215,7 +216,7 @@ class _consumptionState extends State<ConsumptionQuiz> {
                       return QuestionPage(
                         question: questions[index].question,
                         choices: questions[index].choices,
-                        onNext: _nextPage,
+                        onNext: NextPage,
                         isLastQuestion: index == questions.length - 1,
                       );
                     },
