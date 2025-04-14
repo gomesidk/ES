@@ -72,7 +72,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
 
     int completed = 0;
     if ((prefs.getInt("transportation") ?? 0) != 0) completed++;
-    if ((prefs.getInt("stuff") ?? 0) != 0) completed++;
+    if ((prefs.getInt("consumption") ?? 0) != 0) completed++;
     if ((prefs.getInt("diet") ?? 0) != 0) completed++;
     if ((prefs.getInt("home") ?? 0) != 0) completed++;
 
@@ -288,7 +288,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                                 children: [
                                   Expanded(
                                     child: Text(
-                                      "Daily Quiz",
+                                      'Complete Your Habits Quiz!',
                                       style: TextStyle(
                                         color: Colors.green,
                                         fontSize: 16,
@@ -300,7 +300,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                               ),
                               SizedBox(height: 12),
                               const Text(
-                                "Complete the daily quiz to keep track",
+                                'Answer a few questions to calculate your carbon footprint',
                                 style: TextStyle(fontSize: 14),
                               ),
                               const SizedBox(height: 12),

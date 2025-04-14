@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../home.dart';
 import '../../widgets/question.dart';
 
 class HomeQuiz extends StatefulWidget {
@@ -106,7 +107,7 @@ class _homeState extends State<HomeQuiz> {
     }
 
     if (_currentPage == questions.length - 1) {
-      final total = _calculateTotal();  // Calculate the sum of selected answers
+      final total = _calculateTotal(); // Calculate the sum of selected answers
 
       try {
         final firebaseInstance = FirebaseFirestore.instance;
@@ -120,17 +121,23 @@ class _homeState extends State<HomeQuiz> {
         // Optional: Small delay to ensure logs are visible
         await Future.delayed(const Duration(milliseconds: 300));
 
-        Navigator.pop(context);
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const Home()),
+              (Route<dynamic> route) => false,
+        );
+
       } catch (e) {
         print("Error storing result: $e");
       }
-
     } else {
       setState(() {
         _currentPage++;
         _progress = _currentPage / questions.length;
       });
-      _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
     }
   }
 

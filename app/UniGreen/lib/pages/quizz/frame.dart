@@ -3,17 +3,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'transportation.dart';
 import 'home.dart';
 import 'diet.dart';
-import 'stuff.dart';
+import 'consumption.dart';
 
 class QuizFrame extends StatelessWidget {
-  const QuizFrame({Key? key}) : super(key: key);
+  const QuizFrame({super.key});
 
   Future<void> _handleCompleteQuiz(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
 
     bool allCategoriesCompleted = prefs.containsKey('transportation') &&
         prefs.containsKey('home') &&
-        prefs.containsKey('stuff') &&
+        prefs.containsKey('consumption') &&
         prefs.containsKey('diet');
 
     if (allCategoriesCompleted) {
@@ -80,7 +80,7 @@ class QuizFrame extends StatelessWidget {
                       quizButton(context, 'Transportation', const Transportation()),
                       quizButton(context, 'Home Activity', const HomeQuiz()),
                       quizButton(context, 'Diet', const DietQuiz()),
-                      quizButton(context, 'Stuff', const StuffQuiz()),
+                      quizButton(context, 'Consumption', const ConsumptionQuiz()),
                     ],
                   ),
                 ),

@@ -3,16 +3,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../home.dart';
 import '../../widgets/question.dart';
 
-class StuffQuiz extends StatefulWidget {
-  const StuffQuiz({super.key});
+class ConsumptionQuiz extends StatefulWidget {
+  const ConsumptionQuiz({super.key});
 
   @override
-  State<StuffQuiz> createState() => _stuffState();
+  State<ConsumptionQuiz> createState() => _consumptionState();
 }
 
-class _stuffState extends State<StuffQuiz> {
+class _consumptionState extends State<ConsumptionQuiz> {
 
   final PageController _pageController = PageController();
   int _currentPage = 0;
@@ -109,31 +110,37 @@ class _stuffState extends State<StuffQuiz> {
     }
 
     if (_currentPage == questions.length - 1) {
-      final total = _calculateTotal();  // Calculate the sum of selected answers
+      final total = _calculateTotal(); // Calculate the sum of selected answers
 
       try {
         final firebaseInstance = FirebaseFirestore.instance;
         await firebaseInstance.collection('quiz').add({
-          'stuff': total,
+          'consumption': total,
         });
 
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('stuff', total);
+        await prefs.setInt('consumption', total);
 
         // Optional: Small delay to ensure logs are visible
         await Future.delayed(const Duration(milliseconds: 300));
 
-        Navigator.pop(context);
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const Home()),
+              (Route<dynamic> route) => false,
+        );
+
       } catch (e) {
         print("Error storing result: $e");
       }
-
     } else {
       setState(() {
         _currentPage++;
         _progress = _currentPage / questions.length;
       });
-      _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
     }
   }
 
