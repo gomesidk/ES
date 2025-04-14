@@ -18,6 +18,54 @@ class HomeState extends State<HomeQuiz> {
   int CurrentPage = 0;
   double Progress = 0.0;
 
+  Future<void> NextPage(Map<String, int> answer) async {
+    if (CurrentPage < questions.length) {
+      answers.add(answer);  // Add answer if we're not on the last question yet
+    }
+
+    if (CurrentPage == questions.length - 1) {
+      final total = CalculateTotal();  // Calculate the sum of selected answers
+
+      try {
+        final firebaseInstance = FirebaseFirestore.instance;
+        await firebaseInstance.collection('quiz').add({
+          'home': total,
+        });
+
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setInt('home', total);
+
+        // Optional: Small delay to ensure logs are visible
+        await Future.delayed(const Duration(milliseconds: 300));
+
+        // Navigate to the Home page
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const Home()),
+              (Route<dynamic> route) => false,
+        );
+      } catch (e) {
+        print("Error storing result: $e");
+      }
+
+    } else {
+      // Avoid calling setState() if widget is not mounted
+      if (!mounted) return;
+
+      setState(() {
+        CurrentPage++;
+        Progress = CurrentPage / questions.length;
+      });
+
+      // Move to the next page in the quiz
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+
+
   List<Question> questions = [
     Question(
       question: 'How many people live in your home?',
@@ -99,47 +147,6 @@ class HomeState extends State<HomeQuiz> {
       total += answer.values.first;  // Assumes each answer has only one value
     }
     return total;
-  }
-
-  void NextPage(Map<String, int> answer) async {
-    if (CurrentPage < questions.length) {
-      answers.add(answer);
-    }
-
-    if (CurrentPage == questions.length - 1) {
-      final total = CalculateTotal();  // Calculate the sum of selected answers
-
-      try {
-        final firebaseInstance = FirebaseFirestore.instance;
-        await firebaseInstance.collection('quiz').add({
-          'home': total,
-        });
-
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('home', total);
-
-        // Optional: Small delay to ensure logs are visible
-        await Future.delayed(const Duration(milliseconds: 300));
-
-        Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => const Home()),
-              (Route<dynamic> route) => false,
-        );
-
-      } catch (e) {
-        print("Error storing result: $e");
-      }
-
-    } else {
-      setState(() {
-        CurrentPage++;
-        Progress = CurrentPage / questions.length;
-      });
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    }
   }
 
 

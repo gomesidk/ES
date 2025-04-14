@@ -1,9 +1,4 @@
 import 'package:test/test.dart';
-import 'package:unigreen/pages/quizz/frame.dart';  // Ajuste o import conforme necessário
-import 'package:unigreen/pages/quizz/transportation.dart';  // Mock da página de transporte
-import 'package:unigreen/pages/quizz/home.dart';  // Mock da página home
-import 'package:unigreen/pages/quizz/diet.dart';  // Mock da página de dieta
-import 'package:unigreen/pages/quizz/stuff.dart';  // Mock da página de stuff
 
 void main() {
   group('QuizFrame Tests', () {
