@@ -506,7 +506,7 @@ Created an initial quiz with questions that help calculate the user's carbon foo
 
 - **What went well:**
   - Successfully built the quiz structure.
-  - Balanced work throughout the sprint.
+  - The work was well balanced and shared across the whole team.
   - Respected eachother´s ideas 
 
 - **What we would do differently:**
