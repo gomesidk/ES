@@ -510,11 +510,11 @@ Balanced work throughout the sprint.
 Respected eachother´s ideas 
 
 - **What we would do differently:**
-Improve communication within the team when making updates to the app.
-Schedule more frequent team meetings.
+  - Improve communication within the team when making updates to the app.
+  - Schedule more frequent team meetings.
 
 - **Puzzels:**
-Figuring out how to calculate the carbon footprint in FlutterFlow based on the user's answers.
+  - Figuring out how to calculate the carbon footprint in FlutterFlow based on the user's answers.
 
 ### Sprint 2
 
