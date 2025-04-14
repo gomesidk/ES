@@ -505,7 +505,7 @@ Created an initial quiz with questions that help calculate the user's carbon foo
 #### Sprint retrospective
 
 - **What went well:**
-- - Successfully built the quiz structure.
+  - Successfully built the quiz structure.
 Balanced work throughout the sprint.
 Respected eachother´s ideas 
 
