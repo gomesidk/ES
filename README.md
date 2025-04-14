@@ -500,12 +500,14 @@ End
 
 #### Sprint review
 
-**In this sprint, we did:**
 Created an initial quiz with questions that help calculate the user's carbon footprint based on their answers.
 
+#### Sprint retrospective
+
 - **What went well:**
-Successfully built the quiz structure.
+- - Successfully built the quiz structure.
 Balanced work throughout the sprint.
+Respected eachother´s ideas 
 
 - **What we would do differently:**
 Improve communication within the team when making updates to the app.
