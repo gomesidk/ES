@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:unigreen/pages/quizz/stuff.dart';  // Adjust the import path
+import 'package:unigreen/pages/quizz/consumption.dart';  // Adjust the import path
 
 void main() {
   group('StuffQuiz Unit Tests', () {
-    late StuffState stuffState;
+    late consumptionState stuffState;
 
     setUp(() {
       // Initialize the state
-      stuffState = StuffState();
+      stuffState = consumptionState();
 
       // Add mock data for testing
       stuffState.answers = [
