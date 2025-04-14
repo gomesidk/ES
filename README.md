@@ -499,18 +499,19 @@ End
 ### Sprint 1
 
 #### Sprint review
-In this sprint, we did:
+
+-**In this sprint, we did:**
 Created an initial quiz with questions that help calculate the user's carbon footprint based on their answers.
 
-What went well:
+- **What went well:**
 Successfully built the quiz structure.
 Balanced work throughout the sprint.
 
-What we would do differently:
+- **What we would do differently:**
 Improve communication within the team when making updates to the app.
 Schedule more frequent team meetings.
 
-Puzzles:
+- **Puzzels:**
 Figuring out how to calculate the carbon footprint in FlutterFlow based on the user's answers.
 
 ### Sprint 2
