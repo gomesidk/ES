@@ -78,6 +78,8 @@ ios/Runner.xcworkspace/
 .idea/
 *.iml
 
+pubspec.yaml
+
 # Mac
 .DS_Store
 
