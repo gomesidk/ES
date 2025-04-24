@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "833966066637",
+    "project_id": "unigreen-b5c55",
+    "storage_bucket": "unigreen-b5c55.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:833966066637:android:590ce868cd391c648a1284",
+        "android_client_info": {
+          "package_name": "com.example.unigreen"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "833966066637-j3me1g9tu8ffqat81jr72a7g30o4s780.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDohHJcVEWJx7iIv_aSYum489xtv4xxvYI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "833966066637-j3me1g9tu8ffqat81jr72a7g30o4s780.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "833966066637-0olbqrbav2kqioh8j2c7ukjssh34hkhe.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.unigreen"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:833966066637:android:228b45368b7109c58a1284",
+        "android_client_info": {
+          "package_name": "com.mycompany.unigreen"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "833966066637-m0ojbncou5npvqshg0g8tt9ugnqd0qog.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.unigreen",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "833966066637-j3me1g9tu8ffqat81jr72a7g30o4s780.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDohHJcVEWJx7iIv_aSYum489xtv4xxvYI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "833966066637-j3me1g9tu8ffqat81jr72a7g30o4s780.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "833966066637-0olbqrbav2kqioh8j2c7ukjssh34hkhe.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.unigreen"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
