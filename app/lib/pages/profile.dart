@@ -17,13 +17,8 @@ class _ProfileState extends State<Profile> {
   String creationDate = '${DateTime.now()}';
 
   User? currentUser;
-  bool _isLoading = true;
 
   Future<void> _loadUserInfo() async {
-    setState(() {
-      _isLoading = true;
-    });
-
     SharedPreferences prefs = await SharedPreferences.getInstance();
     currentUser = FirebaseAuth.instance.currentUser;
 
@@ -57,10 +52,6 @@ class _ProfileState extends State<Profile> {
         }
       }
     }
-
-    setState(() {
-      _isLoading = false;
-    });
   }
 
   @override
@@ -68,24 +59,6 @@ class _ProfileState extends State<Profile> {
     super.initState();
     _loadUserInfo();
   }
-
-
- /*
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: const Text('Profile'),
-        ),
-        body: const Center(child: Text("Profile"))
-    );
-  }
-
-  */
-
 
   @override
   Widget build(BuildContext context) {
