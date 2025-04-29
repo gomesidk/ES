@@ -1,9 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../home.dart';
 import '../../widgets/question.dart';
+import 'frame.dart';
 
 class HomeQuiz extends StatefulWidget {
   const HomeQuiz({super.key});
@@ -18,45 +19,57 @@ class HomeState extends State<HomeQuiz> {
   int CurrentPage = 0;
   double Progress = 0.0;
 
-  Future<void> NextPage(Map<String, int> answer) async {
+  void NextPage(Map<String, int> answer) async {
     if (CurrentPage < questions.length) {
-      answers.add(answer);  // Add answer if we're not on the last question yet
+      answers.add(answer);
     }
 
     if (CurrentPage == questions.length - 1) {
-      final total = CalculateTotal();  // Calculate the sum of selected answers
+      final total = CalculateTotal(); // Calculate the sum of selected answers
 
       try {
         final firebaseInstance = FirebaseFirestore.instance;
-        await firebaseInstance.collection('quiz').add({
-          'home': total,
-        });
+        final user = FirebaseAuth.instance.currentUser;
 
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('home', total);
+        if (user != null) {
+          final uid = user.uid;
 
-        // Optional: Small delay to ensure logs are visible
-        await Future.delayed(const Duration(milliseconds: 300));
+          await firebaseInstance
+              .collection('users')
+              .doc(uid)
+              .collection('quiz')
+              .doc('main') // <--- your chosen or previously created doc ID
+              .set({
+            'home': total,
+          }, SetOptions(merge: true)); // merge keeps other fields (e.g., home, diet, etc.)
 
-        // Navigate to the Home page
-        Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => const Home()),
-              (Route<dynamic> route) => false,
-        );
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setInt('home', total);
+
+          await Future.delayed(const Duration(milliseconds: 300));
+
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (context) => const Home()),
+                (Route<dynamic> route) => false,
+          );
+
+          // Push Frame after Home is built
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => const QuizFrame()),
+            );
+          });
+        } else {
+          print("No user is currently signed in.");
+        }
       } catch (e) {
         print("Error storing result: $e");
       }
-
     } else {
-      // Avoid calling setState() if widget is not mounted
-      if (!mounted) return;
-
       setState(() {
         CurrentPage++;
         Progress = CurrentPage / questions.length;
       });
-
-      // Move to the next page in the quiz
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,

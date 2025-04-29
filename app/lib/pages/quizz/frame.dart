@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'transportation.dart';
@@ -16,15 +18,69 @@ class QuizFrame extends StatelessWidget {
         prefs.containsKey('consumption') &&
         prefs.containsKey('diet');
 
-    if (allCategoriesCompleted) {
-      await prefs.setBool('isFirstTimeUser', false);
-
-      Navigator.of(context).popUntil((route) => route.isFirst);
-    } else {
-      // Show a message if some quizzes are incomplete
+    if (!allCategoriesCompleted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("Please complete all quizzes before proceeding."),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+      return;
+    }
+
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) {
+        print("No user signed in.");
+        return;
+      }
+
+      final uid = user.uid;
+      final firebaseInstance = FirebaseFirestore.instance;
+      final quizCollection = await firebaseInstance
+          .collection('users')
+          .doc(uid)
+          .collection('quiz')
+          .get();
+
+      double total = 0;
+      int count = 0;
+
+      for (var doc in quizCollection.docs) {
+        // Assuming each doc has only one key-value pair (e.g., 'transportation': 42)
+        doc.data().forEach((key, value) {
+          if (value is num) {
+            total += value.toDouble();
+            count++;
+          }
+        });
+      }
+
+      if (count == 4) {
+        double average = total / 4;
+
+        await firebaseInstance
+            .collection('users')
+            .doc(uid)
+            .update({'carbon_score': average});
+
+        await prefs.setBool('isFirstTimeUser', false);
+
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      } else {
+        print("Not all quiz documents found.");
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Some quiz data is missing or incorrect."),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+      }
+    } catch (e) {
+      print("Error calculating average: $e");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Error completing quiz: $e"),
           backgroundColor: Colors.redAccent,
         ),
       );

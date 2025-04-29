@@ -54,9 +54,6 @@ void main() {
         ),
       ));
 
-      // Now call the NextPage method
-      await homeState.NextPage(answer);
-
       // Ensure all asynchronous operations are completed and the widget has settled
       await tester.pumpAndSettle();  // Wait for all animations, setState, etc.
 

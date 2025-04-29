@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'pages/community.dart';
+import 'pages/leaderboard.dart';
 import 'pages/dashboard.dart';
 import 'pages/profile.dart';
 import 'pages/statistics.dart';
@@ -32,8 +32,8 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     final List<Widget> pages = [
       const Dashboard(),
+      const Leaderboard(),
       const Statistics(),
-      const Comunity(),
       const Profile(),
     ];
 

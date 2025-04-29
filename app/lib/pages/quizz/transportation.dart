@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unigreen/pages/quizz/frame.dart';
 import '../../home.dart';
 import '../../widgets/question.dart';
 
@@ -114,25 +116,45 @@ class TransportationState extends State<Transportation> {
     }
 
     if (CurrentPage == questions.length - 1) {
-      final total = CalculateTotal(); // Calculate the sum of selected answers
+      final total = CalculateTotal();
 
       try {
         final firebaseInstance = FirebaseFirestore.instance;
-        await firebaseInstance.collection('quiz').add({
-          'transportation': total,
-        });
+        final user = FirebaseAuth.instance.currentUser;
 
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('transportation', total);
+        if (user != null) {
+          final uid = user.uid;
 
-        // Optional: Small delay to ensure logs are visible
-        await Future.delayed(const Duration(milliseconds: 300));
+          await firebaseInstance
+              .collection('users')
+              .doc(uid)
+              .collection('quiz')
+              .doc('main') // <--- your chosen or previously created doc ID
+              .set({
+            'transportation': total,
+          }, SetOptions(merge: true)); // merge keeps other fields (e.g., home, diet, etc.)
 
-        Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => const Home()),
-              (Route<dynamic> route) => false,
-        );
 
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setInt('transportation', total);
+
+          await Future.delayed(const Duration(milliseconds: 300));
+
+          // Go to Home and clear stack
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (context) => const Home()),
+                (Route<dynamic> route) => false,
+          );
+
+          // Push Frame after Home is built
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => const QuizFrame()),
+            );
+          });
+        } else {
+          print("No user is currently signed in.");
+        }
       } catch (e) {
         print("Error storing result: $e");
       }
@@ -147,6 +169,7 @@ class TransportationState extends State<Transportation> {
       );
     }
   }
+
 
   @override
   void dispose() {

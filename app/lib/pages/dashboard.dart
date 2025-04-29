@@ -14,11 +14,12 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> with RouteAware {
   late SharedPreferences prefs;
+  bool isLoading = true;
   bool showdaily = true;
-  late double CARBON;
+  double CARBON = 0.0;
   String username = 'user';
 
-  late int tr,dt,hm,st = 0;
+  int tr = 0, dt = 0, hm = 0, cs = 0;
   late int tr_max = 62;
   late int dt_max = 35;
   late int hm_max = 33;
@@ -35,7 +36,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
 
         bool allCategoriesCompleted = prefs.containsKey('transportation') &&
             prefs.containsKey('home') &&
-            prefs.containsKey('stuff') &&
+            prefs.containsKey('consumption') &&
             prefs.containsKey('diet');
 
         bool firstTime = prefs.getBool('isFirstTimeUser') ?? true;
@@ -60,26 +61,57 @@ class _DashboardState extends State<Dashboard> with RouteAware {
 
   double progress = 0.0;
 
-  Future<void> calculateCarbon() async {
-    prefs = await SharedPreferences.getInstance();
-
-    tr = prefs.getInt("transportation") ?? 0;
-    st = prefs.getInt("stuff") ?? 0;
-    dt = prefs.getInt("diet") ?? 0;
-    hm = prefs.getInt("home") ?? 0;
-
-    CARBON = (tr + st + dt + hm) / 4.0;
-
-    int completed = 0;
-    if ((prefs.getInt("transportation") ?? 0) != 0) completed++;
-    if ((prefs.getInt("consumption") ?? 0) != 0) completed++;
-    if ((prefs.getInt("diet") ?? 0) != 0) completed++;
-    if ((prefs.getInt("home") ?? 0) != 0) completed++;
-
+  Future<void> loadCarbon() async {
     setState(() {
-      progress = completed / 4.0;
+      isLoading = true; // Start loading
     });
+
+    final user = FirebaseAuth.instance.currentUser;
+    final firebaseInstance = FirebaseFirestore.instance;
+
+    if (user == null) return;
+
+    try {
+      final userDocRef = firebaseInstance.collection('users').doc(user.uid);
+      final quizDocRef = userDocRef.collection('quiz').doc('main');
+
+      final results = await Future.wait([
+        userDocRef.get(),
+        quizDocRef.get(),
+      ]);
+
+      final userDoc = results[0];
+      final quizDoc = results[1];
+
+      if (!quizDoc.exists) return;
+
+      final quizData = quizDoc.data() ?? {};
+      final userData = userDoc.data() ?? {};
+
+      tr = quizData['transportation'] ?? 0;
+      cs = quizData['consumption'] ?? 0;
+      dt = quizData['diet'] ?? 0;
+      hm = quizData['home'] ?? 0;
+      CARBON = (userData['carbon_score'] ?? 0).toDouble();
+
+      int completed = 0;
+      if (tr != 0) completed++;
+      if (cs != 0) completed++;
+      if (dt != 0) completed++;
+      if (hm != 0) completed++;
+
+      setState(() {
+        progress = completed / 4.0;
+        isLoading = false; // Finished loading
+      });
+    } catch (e) {
+      print("Error loading carbon data: $e");
+      setState(() {
+        isLoading = false; // Stop loading if there's an error
+      });
+    }
   }
+
 
 
   Future<void> loadInfo() async {
@@ -126,49 +158,51 @@ class _DashboardState extends State<Dashboard> with RouteAware {
   void initState() {
     super.initState();
     loadInfo();
-    calculateCarbon();
+    loadCarbon();
     _checkWelcomeDialog();
   }
 
   @override
   void didPopNext() {
     super.didPopNext();
-    calculateCarbon();
+    loadCarbon();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: _initializePrefs(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
-        if (snapshot.hasError) {
-          return const Center(child: Text('Error loading data'));
-        }
-
-        return Scaffold(
-          backgroundColor: const Color(0xFF011526),
-          body: SafeArea(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0xFF011526),
-                    Color(0xFF012E40),
-                    Color(0xFF025959),
-                    Color(0xFF02735E),
-                    Color(0xFF038C65),
-                  ],
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: ListView(
+    return Scaffold(
+      backgroundColor: const Color(0xFF011526),
+      body: SafeArea(
+        child: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: FutureBuilder(
+              future: _initializePrefs(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting || isLoading) {
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      color: Colors.greenAccent,
+                    ),
+                  );
+                }
+                if (snapshot.hasError) {
+                  return const Center(child: Text('Error loading data'));
+                }
+                return ListView(
                   children: [
                     const Text(
                       "UNI GREEN",
@@ -220,7 +254,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                                 ),
                                 const SizedBox(height: 12),
                                 Text(
-                                  (CARBON.toString() ?? "--"),  // Convert CARBON to a String if it's not null
+                                  (CARBON.toString()), // Convert CARBON to a String if it's not null
                                   style: const TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.bold,
@@ -261,13 +295,13 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                           activityRow(Icons.directions_car, tr.toDouble(), tr_max),  // Convert int to double
                           activityRow(Icons.home, hm.toDouble(), hm_max),  // Convert int to double
                           activityRow(Icons.shopping_cart, dt.toDouble(), dt_max),  // Convert int to double
-                          activityRow(Icons.bolt, st.toDouble(), st_max),  // Convert int to double
+                          activityRow(Icons.bolt, cs.toDouble(), st_max),  // Convert int to double
                         ],
                       ),
                     ),
                     const SizedBox(height: 16),
 
-                    if(showdaily)
+                    if (showdaily)
                       GestureDetector(
                         onTap: () {
                           Navigator.push(
@@ -316,14 +350,15 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       ),
                     const SizedBox(height: 80),
                   ],
-                ),
-              ),
+                );
+              },
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
+
 
   Widget activityRow(IconData icon, double progress, int max) {
     return Padding(
