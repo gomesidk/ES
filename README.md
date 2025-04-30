@@ -538,7 +538,7 @@ Created an initial quiz with questions that help calculate the user's carbon foo
   - Schedule more frequent team meetings.
   - Have a better time management
 
-- **what didn't work out so well:**
+- **What didn't work out so well:**
   - At the beggining, figuring out how to calculate the carbon footprint in FlutterFlow based on the user's answers.
 
 ### Sprint 2
