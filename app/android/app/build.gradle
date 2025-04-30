@@ -10,7 +10,7 @@ plugins {
 
 android {
     namespace = "com.example.unigreen"
-    compileSdk = flutter.compileSdkVersion
+    compileSdkVersion 35
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

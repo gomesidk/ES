@@ -1,11 +1,25 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unigreen/services/geolocator.dart';
+import 'package:unigreen/services/notifications.dart';
 import 'package:unigreen/utils.dart';
 import 'firebase_options.dart';
 import 'package:flutter/material.dart';
 import 'auth/login.dart';
 import 'home.dart';
+import 'package:flutter_background/flutter_background.dart';
+
+Future<void> startBackgroundTask() async {
+  bool success = await FlutterBackground.initialize();
+  if (success) {
+    FlutterBackground.enableBackgroundExecution();
+
+    // You can now run background tasks, such as checking for location updates
+    checkSpeed();
+  }
+}
+
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,6 +31,12 @@ void main() async{
 
   // Initialize shared prefs
   await SharedPreferences.getInstance();
+
+  //Initialize notifications
+  await initializeNotifications();
+
+  //Start the background tasks
+  await startBackgroundTask();
 
   runApp(MyApp());
 }
