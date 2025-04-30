@@ -1,0 +1,265 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../home.dart';
+import '../../widgets/question.dart';
+import 'ActivitiesMain.dart';
+
+class TransportationActivities extends StatefulWidget {
+  const TransportationActivities({super.key});
+
+  @override
+  State<TransportationActivities> createState() => TransportationActivitiesState();
+}
+
+class TransportationActivitiesState extends State<TransportationActivities> {
+  final PageController _pageController = PageController();
+  int CurrentPage = 0;
+  double Progress = 0.0;
+
+  List<Question> questions = [
+    Question(
+      question: 'How often do you walk?',
+      choices: {
+        'Every day': 5,
+        '3-4 times a week': 3,
+        '1-2 times a week': 2,
+        'Rarely': 1,
+      },
+    ),
+    Question(
+      question: 'How often do you use a bicycle as a mode of transport?',
+      choices: {
+        'Every day': 5,
+        '3-4 times a week': 3,
+        '1-2 times a week': 2,
+        'Rarely': 1,
+      },
+    ),
+    Question(
+      question: 'How often do you take public transportation (bus, train, subway)?',
+      choices: {
+        'Everyday': 5,
+        'A few times a week': 4,
+        'Rarely': 2,
+        'Never': 0,
+      },
+    ),
+    Question(
+      question: 'How often do you travel by car?',
+      choices: {
+        'Every day': 10,
+        '3-4 times a week': 7,
+        '1-2 times a week': 4,
+        'Rarely': 2,
+      },
+    ),
+    Question(
+      question: 'How often do you fly by plane?',
+      choices: {
+        'Never': 0,
+        'Once a year': 2,
+        '2-3 times a year': 5,
+        'More than 3 times a year': 10,
+      },
+    ),
+    Question(
+      question: 'How many vehicles do you own or use?',
+      choices: {
+        'None': 0,
+        '1': 2,
+        '2': 4,
+        '3 or more': 6,
+      },
+    ),
+    Question(
+      question: 'What type of fuel does your vehicle use?',
+      choices: {
+        'Gasoline': 6,
+        'Diesel': 7,
+        'Electric': 0,
+        'Hybrid': 3,
+        'Other': 5,
+      },
+    ),
+    Question(
+      question: 'What is the engine displacement of your vehicle? Only answer if your vehicle is not electric. Skip if your vehicle is electric.',
+      choices: {
+        'Small car (under 1,000cc)': 3,
+        'Medium car (1,000cc to 2,000cc)': 5,
+        'Large car (over 2,000cc)': 8,
+      },
+    ),
+    Question(
+      question: 'When you travel by car, you usually:',
+      choices: {
+        'share the ride with other people': 3,
+        'drive alone': 6,
+      },
+    ),
+  ];
+
+  List<Map<String, int>> answers = [];
+
+  int CalculateTotal() {
+    int total = 0;
+    for (var answer in answers) {
+      total += answer.values.first;  // Assumes each answer has only one value
+    }
+    return total;
+  }
+
+  void NextPage(Map<String, int> answer) async {
+    if (CurrentPage < questions.length) {
+      answers.add(answer);
+    }
+
+    if (CurrentPage == questions.length - 1) {
+      final total = CalculateTotal();
+
+      try {
+        final firebaseInstance = FirebaseFirestore.instance;
+        final user = FirebaseAuth.instance.currentUser;
+
+        if (user != null) {
+          final uid = user.uid;
+
+          await firebaseInstance
+              .collection('users')
+              .doc(uid)
+              .collection('quiz')
+              .doc('main') // <--- your chosen or previously created doc ID
+              .set({
+            'transportation': total,
+          }, SetOptions(merge: true)); // merge keeps other fields (e.g., home, diet, etc.)
+
+
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setInt('transportation', total);
+
+          await Future.delayed(const Duration(milliseconds: 300));
+
+          // Go to Home and clear stack
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (context) => const Home()),
+                (Route<dynamic> route) => false,
+          );
+
+          // Push Frame after Home is built
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => const Activitiesmain()),
+            );
+          });
+        } else {
+          print("No user is currently signed in.");
+        }
+      } catch (e) {
+        print("Error storing result: $e");
+      }
+    } else {
+      setState(() {
+        CurrentPage++;
+        Progress = CurrentPage / questions.length;
+      });
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WillPopScope(
+      onWillPop: () async {
+        final shouldLeave = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Leave Quiz?'),
+            content: const Text('Are you sure you want to leave the quiz? All progress will be lost.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false), // Stay
+                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey)),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(true), // Leave
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.greenAccent),
+                child: const Text('Leave', style: TextStyle(color: Colors.black)),
+              ),
+            ],
+          ),
+        );
+
+        return shouldLeave ?? false;
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFF011526),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          title: const Text('Transportation', style: TextStyle(color: Colors.greenAccent)),
+          iconTheme: const IconThemeData(color: Colors.greenAccent),
+        ),
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                FractionallySizedBox(
+                  widthFactor: 0.9, // 80% of the screen width
+                  child: LinearProgressIndicator(
+                    value: Progress,
+                    backgroundColor: Colors.grey[200],
+                    color: Colors.greenAccent,
+                  ),
+                ),
+                Expanded(
+                  child: PageView.builder(
+                    controller: _pageController,
+                    onPageChanged: (index) {
+                      setState(() {
+                        CurrentPage = index;
+                        Progress = (CurrentPage + 1) / questions.length;
+                      });
+                    },
+                    itemCount: questions.length,
+                    itemBuilder: (context, index) {
+                      return QuestionPage(
+                        question: questions[index].question,
+                        choices: questions[index].choices,
+                        onNext: NextPage,
+                        isLastQuestion: index == questions.length - 1,
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
