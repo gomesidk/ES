@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../home.dart';
 import '../../widgets/Activity.dart';
 import 'ActivitiesMain.dart';
 
@@ -20,11 +19,10 @@ class FlightsState extends State<Flights> {
 
   List<ActivityData> activities = [
     ActivityData(question: 'How much kilometers did your flight have?', type: ActivityType.activity),
-    ActivityData(question: 'How often do you walk?', type: ActivityType.question, choices: {
-      'Every day': 5,
-      '3-4 times a week': 3,
-      '1-2 times a week': 2,
-      'Rarely': 1,
+    ActivityData(question: 'What type of seats did you have?', type: ActivityType.question, choices: {
+      'Economical': 5,
+      'First class': 3,
+      'Private airplane': 2,
     }),
     // Add more activities or questions as needed
   ];
@@ -65,7 +63,7 @@ class FlightsState extends State<Flights> {
           await Future.delayed(const Duration(milliseconds: 300));
 
           Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (context) => const Home()),
+            MaterialPageRoute(builder: (context) => const Activitiesmain()),
                 (Route<dynamic> route) => false,
           );
         } else {
@@ -88,23 +86,89 @@ class FlightsState extends State<Flights> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Quiz'),
-      ),
-      body: PageView.builder(
-        controller: _pageController,
-        itemCount: activities.length,
-        itemBuilder: (context, index) {
-          return ActivityPage(
-            question: activities[index].question,
-            type: activities[index].type,
-            choices: activities[index].choices,
-            onNext: nextPage,
-            isLastQuestion: index == activities.length - 1,
-          );
-        },
+    return WillPopScope(
+      onWillPop: () async {
+        final shouldLeave = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Leave Quiz?'),
+            content: const Text('Are you sure you want to leave the quiz? All progress will be lost.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey)),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.greenAccent),
+                child: const Text('Leave', style: TextStyle(color: Colors.black)),
+              ),
+            ],
+          ),
+        );
+
+        return shouldLeave ?? false;
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFF011526),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          title: const Text('Diet', style: TextStyle(color: Colors.greenAccent)),
+          iconTheme: const IconThemeData(color: Colors.greenAccent),
+        ),
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                FractionallySizedBox(
+                  widthFactor: 0.9,
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    backgroundColor: Colors.grey[200],
+                    color: Colors.greenAccent,
+                  ),
+                ),
+                Expanded(
+                  child: PageView.builder(
+                    controller: _pageController,
+                    onPageChanged: (index) {
+                      setState(() {
+                        currentPage = index;
+                        progress = (currentPage + 1) / activities.length;
+                      });
+                    },
+                    itemCount: activities.length,
+                    itemBuilder: (context, index) {
+                      return ActivityPage(
+                        question: activities[index].question,
+                        type: activities[index].type,
+                        choices: activities[index].choices,
+                        onNext: nextPage,
+                        isLastQuestion: index == activities.length - 1,
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
+
 }

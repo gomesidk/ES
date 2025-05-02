@@ -2,9 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../home.dart';
-import '../../widgets/question.dart';
+import '../../widgets/Activity.dart';
 import 'ActivitiesMain.dart';
 
 class Food extends StatefulWidget {
@@ -15,103 +13,31 @@ class Food extends StatefulWidget {
 }
 
 class FoodState extends State<Food> {
-
   final PageController _pageController = PageController();
-  int CurrentPage = 0;
-  double Progress = 0.0;
+  int currentPage = 0;
+  double progress = 0.0;
 
-  List<Question> questions = [
-    Question(
-      question: 'How often do you consume red meat (beef, pork)?',
-      choices: {
-        'Every day': 5,
-        '3-4 times a week': 4,
-        '1-2 times a week': 3,
-        'Rarely': 1,
-      },
-    ),
-    Question(
-      question: 'Do you consume plant-based foods (vegetables, legumes, fruits) every day?',
-      choices: {
-        'Everyday': -5,
-        'A few times a week': -3,
-        'Rarely': -1,
-        'Never': 0,
-      },
-    ),
-    Question(
-      question: 'Do you regularly consume organic food?',
-      choices: {
-        'Everyday': -5,
-        'A few times a week': -3,
-        'Rarely': -1,
-        'Never': 0,
-      },
-    ),
-    Question(
-      question: 'What is your predominant diet?',
-      choices: {
-        'Vegetarian/Vegan': -10,
-        'Predominantly vegetarian (occasionally meat)': -5,
-        'Mixed (meat and vegetables)': 0,
-        'Predominantly carnivorous (lots of red meat)': 10,
-      },
-    ),
-    Question(
-      question: 'How do you manage food waste in your home?',
-      choices: {
-        'I always try to reuse or compost': -5,
-        'I try to use leftovers but sometimes waste food': -2,
-        'I often buy more than I can consume and throw food away': 5,
-        'I don’t worry much about food waste': 10,
-      },
-    ),
-    Question(
-      question: 'How often do you buy processed or packaged foods (e.g., fast food, frozen foods)?',
-      choices: {
-        'Every day': 5,
-        '3-4 times a week': 4,
-        '1-2 times a week': 3,
-        'Rarely': 1,
-      },
-    ),
-    Question(
-      question: 'Do you follow any sustainable eating practices (e.g., reducing food waste, buying local produce)?',
-      choices: {
-        'Everyday': -5,
-        'A few times a week': -3,
-        'Rarely': -1,
-        'Never': 0,
-      },
-    ),
-    Question(
-      question: 'Do you consume dairy products regularly?',
-      choices: {
-        'Everyday': 5,
-        'A few times a week': 3,
-        'Rarely': 2,
-        'Never': 0,
-      },
-    ),
+  List<ActivityData> activities = [
+    ActivityData(question: 'How much grams of meat did you eat?', type: ActivityType.activity),
+    ActivityData(question: 'What type of meat did you eat?', type: ActivityType.question, choices: {
+      'White': 5,
+      'Red': 3,
+    }),
   ];
 
-  List<Map<String, int>> answers = [];
+  List<int> answers = [];
 
-  int CalculateTotal() {
-    int total = 0;
-    for (var answer in answers) {
-      total += answer.values.first;  // Assumes each answer has only one value
-    }
-    return total;
+  int calculateTotal() {
+    return answers.fold(0, (total, answer) => total + answer);
   }
 
-  void NextPage(Map<String, int> answer) async {
-    if (CurrentPage < questions.length) {
+  void nextPage(int answer) async {
+    if (currentPage < activities.length) {
       answers.add(answer);
     }
 
-    if (CurrentPage == questions.length - 1) {
-      final total = CalculateTotal(); // Calculate the sum of selected answers
+    if (currentPage == activities.length - 1) {
+      final total = calculateTotal();
 
       try {
         final firebaseInstance = FirebaseFirestore.instance;
@@ -124,28 +50,20 @@ class FoodState extends State<Food> {
               .collection('users')
               .doc(uid)
               .collection('quiz')
-              .doc('main') // <--- your chosen or previously created doc ID
+              .doc('main') // your chosen or previously created doc ID
               .set({
-            'diet': total,
-          }, SetOptions(merge: true)); // merge keeps other fields (e.g., home, diet, etc.)
-
+            'transportation': total,
+          }, SetOptions(merge: true));
 
           final prefs = await SharedPreferences.getInstance();
-          await prefs.setInt('diet', total);
+          await prefs.setInt('transportation', total);
 
           await Future.delayed(const Duration(milliseconds: 300));
 
           Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (context) => const Home()),
+            MaterialPageRoute(builder: (context) => const Activitiesmain()),
                 (Route<dynamic> route) => false,
           );
-
-          // Push Frame after Home is built
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            Navigator.of(context).push(
-              MaterialPageRoute(builder: (context) => const Activitiesmain()),
-            );
-          });
         } else {
           print("No user is currently signed in.");
         }
@@ -154,8 +72,8 @@ class FoodState extends State<Food> {
       }
     } else {
       setState(() {
-        CurrentPage++;
-        Progress = CurrentPage / questions.length;
+        currentPage++;
+        progress = (currentPage + 1) / activities.length;
       });
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
@@ -171,15 +89,15 @@ class FoodState extends State<Food> {
         final shouldLeave = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Leave Quizz?'),
+            title: const Text('Leave Quiz?'),
             content: const Text('Are you sure you want to leave the quiz? All progress will be lost.'),
             actions: [
               TextButton(
-                onPressed: () => Navigator.of(context).pop(false), // Stay
-                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey),),
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey)),
               ),
               ElevatedButton(
-                onPressed: () => Navigator.of(context).pop(true), // Leave
+                onPressed: () => Navigator.of(context).pop(true),
                 style: ElevatedButton.styleFrom(backgroundColor: Colors.greenAccent),
                 child: const Text('Leave', style: TextStyle(color: Colors.black)),
               ),
@@ -215,9 +133,9 @@ class FoodState extends State<Food> {
             child: Column(
               children: [
                 FractionallySizedBox(
-                  widthFactor: 0.9, // 80% of the screen width
+                  widthFactor: 0.9,
                   child: LinearProgressIndicator(
-                    value: Progress,
+                    value: progress,
                     backgroundColor: Colors.grey[200],
                     color: Colors.greenAccent,
                   ),
@@ -227,17 +145,18 @@ class FoodState extends State<Food> {
                     controller: _pageController,
                     onPageChanged: (index) {
                       setState(() {
-                        CurrentPage = index;
-                        Progress = (CurrentPage + 1) / questions.length;
+                        currentPage = index;
+                        progress = (currentPage + 1) / activities.length;
                       });
                     },
-                    itemCount: questions.length,
+                    itemCount: activities.length,
                     itemBuilder: (context, index) {
-                      return QuestionPage(
-                        question: questions[index].question,
-                        choices: questions[index].choices,
-                        onNext: NextPage,
-                        isLastQuestion: index == questions.length - 1,
+                      return ActivityPage(
+                        question: activities[index].question,
+                        type: activities[index].type,
+                        choices: activities[index].choices,
+                        onNext: nextPage,
+                        isLastQuestion: index == activities.length - 1,
                       );
                     },
                   ),
@@ -249,4 +168,5 @@ class FoodState extends State<Food> {
       ),
     );
   }
+
 }
