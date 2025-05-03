@@ -541,6 +541,9 @@ Created an initial quiz with questions that help calculate the user's carbon foo
 - **What didn't work out so well:**
   - At the beggining, figuring out how to calculate the carbon footprint in FlutterFlow based on the user's answers.
 
+#### HapinessMeters
+
+
 ### Sprint 2
 
 #### Sprint review
@@ -561,6 +564,9 @@ In this sprint, we focused on developing the "Daily Activities" form, allowing u
 
 - **what didn't work out so well:**
   - Misunderstandings in Task Execution: At times, we assumed certain tasks could be done in a specific way, only to realize later that it wasn't quite as straightforward, which led to having to undo some of our work.
+
+#### HapinessMeters
+
 
 ### Sprint 3
 
