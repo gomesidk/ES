@@ -543,6 +543,8 @@ Created an initial quiz with questions that help calculate the user's carbon foo
 
 #### HapinessMeters
 
+![alt text](hapiness_meters/HapinessMeter_sprint1.png)
+
 
 ### Sprint 2
 
@@ -567,6 +569,7 @@ In this sprint, we focused on developing the "Daily Activities" form, allowing u
 
 #### HapinessMeters
 
+![alt text](hapiness_meters/HapinessMeter_sprint1.png)
 
 ### Sprint 3
 
