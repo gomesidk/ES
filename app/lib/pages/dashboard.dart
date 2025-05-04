@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unigreen/pages/quizz/frame.dart';
+import 'package:unigreen/pages/Activities/ActivitiesMain.dart';
 
 
 class Dashboard extends StatefulWidget {
@@ -300,7 +301,40 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       ),
                     ),
                     const SizedBox(height: 16),
-
+                    // White Square to Login Daily Activities
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const Activitiesmain()),
+                        );
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.1),
+                              blurRadius: 6,
+                              spreadRadius: 2,
+                            ),
+                          ],
+                        ),
+                        child: const Center(
+                          child: Text(
+                            'Login your daily activities',
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 80),
                     if (showdaily)
                       GestureDetector(
                         onTap: () {
