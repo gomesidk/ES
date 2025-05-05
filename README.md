@@ -549,12 +549,18 @@ Created an initial quiz with questions that help calculate the user's carbon foo
 ### Sprint 2
 
 Beginning
-![alt text](sprint_prints/sprint2_begin1.png.png)
-![alt text](sprint_prints/sprint2_begin2.png.png)
-![alt text](sprint_prints/sprint2_begin3.png.png)
-![alt text](sprint_prints/sprint2_begin4.png.png)
+![alt text](sprint_prints/sprint2_begin1.png)
+![alt text](sprint_prints/sprint2_begin2.png)
+![alt text](sprint_prints/sprint2_begin3.png)
+
 
 End
+![alt text](sprint_prints/sprint2_end1.png)
+![alt text](sprint_prints/sprint2_end2.png)
+![alt text](sprint_prints/sprint2_end3.png)
+![alt text](sprint_prints/sprint2_end4.png)
+![alt text](sprint_prints/sprint2_end5.png)
+![alt text](sprint_prints/sprint2_end6.png)
 
 #### Sprint review
 
