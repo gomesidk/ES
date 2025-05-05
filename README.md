@@ -548,6 +548,14 @@ Created an initial quiz with questions that help calculate the user's carbon foo
 
 ### Sprint 2
 
+Beginning
+![alt text](sprint_prints/sprint2_begin1.png.png)
+![alt text](sprint_prints/sprint2_begin2.png.png)
+![alt text](sprint_prints/sprint2_begin3.png.png)
+![alt text](sprint_prints/sprint2_begin4.png.png)
+
+End
+
 #### Sprint review
 
 In this sprint, we focused on developing the "Daily Activities" form, allowing users to input their daily actions, which will contribute to calculating their carbon footprint. 
