@@ -49,7 +49,7 @@ class consumptionState extends State<ConsumptionQuiz> {
       },
     ),
     Question(
-      question: 'What is your predominant diet?',
+      question: 'How do you handle broken or damaged products in your home (electronics, furniture, etc.)?',
       choices: {
         'I try to repair or reuse them': -5,  // Positive impact
         'I take them for professional repairs': -3,

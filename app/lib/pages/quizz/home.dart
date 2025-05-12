@@ -113,7 +113,7 @@ class HomeState extends State<HomeQuiz> {
         'Solar': -5,  // Negative because it reduces carbon footprint
         'Wind': -4,
         'Hydropower': -3,
-        'Any': -2,
+        'None': 0,
       },
     ),
     Question(
