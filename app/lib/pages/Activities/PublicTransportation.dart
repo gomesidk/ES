@@ -112,7 +112,7 @@ class PublictransportationState extends State<Publictransportation> {
         backgroundColor: const Color(0xFF011526),
         appBar: AppBar(
           backgroundColor: Colors.transparent,
-          title: const Text('Diet', style: TextStyle(color: Colors.greenAccent)),
+          title: const Text('Public Transportation', style: TextStyle(color: Colors.greenAccent)),
           iconTheme: const IconThemeData(color: Colors.greenAccent),
         ),
         body: Container(

@@ -113,7 +113,7 @@ class TransportationactivitiesState extends State<Transportationactivities> {
         backgroundColor: const Color(0xFF011526),
         appBar: AppBar(
           backgroundColor: Colors.transparent,
-          title: const Text('Diet', style: TextStyle(color: Colors.greenAccent)),
+          title: const Text('Transportation', style: TextStyle(color: Colors.greenAccent)),
           iconTheme: const IconThemeData(color: Colors.greenAccent),
         ),
         body: Container(

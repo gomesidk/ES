@@ -113,7 +113,7 @@ class FlightsState extends State<Flights> {
         backgroundColor: const Color(0xFF011526),
         appBar: AppBar(
           backgroundColor: Colors.transparent,
-          title: const Text('Diet', style: TextStyle(color: Colors.greenAccent)),
+          title: const Text('Flights', style: TextStyle(color: Colors.greenAccent)),
           iconTheme: const IconThemeData(color: Colors.greenAccent),
         ),
         body: Container(

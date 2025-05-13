@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'pages/leaderboard.dart';
 import 'pages/dashboard.dart';
 import 'pages/profile.dart';
-import 'pages/statistics.dart';
+import 'pages/events.dart';
 
 class Home extends StatefulWidget {
   final int? selectedIndex;
@@ -33,7 +33,7 @@ class _HomeState extends State<Home> {
     final List<Widget> pages = [
       const Dashboard(),
       const Leaderboard(),
-      const Statistics(),
+      const Events(),
       const Profile(),
     ];
 
