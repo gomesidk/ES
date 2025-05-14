@@ -11,7 +11,7 @@ class Flights extends StatefulWidget {
   @override
   State<Flights> createState() => FlightsState();
 }
-
+//hufir
 class FlightsState extends State<Flights> {
   List<ActivityData> activities = [
     ActivityData(question: 'How much kilometers did your flight have?', type: ActivityType.activity),
