@@ -2,17 +2,17 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../widgets/Activity.dart';
+import '../../../widgets/Activity.dart';
 import '../events.dart';
 
-class LecaRiver extends StatefulWidget {
-  const LecaRiver({super.key});
+class VianaBeach extends StatefulWidget {
+  const VianaBeach({super.key});
 
   @override
-  State<LecaRiver> createState() => LecaRiverState();
+  State<VianaBeach> createState() => VianaBeachState();
 }
 
-class LecaRiverState extends State<LecaRiver> {
+class VianaBeachState extends State<VianaBeach> {
   final PageController _pageController = PageController();
   int currentPage = 0;
   double progress = 0.0;
