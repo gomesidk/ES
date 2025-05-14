@@ -88,72 +88,74 @@ class Activitiesmain extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF011526),
-      appBar: AppBar(
-        title: const Text(
-          "UNI GREEN",
-          style: TextStyle(
-            color: Colors.greenAccent,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF011526),
+            Color(0xFF012E40),
+            Color(0xFF025959),
+            Color(0xFF02735E),
+            Color(0xFF038C65),
+          ],
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.report_gmailerrorred),
-          ),
-        ],
-        backgroundColor: Colors.transparent,
-        iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: 20),
-              Text(
-                'Daily Activities',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 10),
-              const Divider(color: Colors.white),
-              const SizedBox(height: 20),
-              // Grid View for Daily Activities
-              Expanded(
-                child: GridView.count(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  children: [
-                    activityButton('Transportation', Icons.directions_car, const Transportationactivities(), context),
-                    activityButton('Food', Icons.fastfood, const Food(), context),
-                    activityButton('Public Transport', Icons.directions_bus, const Publictransportation(), context),
-                    activityButton('Flight', Icons.airplanemode_active, const Flights(), context),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: () => _handleCompleteQuiz(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.greenAccent,
-                  foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+      child: Scaffold(
+        backgroundColor: Colors.transparent, // Importante para ver o gradiente
+        appBar: AppBar(
+          title: const Text(
+            "UNI GREEN",
+            style: TextStyle(
+              color: Colors.greenAccent,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          actions: [
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(Icons.report_gmailerrorred),
+            ),
+          ],
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          iconTheme: const IconThemeData(color: Colors.greenAccent),
+        ),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(height: 20),
+                const Text(
+                  'Daily Activities',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
                   ),
                 ),
-                child: const Text("Complete Quiz"),
-              ),
-            ],
+                const SizedBox(height: 10),
+                const Divider(color: Colors.white),
+                const SizedBox(height: 20),
+                Expanded(
+                  child: GridView.count(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    children: [
+                      activityButton('Transportation', Icons.directions_car, const Transportationactivities(), context),
+                      activityButton('Food', Icons.fastfood, const Food(), context),
+                      activityButton('Public Transport', Icons.directions_bus, const Publictransportation(), context),
+                      activityButton('Flight', Icons.airplanemode_active, const Flights(), context),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
