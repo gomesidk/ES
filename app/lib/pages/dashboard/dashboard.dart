@@ -2,8 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:unigreen/pages/quizz/frame.dart';
 import 'package:unigreen/pages/Activities/ActivitiesMain.dart';
+import 'package:unigreen/pages/dashboard/quizz/frame.dart';
 
 
 class Dashboard extends StatefulWidget {

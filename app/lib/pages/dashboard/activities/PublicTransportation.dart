@@ -2,30 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../widgets/Activity.dart';
+import '../../../widgets/Activity.dart';
 import 'ActivitiesMain.dart';
 
-class Food extends StatefulWidget {
-  const Food({super.key});
+class Publictransportation extends StatefulWidget {
+  const Publictransportation({super.key});
 
   @override
-  State<Food> createState() => FoodState();
+  State<Publictransportation> createState() => PublicTransportationState();
 }
 
-class FoodState extends State<Food> {
+class PublicTransportationState extends State<Publictransportation> {
   List<ActivityData> activities = [
-    ActivityData(question: 'Food category', type: ActivityType.activity),
-    ActivityData(question: 'Transportation Type', type: ActivityType.question, choices: {
-      'Road': 5,
-      'Rail': 3,
-      'Air': 2,
-      'Ship': 0,
-    }),
-    ActivityData(question: 'Food category', type: ActivityType.question, choices: {
-      'Fruits': 5,
-      'Vegetables': 3,
-      'Dairy': 2,
-      'Grains': 0,
+    ActivityData(question: 'Distance (kilometers)', type: ActivityType.activity),
+    ActivityData(question: 'Type of public transport', type: ActivityType.question, choices: {
+      'Bus': 5,
+      'Train': 3,
+      'Subway': 2,
+      'Tram': 1,
     }),
     // Add more activities or questions as needed
   ];
@@ -33,7 +27,7 @@ class FoodState extends State<Food> {
   List<int> answers = [];
 
   int calculateTotal() {
-    return answers.fold(0, (total, answer) => total + answer);
+    return answers[0] * answers[1];
   }
 
   Future<void> _handleCompleteQuiz(BuildContext context) async {
@@ -59,14 +53,14 @@ class FoodState extends State<Food> {
         await firebaseInstance
             .collection('users')
             .doc(uid)
-            .collection('quiz')
+            .collection('activities')
             .doc('main') // your chosen or previously created doc ID
             .set({
-          'transportation': total,
+          'PublicTransportationActivities': total,
         }, SetOptions(merge: true));
 
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('transportation', total);
+        await prefs.setInt('PublicTransportationActivities', total);
 
         await Future.delayed(const Duration(milliseconds: 300));
 
@@ -88,7 +82,7 @@ class FoodState extends State<Food> {
       backgroundColor: const Color(0xFF011526),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Food', style: TextStyle(color: Colors.greenAccent)),
+        title: const Text('Public Transportation', style: TextStyle(color: Colors.greenAccent)),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
       body: SafeArea(

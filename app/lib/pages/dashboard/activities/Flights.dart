@@ -2,44 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../widgets/Activity.dart';
+import '../../../widgets/Activity.dart';
 import 'ActivitiesMain.dart';
 
-class Transportationactivities extends StatefulWidget {
-  const Transportationactivities({super.key});
+class Flights extends StatefulWidget {
+  const Flights({super.key});
 
   @override
-  State<Transportationactivities> createState() => TransportationActivitiesState();
+  State<Flights> createState() => FlightsState();
 }
-
-class TransportationActivitiesState extends State<Transportationactivities> {
+//hufir
+class FlightsState extends State<Flights> {
   List<ActivityData> activities = [
-    ActivityData(question: 'Distance (kilometers)', type: ActivityType.activity),
-    ActivityData(question: 'Type of fuel', type: ActivityType.question, choices: {
-      'Petrol': 2,
-      'Diesel': 3,
-      'Hybrid': 5,
-      'Eletric': 4,
+    ActivityData(question: 'How much kilometers did your flight have?', type: ActivityType.activity),
+    ActivityData(question: 'What type of seats did you have?', type: ActivityType.question, choices: {
+      'Economical': 5,
+      'First class': 3,
+      'Private airplane': 2,
     }),
-    ActivityData(question: 'Trip type', type: ActivityType.question, choices: {
-      'Urban': 2,
-      'Highway': 3,
-      'Mixed': 5,
-    }),
-    ActivityData(question: 'Vehicle type', type: ActivityType.question, choices: {
-      'Small Car': 2,
-      'Medium Car': 3,
-      'Large Car/SUV': 5,
-      'Eletric vehicle': 4,
-    }),
-    ActivityData(question: 'Fuel efficiency', type: ActivityType.activity),
-    ActivityData(question: 'Number of passengers', type: ActivityType.activity),
+    // Add more activities or questions as needed
   ];
 
   List<int> answers = [];
 
   int calculateTotal() {
-    return answers[0] * answers[1];
+    return answers.fold(0, (total, answer) => total + answer);
   }
 
   Future<void> _handleCompleteQuiz(BuildContext context) async {
@@ -65,14 +52,14 @@ class TransportationActivitiesState extends State<Transportationactivities> {
         await firebaseInstance
             .collection('users')
             .doc(uid)
-            .collection('activities')
+            .collection('quiz')
             .doc('main') // your chosen or previously created doc ID
             .set({
-          'transportationActivities': total,
+          'transportation': total,
         }, SetOptions(merge: true));
 
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('transportationActivities', total);
+        await prefs.setInt('transportation', total);
 
         await Future.delayed(const Duration(milliseconds: 300));
 
@@ -94,7 +81,7 @@ class TransportationActivitiesState extends State<Transportationactivities> {
       backgroundColor: const Color(0xFF011526),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Transportation', style: TextStyle(color: Colors.greenAccent)),
+        title: const Text('Flights', style: TextStyle(color: Colors.greenAccent)),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
       body: SafeArea(
@@ -163,7 +150,7 @@ class TransportationActivitiesState extends State<Transportationactivities> {
   }
 }
 
-class ActivityQuestionWidget extends StatelessWidget {
+class ActivityQuestionWidget extends StatefulWidget {
   final String question;
   final ActivityType type;
   final Map<String, int>? choices;
@@ -178,6 +165,13 @@ class ActivityQuestionWidget extends StatelessWidget {
   });
 
   @override
+  _ActivityQuestionWidgetState createState() => _ActivityQuestionWidgetState();
+}
+
+class _ActivityQuestionWidgetState extends State<ActivityQuestionWidget> {
+  bool isExpanded = false; // Track if the question is expanded or not
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
@@ -190,40 +184,59 @@ class ActivityQuestionWidget extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              question,
+              widget.question,
               style: const TextStyle(fontSize: 18, color: Colors.black),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
-            if (type == ActivityType.question)
-              ...choices!.entries.map((entry) {
-                return ListTile(
-                  title: Text(entry.key),
-                  leading: Radio<int>(
-                    value: entry.value,
-                    groupValue: null,
+            ExpansionTile(
+              title: const Text('Select Answer'),
+              trailing: Icon(
+                isExpanded ? Icons.arrow_drop_up : Icons.arrow_drop_down,
+                color: Colors.black,
+              ),
+              onExpansionChanged: (expanded) {
+                setState(() {
+                  isExpanded = expanded;
+                });
+              },
+              children: widget.type == ActivityType.question
+                  ? widget.choices!.entries.map((entry) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: ListTile(
+                    title: Text(entry.key),
+                    leading: Radio<int>(
+                      value: entry.value,
+                      groupValue: null,
+                      onChanged: (value) {
+                        if (value != null) {
+                          widget.onAnswerSelected(value);
+                        }
+                      },
+                    ),
+                  ),
+                );
+              }).toList()
+                  : [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: TextField(
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      labelText: 'Enter your answer (e.g., kilometers)',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
                     onChanged: (value) {
-                      if (value != null) {
-                        onAnswerSelected(value);
+                      final parsedAnswer = int.tryParse(value);
+                      if (parsedAnswer != null) {
+                        widget.onAnswerSelected(parsedAnswer);
                       }
                     },
                   ),
-                );
-              }).toList(),
-            if (type == ActivityType.activity)
-              TextField(
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: 'Enter your answer (e.g., kilometers)',
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
-                onChanged: (value) {
-                  final parsedAnswer = int.tryParse(value);
-                  if (parsedAnswer != null) {
-                    onAnswerSelected(parsedAnswer);
-                  }
-                },
-              ),
+              ],
+            ),
           ],
         ),
       ),

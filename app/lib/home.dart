@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'pages/leaderboard.dart';
-import 'pages/dashboard.dart';
+import 'pages/dashboard/dashboard.dart';
 import 'pages/profile/profile.dart';
 import 'pages/events/events.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:unigreen/pages/events/EventSignUp/MatosinhosBeach.dart';
-import 'package:unigreen/pages/events/EventSignUp/VianaBeach.dart';
-import 'EventSignUp/LeçaRiver.dart'; // Make sure the correct import path is here
+import 'package:unigreen/pages/events/forms/MatosinhosBeach.dart';
+import 'package:unigreen/pages/events/forms/VianaBeach.dart';
+import 'forms/LeçaRiver.dart'; // Make sure the correct import path is here
 
 class Events extends StatefulWidget {
   const Events({super.key});

@@ -3,18 +3,18 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../home.dart';
-import '../../widgets/question.dart';
+import '../../../home.dart';
+import '../../../widgets/question.dart';
 import 'frame.dart';
 
-class ConsumptionQuiz extends StatefulWidget {
-  const ConsumptionQuiz({super.key});
+class DietQuiz extends StatefulWidget {
+  const DietQuiz({super.key});
 
   @override
-  State<ConsumptionQuiz> createState() => consumptionState();
+  State<DietQuiz> createState() => DietState();
 }
 
-class consumptionState extends State<ConsumptionQuiz> {
+class DietState extends State<DietQuiz> {
 
   final PageController _pageController = PageController();
   int CurrentPage = 0;
@@ -22,75 +22,75 @@ class consumptionState extends State<ConsumptionQuiz> {
 
   List<Question> questions = [
     Question(
-      question: 'How often do you buy new clothes?',
+      question: 'How often do you consume red meat (beef, pork)?',
       choices: {
-        'Very rarely (less than once per season)': 1,
-        'A few times per season (1-3 times)': 2,
-        'Frequently (1-2 times a month)': 3,
-        'Almost every month (more than 2 times per month)': 4,
+        'Every day': 5,
+        '3-4 times a week': 4,
+        '1-2 times a week': 3,
+        'Rarely': 1,
       },
     ),
     Question(
-      question: 'When you buy clothes, do you prefer:',
+      question: 'Do you consume plant-based foods (vegetables, legumes, fruits) every day?',
       choices: {
-        'Sustainable or second-hand brands': -5,  // Negative value for sustainability
-        'Common brands, but I avoid fast fashion': -3,
-        'Fast fashion (low-cost, trendy clothing)': 5,
-        'I don’t care about the origin or sustainability': 6,
+        'Everyday': -5,
+        'A few times a week': -3,
+        'Rarely': -1,
+        'Never': 0,
       },
     ),
     Question(
-      question: 'How do you handle broken or damaged products in your home (electronics, furniture, etc.)?',
+      question: 'Do you regularly consume organic food?',
       choices: {
-        'I try to repair or reuse them': -5,  // Positive impact
-        'I take them for professional repairs': -3,
-        'I throw them away and buy new ones': 5,
-        'I’ve never had a problem with this': 0,
+        'Everyday': -5,
+        'A few times a week': -3,
+        'Rarely': -1,
+        'Never': 0,
       },
     ),
     Question(
-      question: 'How do you handle broken or damaged products in your home (electronics, furniture, etc.)?',
+      question: 'What is your predominant diet?',
       choices: {
-        'I try to repair or reuse them': -5,  // Positive impact
-        'I take them for professional repairs': -3,
-        'I throw them away and buy new ones': 5,
-        'I’ve never had a problem with this': 0,
+        'Vegetarian/Vegan': -10,
+        'Predominantly vegetarian (occasionally meat)': -5,
+        'Mixed (meat and vegetables)': 0,
+        'Predominantly carnivorous (lots of red meat)': 10,
       },
     ),
     Question(
-      question: 'How often do you buy new electronic products?',
+      question: 'How do you manage food waste in your home?',
       choices: {
-        'Once a year or less': 1,
-        'A few times a year': 2,
-        'Frequently': 3,
-        'Whenever a new model is released': 5,
+        'I always try to reuse or compost': -5,
+        'I try to use leftovers but sometimes waste food': -2,
+        'I often buy more than I can consume and throw food away': 5,
+        'I don’t worry much about food waste': 10,
       },
     ),
     Question(
-      question: 'Do you recycle or donate old electronics, clothes, and other goods',
+      question: 'How often do you buy processed or packaged foods (e.g., fast food, frozen foods)?',
       choices: {
-        'Always': -5,
-        'Sometimes': -3,
-        'Rarely': 3,
-        'Never': 5,
+        'Every day': 5,
+        '3-4 times a week': 4,
+        '1-2 times a week': 3,
+        'Rarely': 1,
       },
     ),
     Question(
-      question: 'How often do you repair items (appliances, furniture) instead of replacing them?',
+      question: 'Do you follow any sustainable eating practices (e.g., reducing food waste, buying local produce)?',
       choices: {
-        'Always': -5,  // Positive impact
-        'Sometimes': -3,
-        'Rarely': 3,
-        'Never': 5,
+        'Everyday': -5,
+        'A few times a week': -3,
+        'Rarely': -1,
+        'Never': 0,
       },
     ),
     Question(
-      question: 'Do you prefer buying products with a long lifespan or disposable products?',
+      question: 'Do you consume dairy products regularly?',
       choices: {
-        'I prefer long-lasting, durable products': -5,  // Positive for sustainability
-        'I buy whatever is cheaper': 3,
-        'I buy disposable products often': 5,
-        'I don’t care about lifespan': 4,
+        'Everyday': 5,
+        'A few times a week': 3,
+        'Rarely': 2,
+        'Never': 0,
       },
     ),
   ];
@@ -126,12 +126,12 @@ class consumptionState extends State<ConsumptionQuiz> {
               .collection('quiz')
               .doc('main') // <--- your chosen or previously created doc ID
               .set({
-            'consumption': total,
+            'diet': total,
           }, SetOptions(merge: true)); // merge keeps other fields (e.g., home, diet, etc.)
 
 
           final prefs = await SharedPreferences.getInstance();
-          await prefs.setInt('consumption', total);
+          await prefs.setInt('diet', total);
 
           await Future.delayed(const Duration(milliseconds: 300));
 
@@ -193,22 +193,23 @@ class consumptionState extends State<ConsumptionQuiz> {
         backgroundColor: const Color(0xFF011526),
         appBar: AppBar(
           backgroundColor: Colors.transparent,
-          title: const Text('Stuff', style: TextStyle(color: Colors.greenAccent)),
+          title: const Text('Diet', style: TextStyle(color: Colors.greenAccent)),
           iconTheme: const IconThemeData(color: Colors.greenAccent),
         ),
-        body: Container(          decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF011526),
-              Color(0xFF012E40),
-              Color(0xFF025959),
-              Color(0xFF02735E),
-              Color(0xFF038C65),
-            ],
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
           ),
-        ),
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
