@@ -336,11 +336,10 @@ class _ProfileState extends State<Profile> {
               child: Column(
                 children: [
                   buildProfileAvatar(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(name, style: const TextStyle(fontSize: 25, color: Colors.white)),
-                    ],
+                  const SizedBox(height: 10),
+                  Text(
+                    name,
+                    style: const TextStyle(fontSize: 25, color: Colors.white),
                   ),
                   const Divider(color: Colors.transparent),
                   const Divider(color: Colors.transparent),
@@ -349,8 +348,7 @@ class _ProfileState extends State<Profile> {
                     children: [
                       const SizedBox(height: 30),
                       const Text(
-                        'ACCOUNT INFO',
-                        textAlign: TextAlign.left,
+                        'Account Info',
                         style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
                       ),
                       const SizedBox(height: 14),
@@ -371,74 +369,14 @@ class _ProfileState extends State<Profile> {
                           Text(phoneNumber, style: const TextStyle(color: Colors.white)),
                         ],
                       ),
-                      const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text('Created:', style: TextStyle(color: Colors.white)),
-                          Text(creationDate, style: const TextStyle(color: Colors.white)),
-                        ],
-                      ),
                       const Divider(),
                       const SizedBox(height: 30),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
-                            child: Column(
-                              children: [
-                                InkWell(
-                                  onTap: () {},
-                                  child: Text(
-                                    'Device permissions',
-                                    style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
-                                  ),
-                                ),
-                                InkWell(
-                                  onTap: () {},
-                                  child: Text(
-                                    'Feedback',
-                                    style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
-                                  ),
-                                ),
-                                InkWell(
-                                  onTap: () {},
-                                  child: Text(
-                                    'About',
-                                    style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
-                                  ),
-                                ),
-                                InkWell(
-                                  onTap: () {},
-                                  child: Text(
-                                    'Version: 1.0.1',
-                                    style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                      // Device Permissions, Feedback, About, Version section
+                      buildSettingsSection(),
+                      const SizedBox(height: 30),
+                      // Save and Delete buttons
+                      buildActionButtons(),
                     ],
-                  ),
-                  const SizedBox(height: 30),
-                  ElevatedButton(
-                    onPressed: () {},
-                    child: const Text('Save', style: TextStyle(color: Colors.white)),
-                    style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.green)),
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) => const surelogout(),
-                      );
-                    },
-                    child: const Text('Logout', style: TextStyle(color: Colors.white)),
-                    style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.red)),
                   ),
                 ],
               ),
@@ -455,14 +393,71 @@ class _ProfileState extends State<Profile> {
         padding: const EdgeInsets.all(16.0),
         child: CircleAvatar(
           radius: 60,
+          backgroundImage: NetworkImage(imageUrl), // Agora exibe a imagem do perfil
           backgroundColor: Theme.of(context).colorScheme.secondary,
-          child: Icon(
-            Icons.person, // User icon
-            size: 100,
-            color: Theme.of(context).colorScheme.surface, // Icon color
-          ),
         ),
       ),
+    );
+  }
+
+  // Função para construir a seção de configurações
+  Widget buildSettingsSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        InkWell(
+          onTap: () {},
+          child: Text(
+            'Device permissions',
+            style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
+          ),
+        ),
+        InkWell(
+          onTap: () {},
+          child: Text(
+            'Feedback',
+            style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
+          ),
+        ),
+        InkWell(
+          onTap: () {},
+          child: Text(
+            'About',
+            style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
+          ),
+        ),
+        InkWell(
+          onTap: () {},
+          child: Text(
+            'Version: 1.0.1',
+            style: TextStyle(color: Theme.of(context).colorScheme.primary, decoration: null),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Função para construir os botões de Ação
+  Widget buildActionButtons() {
+    return Column(
+      children: [
+        ElevatedButton(
+          onPressed: () {},
+          child: const Text('Save', style: TextStyle(color: Colors.white)),
+          style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.green)),
+        ),
+        const SizedBox(height: 20),
+        ElevatedButton(
+          onPressed: () {
+            showDialog(
+              context: context,
+              builder: (context) => const surelogout(),
+            );
+          },
+          child: const Text('Delete', style: TextStyle(color: Colors.white)),
+          style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.red)),
+        ),
+      ],
     );
   }
 }
