@@ -334,7 +334,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 80),
+                    const SizedBox(height: 16),
                     if (showdaily)
                       GestureDetector(
                         onTap: () {
@@ -382,7 +382,6 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                           ),
                         ),
                       ),
-                    const SizedBox(height: 80),
                   ],
                 );
               },

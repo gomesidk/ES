@@ -1,0 +1,220 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+
+
+import 'dart:io';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:image_picker/image_picker.dart';
+import 'menu.dart';
+
+class Profile extends StatefulWidget {
+  const Profile({super.key});
+
+  @override
+  State<Profile> createState() => _ProfileState();
+}
+
+class _ProfileState extends State<Profile> {
+  String imageUrl = 'https://cdn.iconscout.com/icon/free/png-256/free-flutter-2038877-1720090.png?f=webp';
+  String name = 'User123';
+  String email = 'jonh.doe@gmail.com';
+  String creationDate = '${DateTime.now()}';
+
+  final ImagePicker _picker = ImagePicker();
+  User? user = FirebaseAuth.instance.currentUser;
+
+  User? currentUser;
+  bool isLoading = true;
+
+  Future<void> _pickAndUploadImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile == null || user == null) return;
+
+    final file = File(pickedFile.path);
+    final userId = user!.uid;
+
+    try {
+      final ref = FirebaseStorage.instance.ref().child('users/$userId.jpg');
+      await ref.putFile(file);
+      final imageUrl = await ref.getDownloadURL();
+
+      await user!.updatePhotoURL(imageUrl);
+      await FirebaseAuth.instance.currentUser!.reload();
+
+      setState(() {
+        user = FirebaseAuth.instance.currentUser;
+        isLoading = false;
+      });
+
+    } catch (e) {
+      debugPrint('Error uploading image: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Failed to upload profile image')),
+      );
+    }
+  }
+
+  Future<void> _loadUserInfo() async {
+
+    if (user != null) {
+      try {
+        DocumentSnapshot userInfo = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(user!.uid)
+            .get();
+
+        if (userInfo.exists) {
+          setState(() {
+            name = userInfo['display_name'] ?? 'User123';
+            email = userInfo['email'] ?? 'john.doe@gmail.com';
+            creationDate = userInfo['created_time']?.toString() ?? DateTime.now().toString();
+          });
+        } else {
+          // Optionally handle missing user doc
+          print("User document does not exist.");
+        }
+      } catch (e) {
+        print("Error fetching user info from Firestore: $e");
+      }
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserInfo();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF011526),
+        automaticallyImplyLeading: false,
+        title: const Text('Profile', style: TextStyle(color: Colors.white)),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.menu, color:  Colors.white,),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const MenuPage()),
+              );
+            },
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Container(
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Stack(
+                  alignment: Alignment.bottomRight,
+                  children: [
+                    CircleAvatar(
+                      radius: 50,
+                      backgroundImage: user?.photoURL != null
+                          ? NetworkImage(user!.photoURL!)
+                          : const AssetImage('assets/images/default_profile.png') as ImageProvider,
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: InkWell(
+                        onTap: _pickAndUploadImage,
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: const BoxDecoration(
+                            color: Colors.teal,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.edit, color: Colors.white, size: 20),
+                        ),
+                      ),
+                    ),
+                  ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(name, style: const TextStyle(fontSize: 25, color: Colors.white)),
+                    ],
+                  ),
+                  const Divider(color: Colors.transparent),
+                  const Divider(color: Colors.transparent),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 30),
+                      const Text(
+                        'ACCOUNT INFO',
+                        textAlign: TextAlign.left,
+                        style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                      const SizedBox(height: 14),
+                      const Divider(),
+                      const SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text('Email:', style: TextStyle(color: Colors.white)),
+                          Text(email, style: const TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text('Created:', style: TextStyle(color: Colors.white)),
+                          Text(creationDate, style: const TextStyle(color: Colors.white)),
+                        ],
+                      ),
+                      const Divider(),
+                      const SizedBox(height: 30),
+
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Center buildProfileAvatar() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: CircleAvatar(
+          radius: 60,
+          backgroundColor: Theme.of(context).colorScheme.secondary,
+          child: Icon(
+            Icons.person, // User icon
+            size: 100,
+            color: Theme.of(context).colorScheme.surface, // Icon color
+          ),
+        ),
+      ),
+    );
+  }
+}

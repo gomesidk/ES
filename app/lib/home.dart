@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'pages/leaderboard.dart';
 import 'pages/dashboard.dart';
-import 'pages/profile.dart';
+import 'pages/profile/profile.dart';
 import 'pages/events.dart';
 
 class Home extends StatefulWidget {

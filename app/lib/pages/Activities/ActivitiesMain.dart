@@ -47,7 +47,6 @@ class Activitiesmain extends StatelessWidget {
       int count = 0;
 
       for (var doc in quizCollection.docs) {
-        // Assuming each doc has only one key-value pair (e.g., 'transportation': 42)
         doc.data().forEach((key, value) {
           if (value is num) {
             total += value.toDouble();

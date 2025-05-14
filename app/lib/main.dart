@@ -1,13 +1,15 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unigreen/providers/themeprovider.dart';
 import 'package:unigreen/utils.dart';
 import 'firebase_options.dart';
 import 'package:flutter/material.dart';
 import 'auth/login.dart';
 import 'home.dart';
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Firebase
@@ -18,7 +20,14 @@ void main() async{
   // Initialize shared prefs
   await SharedPreferences.getInstance();
 
-  runApp(MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => ThemeProvider()), // Add your ThemeProvider here
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -33,6 +42,7 @@ class MyApp extends StatelessWidget {
       navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: Utils.messengerKey,
+      theme: Provider.of<ThemeProvider>(context).themeData,
       home: const AuthStreamBuilder(),
     );
   }
