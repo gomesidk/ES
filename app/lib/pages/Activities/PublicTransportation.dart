@@ -14,11 +14,11 @@ class Publictransportation extends StatefulWidget {
 
 class PublicTransportationState extends State<Publictransportation> {
   List<ActivityData> activities = [
-    ActivityData(question: 'How much kilometers did your flight have?', type: ActivityType.activity),
-    ActivityData(question: 'What type of seats did you have?', type: ActivityType.question, choices: {
-      'Economical': 5,
-      'First class': 3,
-      'Private airplane': 2,
+    ActivityData(question: 'Kilometers', type: ActivityType.activity),
+    ActivityData(question: 'Type of public transport', type: ActivityType.question, choices: {
+      'Bus': 5,
+      'Train': 3,
+      'Subway': 2,
     }),
     // Add more activities or questions as needed
   ];
@@ -26,7 +26,7 @@ class PublicTransportationState extends State<Publictransportation> {
   List<int> answers = [];
 
   int calculateTotal() {
-    return answers.fold(0, (total, answer) => total + answer);
+    return answers[0] * answers[1];
   }
 
   Future<void> _handleCompleteQuiz(BuildContext context) async {
@@ -52,14 +52,14 @@ class PublicTransportationState extends State<Publictransportation> {
         await firebaseInstance
             .collection('users')
             .doc(uid)
-            .collection('quiz')
+            .collection('activities')
             .doc('main') // your chosen or previously created doc ID
             .set({
-          'transportation': total,
+          'PublicTransportationActivities': total,
         }, SetOptions(merge: true));
 
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('transportation', total);
+        await prefs.setInt('PublicTransportationActivities', total);
 
         await Future.delayed(const Duration(milliseconds: 300));
 
@@ -81,7 +81,7 @@ class PublicTransportationState extends State<Publictransportation> {
       backgroundColor: const Color(0xFF011526),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Flights', style: TextStyle(color: Colors.greenAccent)),
+        title: const Text('Public Transportation', style: TextStyle(color: Colors.greenAccent)),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
       body: SafeArea(
@@ -201,7 +201,7 @@ class ActivityQuestionWidget extends StatelessWidget {
               TextField(
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: 'Enter your answer (e.g., kilometers)',
+                  labelText: 'Enter your answer',
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 onChanged: (value) {

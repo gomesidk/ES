@@ -14,11 +14,12 @@ class Transportationactivities extends StatefulWidget {
 
 class TransportationActivitiesState extends State<Transportationactivities> {
   List<ActivityData> activities = [
-    ActivityData(question: 'How much kilometers did your flight have?', type: ActivityType.activity),
-    ActivityData(question: 'What type of seats did you have?', type: ActivityType.question, choices: {
-      'Economical': 5,
-      'First class': 3,
-      'Private airplane': 2,
+    ActivityData(question: 'Kilometers', type: ActivityType.activity),
+    ActivityData(question: 'Type of fuel', type: ActivityType.question, choices: {
+      'Gasoline': 2,
+      'Gasoleum': 3,
+      'Eletric': 5,
+      'GPL': 4,
     }),
     // Add more activities or questions as needed
   ];
@@ -26,7 +27,7 @@ class TransportationActivitiesState extends State<Transportationactivities> {
   List<int> answers = [];
 
   int calculateTotal() {
-    return answers.fold(0, (total, answer) => total + answer);
+    return answers[0] * answers[1];
   }
 
   Future<void> _handleCompleteQuiz(BuildContext context) async {
@@ -52,14 +53,14 @@ class TransportationActivitiesState extends State<Transportationactivities> {
         await firebaseInstance
             .collection('users')
             .doc(uid)
-            .collection('quiz')
+            .collection('activities')
             .doc('main') // your chosen or previously created doc ID
             .set({
-          'transportation': total,
+          'transportationActivities': total,
         }, SetOptions(merge: true));
 
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('transportation', total);
+        await prefs.setInt('transportationActivities', total);
 
         await Future.delayed(const Duration(milliseconds: 300));
 
@@ -81,7 +82,7 @@ class TransportationActivitiesState extends State<Transportationactivities> {
       backgroundColor: const Color(0xFF011526),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Flights', style: TextStyle(color: Colors.greenAccent)),
+        title: const Text('Transportation', style: TextStyle(color: Colors.greenAccent)),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
       body: SafeArea(

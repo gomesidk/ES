@@ -14,8 +14,8 @@ class Food extends StatefulWidget {
 
 class FoodState extends State<Food> {
   List<ActivityData> activities = [
-    ActivityData(question: 'How much kilometers did your flight have?', type: ActivityType.activity),
-    ActivityData(question: 'What type of seats did you have?', type: ActivityType.question, choices: {
+    ActivityData(question: 'Food category', type: ActivityType.activity),
+    ActivityData(question: 'Source Type', type: ActivityType.question, choices: {
       'Economical': 5,
       'First class': 3,
       'Private airplane': 2,
