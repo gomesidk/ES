@@ -180,7 +180,7 @@ class Activitiesmain extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 40, color: Colors.blue),
+          Icon(icon, size: 40, color: Colors.green),
           const SizedBox(height: 8),
           Text(
             title,
