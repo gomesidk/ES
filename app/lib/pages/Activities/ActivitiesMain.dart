@@ -112,49 +112,46 @@ class Activitiesmain extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              const SizedBox(height: 20),
+              Text(
+                'Daily Activities',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 10),
+              const Divider(color: Colors.white),
+              const SizedBox(height: 20),
+              // Grid View for Daily Activities
               Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(16.0),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Daily Quizzes',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const Divider(),
-                      quizButton(context, 'Flights', const Flights()),
-                      quizButton(context, 'Food', const Food()),
-                      quizButton(context, 'Public Transportation', const Publictransportation()),
-                      quizButton(context, 'Transportation', const Transportationactivities()),
-                    ],
-                  ),
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  children: [
+                    activityButton('Transportation', Icons.directions_car, const Transportationactivities(), context),
+                    activityButton('Food', Icons.fastfood, const Food(), context),
+                    activityButton('Public Transport', Icons.directions_bus, const Publictransportation(), context),
+                    activityButton('Flight', Icons.airplanemode_active, const Flights(), context),
+                  ],
                 ),
               ),
               const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => _handleCompleteQuiz(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.greenAccent,
-                    foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+              ElevatedButton(
+                onPressed: () => _handleCompleteQuiz(context),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.greenAccent,
+                  foregroundColor: Colors.black,
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Text("Complete Quiz"),
                 ),
+                child: const Text("Complete Quiz"),
               ),
             ],
           ),
@@ -163,30 +160,29 @@ class Activitiesmain extends StatelessWidget {
     );
   }
 
-  Widget quizButton(BuildContext context, String title, Widget page) {
-    return TextButton(
+  Widget activityButton(String title, IconData icon, Widget page, BuildContext context) {
+    return ElevatedButton(
       onPressed: () {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => page),
         );
       },
-      style: TextButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 12.0),
-        alignment: Alignment.centerLeft,
+      style: ElevatedButton.styleFrom(
+        foregroundColor: Color(0xFF000000), backgroundColor: Color(0xFFFFFFFF),
+        padding: const EdgeInsets.symmetric(vertical: 20.0),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
       ),
-      child: Row(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.arrow_right),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 16,
-                color: Colors.black,
-              ),
-            ),
+          Icon(icon, size: 40, color: Colors.blue),
+          const SizedBox(height: 8),
+          Text(
+            title,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
         ],
       ),
