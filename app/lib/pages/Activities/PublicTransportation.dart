@@ -1,6 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../widgets/Activity.dart';
 import 'ActivitiesMain.dart';
@@ -9,21 +9,18 @@ class Publictransportation extends StatefulWidget {
   const Publictransportation({super.key});
 
   @override
-  State<Publictransportation> createState() => PublictransportationState();
+  State<Publictransportation> createState() => PublicTransportationState();
 }
 
-class PublictransportationState extends State<Publictransportation> {
-  final PageController _pageController = PageController();
-  int currentPage = 0;
-  double progress = 0.0;
-
+class PublicTransportationState extends State<Publictransportation> {
   List<ActivityData> activities = [
-    ActivityData(question: 'How much Kilometers was your transportation?', type: ActivityType.activity),
-    ActivityData(question: 'What type of public transport did you ride on?', type: ActivityType.question, choices: {
-      'Bus': 5,
-      'Subway': 3,
-      'Train': 1,
+    ActivityData(question: 'How much kilometers did your flight have?', type: ActivityType.activity),
+    ActivityData(question: 'What type of seats did you have?', type: ActivityType.question, choices: {
+      'Economical': 5,
+      'First class': 3,
+      'Private airplane': 2,
     }),
+    // Add more activities or questions as needed
   ];
 
   List<int> answers = [];
@@ -32,90 +29,63 @@ class PublictransportationState extends State<Publictransportation> {
     return answers.fold(0, (total, answer) => total + answer);
   }
 
-  void nextPage(int answer) async {
-    if (currentPage < activities.length) {
-      answers.add(answer);
+  Future<void> _handleCompleteQuiz(BuildContext context) async {
+    if (answers.length < activities.length) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please answer all questions before proceeding."),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+      return;
     }
 
-    if (currentPage == activities.length - 1) {
-      final total = calculateTotal();
+    final total = calculateTotal();
 
-      try {
-        final firebaseInstance = FirebaseFirestore.instance;
-        final user = FirebaseAuth.instance.currentUser;
+    try {
+      final firebaseInstance = FirebaseFirestore.instance;
+      final user = FirebaseAuth.instance.currentUser;
 
-        if (user != null) {
-          final uid = user.uid;
+      if (user != null) {
+        final uid = user.uid;
 
-          await firebaseInstance
-              .collection('users')
-              .doc(uid)
-              .collection('quiz')
-              .doc('main') // your chosen or previously created doc ID
-              .set({
-            'transportation': total,
-          }, SetOptions(merge: true));
+        await firebaseInstance
+            .collection('users')
+            .doc(uid)
+            .collection('quiz')
+            .doc('main') // your chosen or previously created doc ID
+            .set({
+          'transportation': total,
+        }, SetOptions(merge: true));
 
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.setInt('transportation', total);
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setInt('transportation', total);
 
-          await Future.delayed(const Duration(milliseconds: 300));
+        await Future.delayed(const Duration(milliseconds: 300));
 
-          Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (context) => const Activitiesmain()),
-                (Route<dynamic> route) => false,
-          );
-        } else {
-          print("No user is currently signed in.");
-        }
-      } catch (e) {
-        print("Error storing result: $e");
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const Activitiesmain()),
+              (Route<dynamic> route) => false,
+        );
+      } else {
+        print("No user is currently signed in.");
       }
-    } else {
-      setState(() {
-        currentPage++;
-        progress = (currentPage + 1) / activities.length;
-      });
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+    } catch (e) {
+      print("Error storing result: $e");
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        final shouldLeave = await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Leave Quiz?'),
-            content: const Text('Are you sure you want to leave the quiz? All progress will be lost.'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey)),
-              ),
-              ElevatedButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.greenAccent),
-                child: const Text('Leave', style: TextStyle(color: Colors.black)),
-              ),
-            ],
-          ),
-        );
-
-        return shouldLeave ?? false;
-      },
-      child: Scaffold(
-        backgroundColor: const Color(0xFF011526),
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          title: const Text('Public Transportation', style: TextStyle(color: Colors.greenAccent)),
-          iconTheme: const IconThemeData(color: Colors.greenAccent),
-        ),
-        body: Container(
+    return Scaffold(
+      backgroundColor: const Color(0xFF011526),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: const Text('Flights', style: TextStyle(color: Colors.greenAccent)),
+        iconTheme: const IconThemeData(color: Colors.greenAccent),
+      ),
+      body: SafeArea(
+        child: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
@@ -133,34 +103,43 @@ class PublictransportationState extends State<Publictransportation> {
             padding: const EdgeInsets.all(8.0),
             child: Column(
               children: [
-                FractionallySizedBox(
-                  widthFactor: 0.9,
-                  child: LinearProgressIndicator(
-                    value: progress,
-                    backgroundColor: Colors.grey[200],
-                    color: Colors.greenAccent,
-                  ),
+                Text(
+                  "Daily Quizzes",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
                 ),
+                const Divider(),
                 Expanded(
-                  child: PageView.builder(
-                    controller: _pageController,
-                    onPageChanged: (index) {
-                      setState(() {
-                        currentPage = index;
-                        progress = (currentPage + 1) / activities.length;
-                      });
-                    },
+                  child: ListView.builder(
                     itemCount: activities.length,
                     itemBuilder: (context, index) {
-                      return ActivityPage(
+                      return ActivityQuestionWidget(
                         question: activities[index].question,
                         type: activities[index].type,
                         choices: activities[index].choices,
-                        onNext: nextPage,
-                        isLastQuestion: index == activities.length - 1,
+                        onAnswerSelected: (answer) {
+                          setState(() {
+                            if (answers.length > index) {
+                              answers[index] = answer;
+                            } else {
+                              answers.add(answer);
+                            }
+                          });
+                        },
                       );
                     },
                   ),
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: () => _handleCompleteQuiz(context),
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: Colors.black, backgroundColor: Colors.greenAccent,
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text("Complete Quiz"),
                 ),
               ],
             ),
@@ -169,5 +148,72 @@ class PublictransportationState extends State<Publictransportation> {
       ),
     );
   }
+}
 
+class ActivityQuestionWidget extends StatelessWidget {
+  final String question;
+  final ActivityType type;
+  final Map<String, int>? choices;
+  final Function(int) onAnswerSelected;
+
+  const ActivityQuestionWidget({
+    super.key,
+    required this.question,
+    required this.type,
+    this.choices,
+    required this.onAnswerSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
+      child: Container(
+        padding: const EdgeInsets.all(16.0),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          children: [
+            Text(
+              question,
+              style: const TextStyle(fontSize: 18, color: Colors.black),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            if (type == ActivityType.question)
+              ...choices!.entries.map((entry) {
+                return ListTile(
+                  title: Text(entry.key),
+                  leading: Radio<int>(
+                    value: entry.value,
+                    groupValue: null,
+                    onChanged: (value) {
+                      if (value != null) {
+                        onAnswerSelected(value);
+                      }
+                    },
+                  ),
+                );
+              }).toList(),
+            if (type == ActivityType.activity)
+              TextField(
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: 'Enter your answer (e.g., kilometers)',
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+                onChanged: (value) {
+                  final parsedAnswer = int.tryParse(value);
+                  if (parsedAnswer != null) {
+                    onAnswerSelected(parsedAnswer);
+                  }
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }

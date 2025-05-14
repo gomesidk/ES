@@ -150,7 +150,7 @@ class FlightsState extends State<Flights> {
   }
 }
 
-class ActivityQuestionWidget extends StatelessWidget {
+class ActivityQuestionWidget extends StatefulWidget {
   final String question;
   final ActivityType type;
   final Map<String, int>? choices;
@@ -165,6 +165,13 @@ class ActivityQuestionWidget extends StatelessWidget {
   });
 
   @override
+  _ActivityQuestionWidgetState createState() => _ActivityQuestionWidgetState();
+}
+
+class _ActivityQuestionWidgetState extends State<ActivityQuestionWidget> {
+  bool isExpanded = false; // Track if the question is expanded or not
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
@@ -177,40 +184,59 @@ class ActivityQuestionWidget extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              question,
+              widget.question,
               style: const TextStyle(fontSize: 18, color: Colors.black),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
-            if (type == ActivityType.question)
-              ...choices!.entries.map((entry) {
-                return ListTile(
-                  title: Text(entry.key),
-                  leading: Radio<int>(
-                    value: entry.value,
-                    groupValue: null,
+            ExpansionTile(
+              title: const Text('Select Answer'),
+              trailing: Icon(
+                isExpanded ? Icons.arrow_drop_up : Icons.arrow_drop_down,
+                color: Colors.black,
+              ),
+              onExpansionChanged: (expanded) {
+                setState(() {
+                  isExpanded = expanded;
+                });
+              },
+              children: widget.type == ActivityType.question
+                  ? widget.choices!.entries.map((entry) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: ListTile(
+                    title: Text(entry.key),
+                    leading: Radio<int>(
+                      value: entry.value,
+                      groupValue: null,
+                      onChanged: (value) {
+                        if (value != null) {
+                          widget.onAnswerSelected(value);
+                        }
+                      },
+                    ),
+                  ),
+                );
+              }).toList()
+                  : [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: TextField(
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      labelText: 'Enter your answer (e.g., kilometers)',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
                     onChanged: (value) {
-                      if (value != null) {
-                        onAnswerSelected(value);
+                      final parsedAnswer = int.tryParse(value);
+                      if (parsedAnswer != null) {
+                        widget.onAnswerSelected(parsedAnswer);
                       }
                     },
                   ),
-                );
-              }).toList(),
-            if (type == ActivityType.activity)
-              TextField(
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: 'Enter your answer (e.g., kilometers)',
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
-                onChanged: (value) {
-                  final parsedAnswer = int.tryParse(value);
-                  if (parsedAnswer != null) {
-                    onAnswerSelected(parsedAnswer);
-                  }
-                },
-              ),
+              ],
+            ),
           ],
         ),
       ),
