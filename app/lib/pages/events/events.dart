@@ -46,18 +46,17 @@ class _EventsState extends State<Events> {
           padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-              // Add the rectangle with text "Matosinhos Beach cleaning day"
               GestureDetector(
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const MatosinhosBeach()), // Navigate to LeçaRiver page
+                    MaterialPageRoute(builder: (_) => const MatosinhosBeach()),
                   );
                 },
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
@@ -67,7 +66,7 @@ class _EventsState extends State<Events> {
                       ),
                     ],
                   ),
-                  child: const Column(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
@@ -78,7 +77,7 @@ class _EventsState extends State<Events> {
                             child: Text(
                               'Matosinhos Beach cleaning day',
                               style: TextStyle(
-                                color: Colors.black,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -90,13 +89,13 @@ class _EventsState extends State<Events> {
                       Text(
                         '26/06 9 AM - 6 PM',
                         style: TextStyle(
-                          color: Colors.black,
+                          color: Theme.of(context).colorScheme.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                       SizedBox(height: 8),
-                      Text(
+                      const Text(
                         '1000 points',
                         style: TextStyle(
                           color: Colors.green,
@@ -109,7 +108,6 @@ class _EventsState extends State<Events> {
                 ),
               ),
               const SizedBox(height: 16),
-              // Add the rectangle with text "Leça River cleaning afternoon"
               GestureDetector(
                 onTap: () {
                   Navigator.push(
@@ -120,7 +118,7 @@ class _EventsState extends State<Events> {
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
@@ -130,18 +128,18 @@ class _EventsState extends State<Events> {
                       ),
                     ],
                   ),
-                  child: const Column(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.cleaning_services, color: Colors.green),
-                          SizedBox(width: 8),
+                          const Icon(Icons.cleaning_services, color: Colors.green),
+                          const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               'Leça River cleaning afternoon',
                               style: TextStyle(
-                                color: Colors.black,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -149,17 +147,17 @@ class _EventsState extends State<Events> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
                         '2/07 2 PM - 6 PM',
                         style: TextStyle(
-                          color: Colors.black,
+                          color: Theme.of(context).colorScheme.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      SizedBox(height: 8),
-                      Text(
+                      const SizedBox(height: 8),
+                      const Text(
                         '500 points',
                         style: TextStyle(
                           color: Colors.green,
@@ -183,7 +181,7 @@ class _EventsState extends State<Events> {
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
                       BoxShadow(
@@ -195,16 +193,16 @@ class _EventsState extends State<Events> {
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       Row(
                         children: [
-                          Icon(Icons.cleaning_services, color: Colors.green),
-                          SizedBox(width: 8),
+                          const Icon(Icons.cleaning_services, color: Colors.green),
+                          const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               'Viana Beach cleaning weekend',
                               style: TextStyle(
-                                color: Colors.black,
+                                color: Theme.of(context).colorScheme.primary,
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -212,17 +210,17 @@ class _EventsState extends State<Events> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
                         '27/06 - 29/06',
                         style: TextStyle(
-                          color: Colors.black,
+                          color: Theme.of(context).colorScheme.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      SizedBox(height: 8),
-                      Text(
+                      const SizedBox(height: 8),
+                      const Text(
                         '2000 points',
                         style: TextStyle(
                           color: Colors.green,
@@ -238,7 +236,7 @@ class _EventsState extends State<Events> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
@@ -250,16 +248,16 @@ class _EventsState extends State<Events> {
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Row(
                       children: [
-                        Icon(Icons.star, color: Colors.green),
-                        SizedBox(width: 8),
+                        const Icon(Icons.star, color: Colors.green),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             'Check out our amazing rewards!',
                             style: TextStyle(
-                              color: Colors.black,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),

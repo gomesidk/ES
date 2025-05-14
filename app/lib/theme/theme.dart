@@ -14,7 +14,7 @@ ThemeData darkMode = ThemeData(
   brightness: Brightness.dark,
     colorScheme: ColorScheme.dark(
       surface: Colors.grey.shade900,
-      primary: Colors.black,
+      primary: Colors.white,
       secondary: const Color(0xFF009688),
       tertiary: Colors.grey.shade900
     )

@@ -115,7 +115,7 @@ class Activitiesmain extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: 20),
-              Text(
+              const Text(
                 'Daily Activities',
                 style: TextStyle(
                   fontSize: 24,
@@ -141,17 +141,20 @@ class Activitiesmain extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: () => _handleCompleteQuiz(context),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.greenAccent,
-                  foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => _handleCompleteQuiz(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.greenAccent,
+                    foregroundColor: Colors.black,
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
+                  child: const Text("Complete Quiz"),
                 ),
-                child: const Text("Complete Quiz"),
               ),
             ],
           ),
@@ -169,7 +172,7 @@ class Activitiesmain extends StatelessWidget {
         );
       },
       style: ElevatedButton.styleFrom(
-        foregroundColor: Color(0xFF000000), backgroundColor: Color(0xFFFFFFFF),
+        backgroundColor: Theme.of(context).colorScheme.surface,
         padding: const EdgeInsets.symmetric(vertical: 20.0),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),

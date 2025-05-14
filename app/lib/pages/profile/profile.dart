@@ -46,7 +46,6 @@ class _ProfileState extends State<Profile> {
         user = FirebaseAuth.instance.currentUser;
         isLoading = false;
       });
-
     } catch (e) {
       debugPrint('Error uploading image: $e');
       ScaffoldMessenger.of(context).showSnackBar(
@@ -56,7 +55,6 @@ class _ProfileState extends State<Profile> {
   }
 
   Future<void> _loadUserInfo() async {
-
     if (user != null) {
       try {
         DocumentSnapshot userInfo = await FirebaseFirestore.instance
@@ -68,7 +66,8 @@ class _ProfileState extends State<Profile> {
           setState(() {
             name = userInfo['display_name'] ?? 'User123';
             email = userInfo['email'] ?? 'john.doe@gmail.com';
-            creationDate = userInfo['created_time']?.toString() ?? DateTime.now().toString();
+            creationDate = userInfo['created_time']?.toString() ??
+                DateTime.now().toString();
           });
         } else {
           // Optionally handle missing user doc
@@ -95,7 +94,7 @@ class _ProfileState extends State<Profile> {
         title: const Text('Profile', style: TextStyle(color: Colors.white)),
         actions: [
           IconButton(
-            icon: const Icon(Icons.menu, color:  Colors.white,),
+            icon: const Icon(Icons.menu, color: Colors.white),
             onPressed: () {
               Navigator.push(
                 context,
@@ -127,35 +126,46 @@ class _ProfileState extends State<Profile> {
               child: Column(
                 children: [
                   Stack(
-                  alignment: Alignment.bottomRight,
-                  children: [
-                    CircleAvatar(
-                      radius: 50,
-                      backgroundImage: user?.photoURL != null
-                          ? NetworkImage(user!.photoURL!)
-                          : const AssetImage('assets/images/default_profile.png') as ImageProvider,
-                    ),
-                    Positioned(
-                      bottom: 0,
-                      right: 0,
-                      child: InkWell(
-                        onTap: _pickAndUploadImage,
-                        child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: const BoxDecoration(
-                            color: Colors.teal,
-                            shape: BoxShape.circle,
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: Theme.of(context).colorScheme.surface,
+                        radius: 50,
+                        backgroundImage: user?.photoURL != null
+                            ? NetworkImage(user!.photoURL!)
+                            : null,
+                        child: user?.photoURL == null
+                            ? const Icon(
+                          Icons.person,
+                          size: 50,
+                          color: Colors.grey,
+                        )
+                            : null,
+                      ),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: InkWell(
+                          onTap: _pickAndUploadImage,
+                          child: Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: const BoxDecoration(
+                              color: Colors.teal,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                                Icons.edit, color: Colors.white, size: 20),
                           ),
-                          child: const Icon(Icons.edit, color: Colors.white, size: 20),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
                   ),
+                  const SizedBox(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(name, style: const TextStyle(fontSize: 25, color: Colors.white)),
+                      Text(name, style: const TextStyle(
+                          fontSize: 25, color: Colors.white)),
                     ],
                   ),
                   const Divider(color: Colors.transparent),
@@ -167,51 +177,39 @@ class _ProfileState extends State<Profile> {
                       const Text(
                         'ACCOUNT INFO',
                         textAlign: TextAlign.left,
-                        style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, color: Colors.white),
                       ),
                       const SizedBox(height: 14),
-                      const Divider(),
+                      const Divider(color: Colors.white),
                       const SizedBox(height: 10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Email:', style: TextStyle(color: Colors.white)),
-                          Text(email, style: const TextStyle(color: Colors.white)),
+                          const Text('Email:', style: TextStyle(
+                              color: Colors.white)),
+                          Text(email, style: const TextStyle(
+                              color: Colors.white)),
                         ],
                       ),
                       const SizedBox(height: 10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Created:', style: TextStyle(color: Colors.white)),
-                          Text(creationDate, style: const TextStyle(color: Colors.white)),
+                          const Text('Created:', style: TextStyle(
+                              color: Colors.white)),
+                          Text(creationDate, style: const TextStyle(
+                              color: Colors.white)),
                         ],
                       ),
-                      const Divider(),
+                      const SizedBox(height: 10),
+                      const Divider(color: Colors.white),
                       const SizedBox(height: 30),
-
                     ],
                   ),
                 ],
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Center buildProfileAvatar() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: CircleAvatar(
-          radius: 60,
-          backgroundColor: Theme.of(context).colorScheme.secondary,
-          child: Icon(
-            Icons.person, // User icon
-            size: 100,
-            color: Theme.of(context).colorScheme.surface, // Icon color
           ),
         ),
       ),

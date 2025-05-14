@@ -228,7 +228,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
@@ -256,17 +256,18 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                                 const SizedBox(height: 12),
                                 Text(
                                   (CARBON.toString()), // Convert CARBON to a String if it's not null
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.bold,
+                                    color: Theme.of(context).colorScheme.primary
                                   ),
                                 ),
-                                const Text("Kg CO2"),
+                                Text("Kg CO2", style: TextStyle(color: Theme.of(context).colorScheme.primary.withOpacity(0.75))),
                               ],
                             ),
                           ),
                           Image.asset(
-                            "assets/images/footprint.jpg",
+                            "assets/images/footprint.png",
                             width: 80,
                           ),
                         ],
@@ -278,7 +279,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
@@ -312,7 +313,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                           borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
@@ -322,11 +323,11 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                             ),
                           ],
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
                             'Login your daily activities',
                             style: TextStyle(
-                              color: Colors.black,
+                              color: Theme.of(context).colorScheme.primary,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -346,7 +347,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                         child: Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Column(

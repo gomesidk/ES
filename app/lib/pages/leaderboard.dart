@@ -23,7 +23,6 @@ class _LeaderboardPageState extends State<Leaderboard> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -53,10 +52,10 @@ class _LeaderboardPageState extends State<Leaderboard> {
               }
 
               if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                return const Center(
+                return Center(
                   child: Text(
                     'No data found',
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(color: Theme.of(context).colorScheme.primary),
                   ),
                 );
               }
@@ -74,7 +73,7 @@ class _LeaderboardPageState extends State<Leaderboard> {
                   return Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
@@ -95,7 +94,7 @@ class _LeaderboardPageState extends State<Leaderboard> {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        const Icon(Icons.person, color: Colors.black),
+                        Icon(Icons.person, color: Theme.of(context).colorScheme.primary),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -108,9 +107,9 @@ class _LeaderboardPageState extends State<Leaderboard> {
                         ),
                         Text(
                           "${score.toStringAsFixed(1)} Kg CO₂",
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
-                            color: Colors.black87,
+                            color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
                           ),
                         ),
                       ],
