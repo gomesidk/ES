@@ -14,11 +14,12 @@ class Publictransportation extends StatefulWidget {
 
 class PublicTransportationState extends State<Publictransportation> {
   List<ActivityData> activities = [
-    ActivityData(question: 'Kilometers', type: ActivityType.activity),
+    ActivityData(question: 'Distance (kilometers)', type: ActivityType.activity),
     ActivityData(question: 'Type of public transport', type: ActivityType.question, choices: {
       'Bus': 5,
       'Train': 3,
       'Subway': 2,
+      'Tram': 1,
     }),
     // Add more activities or questions as needed
   ];

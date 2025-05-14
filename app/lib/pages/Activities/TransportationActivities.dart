@@ -14,14 +14,26 @@ class Transportationactivities extends StatefulWidget {
 
 class TransportationActivitiesState extends State<Transportationactivities> {
   List<ActivityData> activities = [
-    ActivityData(question: 'Kilometers', type: ActivityType.activity),
+    ActivityData(question: 'Distance (kilometers)', type: ActivityType.activity),
     ActivityData(question: 'Type of fuel', type: ActivityType.question, choices: {
-      'Gasoline': 2,
-      'Gasoleum': 3,
-      'Eletric': 5,
-      'GPL': 4,
+      'Petrol': 2,
+      'Diesel': 3,
+      'Hybrid': 5,
+      'Eletric': 4,
     }),
-    // Add more activities or questions as needed
+    ActivityData(question: 'Trip type', type: ActivityType.question, choices: {
+      'Urban': 2,
+      'Highway': 3,
+      'Mixed': 5,
+    }),
+    ActivityData(question: 'Vehicle type', type: ActivityType.question, choices: {
+      'Small Car': 2,
+      'Medium Car': 3,
+      'Large Car/SUV': 5,
+      'Eletric vehicle': 4,
+    }),
+    ActivityData(question: 'Fuel efficiency', type: ActivityType.activity),
+    ActivityData(question: 'Number of passengers', type: ActivityType.activity),
   ];
 
   List<int> answers = [];
