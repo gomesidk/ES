@@ -6,9 +6,9 @@ import 'package:unigreen/services/notifications.dart';
 import 'package:unigreen/utils.dart';
 import 'firebase_options.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_background/flutter_background.dart';
 import 'auth/login.dart';
 import 'home.dart';
-import 'package:flutter_background/flutter_background.dart';
 
 Future<void> startBackgroundTask() async {
   bool success = await FlutterBackground.initialize();
