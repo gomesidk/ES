@@ -47,7 +47,6 @@ class QuizFrame extends StatelessWidget {
       int count = 0;
 
       for (var doc in quizCollection.docs) {
-        // Assuming each doc has only one key-value pair (e.g., 'transportation': 42)
         doc.data().forEach((key, value) {
           if (value is num) {
             total += value.toDouble();
@@ -64,7 +63,12 @@ class QuizFrame extends StatelessWidget {
             .doc(uid)
             .update({'carbon_score': average});
 
-        await prefs.setBool('isFirstTimeUser', false);
+        // Update both local and cloud flags
+        await prefs.setBool('showdaily', false);
+        await firebaseInstance
+            .collection('users')
+            .doc(uid)
+            .set({'showdaily': false}, SetOptions(merge: true));
 
         Navigator.of(context).popUntil((route) => route.isFirst);
       } else {
@@ -86,6 +90,7 @@ class QuizFrame extends StatelessWidget {
       );
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
