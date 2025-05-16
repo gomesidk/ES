@@ -5,8 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unigreen/providers/themeprovider.dart';
 import 'package:unigreen/services/geolocator.dart';
 import 'package:unigreen/services/notifications.dart';
-import 'package:unigreen/services/geolocator.dart';
-import 'package:unigreen/services/notifications.dart';
 import 'package:unigreen/utils.dart';
 import 'firebase_options.dart';
 import 'package:flutter/material.dart';
@@ -15,18 +13,6 @@ import 'auth/login.dart';
 import 'home.dart';
 
 void main() async {
-Future<void> startBackgroundTask() async {
-  bool success = await FlutterBackground.initialize();
-  if (success) {
-    FlutterBackground.enableBackgroundExecution();
-
-    // You can now run background tasks, such as checking for location updates
-    checkSpeed();
-  }
-}
-
-
-void main() async{
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize Firebase
@@ -37,28 +23,35 @@ void main() async{
   // Initialize shared prefs
   await SharedPreferences.getInstance();
 
+  // Initialize notifications
+  await initializeNotifications();
+
+  // Start background task
+  await startBackgroundTask();
+
+  // Launch the app
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => ThemeProvider()), // Add your ThemeProvider here
+        ChangeNotifierProvider(create: (context) => ThemeProvider()),
       ],
       child: MyApp(),
     ),
   );
-  //Initialize notifications
-  await initializeNotifications();
+}
 
-  //Start the background tasks
-  await startBackgroundTask();
-
-  runApp(MyApp());
+Future<void> startBackgroundTask() async {
+  bool success = await FlutterBackground.initialize();
+  if (success) {
+    FlutterBackground.enableBackgroundExecution();
+    checkSpeed(); // Your background logic
+  }
 }
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
 class MyApp extends StatelessWidget {
   MyApp({super.key});
-
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +74,7 @@ class AuthStreamBuilder extends StatelessWidget {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()),);
+          return const Scaffold(body: Center(child: CircularProgressIndicator()));
         } else if (snapshot.hasData) {
           return const Home();
         } else if (snapshot.hasError) {

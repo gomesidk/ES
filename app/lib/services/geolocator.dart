@@ -7,7 +7,6 @@ Future<void> checkSpeed() async {
 
   serviceEnabled = await Geolocator.isLocationServiceEnabled();
   if (!serviceEnabled) {
-    // Handle location services disabled
     return;
   }
 
@@ -15,7 +14,6 @@ Future<void> checkSpeed() async {
   if (permission == LocationPermission.denied) {
     permission = await Geolocator.requestPermission();
     if (permission != LocationPermission.whileInUse && permission != LocationPermission.always) {
-      // Handle permission denied
       return;
     }
   }
@@ -27,8 +25,7 @@ Future<void> checkSpeed() async {
     ),
   ).listen((Position position) {
     double speed = position.speed;  // Speed in m/s
-    if (speed > 20 / 3.6) {  // 20 km/h converted to m/s
-      // Trigger notification here
+    if (speed > 1 / 3.6) {  // 20 km/h converted to m/s
       sendNotification();
     }
   });
