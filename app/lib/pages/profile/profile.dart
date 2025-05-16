@@ -205,6 +205,64 @@ class _ProfileState extends State<Profile> {
                       const SizedBox(height: 10),
                       const Divider(color: Colors.white),
                       const SizedBox(height: 30),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.1),
+                                blurRadius: 6,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            children: [
+                              _buildProfileButton(
+                                context,
+                                iconPath: 'assets/images/permissions.png',
+                                text: 'Permissions',
+                                onTap: () {
+                                  // por fazer
+                                },
+                              ),
+                              const SizedBox(height: 10),
+                              _buildProfileButton(
+                                context,
+                                iconPath: 'assets/images/feedback.png',
+                                text: 'Feedback',
+                                onTap: () {
+                                  // por fazer
+                                },
+                              ),
+                              const SizedBox(height: 10),
+                              _buildProfileButton(
+                                context,
+                                iconPath: 'assets/images/info.png',
+                                text: 'About',
+                                onTap: () {
+                                  // por fazer
+                                },
+                              ),
+                              const SizedBox(height: 10),
+                              _buildProfileButton(
+                                context,
+                                iconPath: 'assets/images/version.png',
+                                text: 'Version',
+                                trailing: const Text(
+                                  'v2.0.0',
+                                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -215,4 +273,44 @@ class _ProfileState extends State<Profile> {
       ),
     );
   }
+
+  Widget _buildProfileButton(
+      BuildContext context, {
+        required String iconPath,
+        required String text,
+        VoidCallback? onTap,
+        Widget? trailing,
+      }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: Colors.transparent,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Image.asset(iconPath, width: 24, height: 24),
+                const SizedBox(width: 12),
+                Text(
+                  text,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+            if (trailing != null) trailing,
+          ],
+        ),
+      ),
+    );
+  }
+
 }
