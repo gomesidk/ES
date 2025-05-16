@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../dashboard.dart';
 import 'Flights.dart';
 import 'Food.dart';
 import 'PublicTransportation.dart';
@@ -91,6 +92,18 @@ class Activitiesmain extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF011526),
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.greenAccent),
+          onPressed: () {
+            // Navega para Dashboard, substituindo a rota atual
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const Dashboard()),
+            );
+            // Alternativamente, se a página anterior já for Dashboard, pode usar:
+            // Navigator.pop(context);
+          },
+        ),
         title: const Text(
           "UNI GREEN",
           style: TextStyle(
@@ -133,29 +146,14 @@ class Activitiesmain extends StatelessWidget {
                   crossAxisSpacing: 16,
                   mainAxisSpacing: 16,
                   children: [
-                    activityButton('Transportation', Icons.directions_car, const Transportationactivities(), context),
+                    activityButton('Transportation', Icons.directions_car, const Transportation(), context),
                     activityButton('Food', Icons.fastfood, const Food(), context),
-                    activityButton('Public Transport', Icons.directions_bus, const Publictransportation(), context),
+                    activityButton('Public Transport', Icons.directions_bus, const PublicTransportation(), context),
                     activityButton('Flight', Icons.airplanemode_active, const Flights(), context),
                   ],
                 ),
               ),
               const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => _handleCompleteQuiz(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.greenAccent,
-                    foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text("Complete Quiz"),
-                ),
-              ),
             ],
           ),
         ),

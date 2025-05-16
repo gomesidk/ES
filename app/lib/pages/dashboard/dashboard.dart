@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:unigreen/pages/Activities/ActivitiesMain.dart';
+import 'package:unigreen/pages/dashboard/activities/ActivitiesMain.dart';
 import 'package:unigreen/pages/dashboard/quizz/frame.dart';
 
 
@@ -75,14 +75,27 @@ class _DashboardState extends State<Dashboard> with RouteAware {
     try {
       final userDocRef = firebaseInstance.collection('users').doc(user.uid);
       final quizDocRef = userDocRef.collection('quiz').doc('main');
+      final flightActivitiesDocRef = userDocRef.collection('activities').doc('flights');
+      final foodActivitiesDocRef = userDocRef.collection('activities').doc('food');
+      final publicTransportationActivitiesDocRef = userDocRef.collection('activities').doc('publicTransportation');
+      final TransportationActivitiesDocRef = userDocRef.collection('activities').doc('Transportation');
+
 
       final results = await Future.wait([
         userDocRef.get(),
         quizDocRef.get(),
+        flightActivitiesDocRef.get(),
+        foodActivitiesDocRef.get(),
+        publicTransportationActivitiesDocRef.get(),
+        TransportationActivitiesDocRef.get(),
       ]);
 
       final userDoc = results[0];
       final quizDoc = results[1];
+      final flightEmission = results[2].data()?['emission'] ?? 0.0;
+      final foodEmission = results[3].data()?['emission'] ?? 0.0;
+      final publicTransportEmission = results[4].data()?['emission'] ?? 0.0;
+      final transportEmission = results[5].data()?['emission'] ?? 0.0;
 
       if (!quizDoc.exists) return;
 
@@ -93,7 +106,14 @@ class _DashboardState extends State<Dashboard> with RouteAware {
       cs = quizData['consumption'] ?? 0;
       dt = quizData['diet'] ?? 0;
       hm = quizData['home'] ?? 0;
-      CARBON = (userData['carbon_score'] ?? 0).toDouble();
+      CARBON = double.parse((
+          (userData['carbon_score'] ?? 0).toDouble()
+              + flightEmission
+              + foodEmission
+              + publicTransportEmission
+              + transportEmission
+      ).toStringAsFixed(2));
+
 
       int completed = 0;
       if (tr != 0) completed++;

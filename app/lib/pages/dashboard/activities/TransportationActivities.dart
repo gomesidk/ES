@@ -2,58 +2,89 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../widgets/Activity.dart';
 import 'ActivitiesMain.dart';
 
-class Transportationactivities extends StatefulWidget {
-  const Transportationactivities({super.key});
+class Transportation extends StatefulWidget {
+  const Transportation({super.key});
 
   @override
-  State<Transportationactivities> createState() => TransportationActivitiesState();
+  State<Transportation> createState() => TransportationState();
 }
 
-class TransportationActivitiesState extends State<Transportationactivities> {
-  List<ActivityData> activities = [
-    ActivityData(question: 'Distance (kilometers)', type: ActivityType.activity),
-    ActivityData(question: 'Type of fuel', type: ActivityType.question, choices: {
-      'Petrol': 2,
-      'Diesel': 3,
-      'Hybrid': 5,
-      'Eletric': 4,
-    }),
-    ActivityData(question: 'Trip type', type: ActivityType.question, choices: {
-      'Urban': 2,
-      'Highway': 3,
-      'Mixed': 5,
-    }),
-    ActivityData(question: 'Vehicle type', type: ActivityType.question, choices: {
-      'Small Car': 2,
-      'Medium Car': 3,
-      'Large Car/SUV': 5,
-      'Eletric vehicle': 4,
-    }),
-    ActivityData(question: 'Fuel efficiency', type: ActivityType.activity),
-    ActivityData(question: 'Number of passengers', type: ActivityType.activity),
-  ];
+class TransportationState extends State<Transportation> {
+  String? selectedVehicleType;
+  String? selectedFuelType;
+  String? selectedTripType;
+  final TextEditingController distanceController = TextEditingController();
+  final TextEditingController fuelEfficiencyController = TextEditingController();
+  int passengers = 1;
 
-  List<int> answers = [];
 
-  int calculateTotal() {
-    return answers[0] * answers[1];
-  }
+  final Map<String, double> emissionFactorsVehicleType = {
+    'Small': 0.115,
+    'Medium': 0.181,
+    'Large car/SUV': 0.311,
+    'Eletric vehicle': 0.1
+  };
 
-  Future<void> _handleCompleteQuiz(BuildContext context) async {
-    if (answers.length < activities.length) {
+  final Map<String, double> emissionFactorsFuelType = {
+    'Petrol': 0.115,
+    'Diesel': 0.181,
+    'Hybrid': 0.311,
+    'Eletric': 0.1
+  };
+
+  final Map<String, double> emissionFactorsTripType = {
+    'Urban': 0.115,
+    'Highway': 0.181,
+    'Mixed': 0.311,
+  };
+
+
+  Future<void> _handleCompleteFlight(BuildContext context) async {
+    final vehicleType = selectedVehicleType;
+    final fuelType = selectedFuelType;
+    final tripType = selectedTripType;
+
+    final distanceText = distanceController.text;
+    final fuelEficiencyText = fuelEfficiencyController.text;
+
+    if (vehicleType == null || distanceText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Please answer all questions before proceeding."),
+          content: Text("Please select vehicle type and enter distance."),
           backgroundColor: Colors.redAccent,
         ),
       );
       return;
     }
 
-    final total = calculateTotal();
+    final distance = double.tryParse(distanceText);
+    if (distance == null || distance <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please enter a valid distance."),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+      return;
+    }
+
+    final fuelEfficiency = double.tryParse(fuelEficiencyText);
+    if (fuelEfficiency == null || fuelEfficiency <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please enter a valid distance."),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+      return;
+    }
+
+    final vehicleTypeEmission = emissionFactorsVehicleType[vehicleType] ?? 0;
+    final fuelTypeEmission = emissionFactorsFuelType[fuelType] ?? 0;
+    final tripTypeEmission = emissionFactorsTripType[tripType] ?? 0;
+    final emission = (fuelEfficiency * vehicleTypeEmission) * (fuelTypeEmission + tripTypeEmission);
 
     try {
       final firebaseInstance = FirebaseFirestore.instance;
@@ -66,27 +97,33 @@ class TransportationActivitiesState extends State<Transportationactivities> {
             .collection('users')
             .doc(uid)
             .collection('activities')
-            .doc('main') // your chosen or previously created doc ID
+            .doc('Transportation')
             .set({
-          'transportationActivities': total,
+          'vehicle_type': vehicleType,
+          'distance_km': distance,
+          'fuel_type': fuelType,
+          'trip_type': tripType,
+          'fuel_efficiency': fuelEfficiency,
+          'number_passengers': passengers,
+          'emission': emission,
+          'timestamp': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
 
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('transportationActivities', total);
-
-        await Future.delayed(const Duration(milliseconds: 300));
+        await prefs.setDouble('public_transportation_emission', emission);
 
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (context) => const Activitiesmain()),
               (Route<dynamic> route) => false,
         );
       } else {
-        print("No user is currently signed in.");
+        debugPrint("No user is currently signed in.");
       }
     } catch (e) {
-      print("Error storing result: $e");
+      debugPrint("Error storing activity data: $e");
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -94,139 +131,215 @@ class TransportationActivitiesState extends State<Transportationactivities> {
       backgroundColor: const Color(0xFF011526),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Transportation', style: TextStyle(color: Colors.greenAccent)),
+        elevation: 0,
+        title: const Text('UNI GREEN', style: TextStyle(
+          color: Colors.greenAccent,
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+        ),),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
-      body: SafeArea(
-        child: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF011526),
-                Color(0xFF012E40),
-                Color(0xFF025959),
-                Color(0xFF02735E),
-                Color(0xFF038C65),
-              ],
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              children: [
-                Text(
-                  "Daily Quizzes",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
-                ),
-                const Divider(),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: activities.length,
-                    itemBuilder: (context, index) {
-                      return ActivityQuestionWidget(
-                        question: activities[index].question,
-                        type: activities[index].type,
-                        choices: activities[index].choices,
-                        onAnswerSelected: (answer) {
-                          setState(() {
-                            if (answers.length > index) {
-                              answers[index] = answer;
-                            } else {
-                              answers.add(answer);
-                            }
-                          });
-                        },
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 20),
-                ElevatedButton(
-                  onPressed: () => _handleCompleteQuiz(context),
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.black, backgroundColor: Colors.greenAccent,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text("Complete Quiz"),
-                ),
-              ],
-            ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF011526),
+              Color(0xFF012E40),
+              Color(0xFF025959),
+              Color(0xFF02735E),
+              Color(0xFF038C65),
+            ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class ActivityQuestionWidget extends StatelessWidget {
-  final String question;
-  final ActivityType type;
-  final Map<String, int>? choices;
-  final Function(int) onAnswerSelected;
-
-  const ActivityQuestionWidget({
-    super.key,
-    required this.question,
-    required this.type,
-    this.choices,
-    required this.onAnswerSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
-      child: Container(
-        padding: const EdgeInsets.all(16.0),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          children: [
-            Text(
-              question,
-              style: const TextStyle(fontSize: 18, color: Colors.black),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 16),
-            if (type == ActivityType.question)
-              ...choices!.entries.map((entry) {
-                return ListTile(
-                  title: Text(entry.key),
-                  leading: Radio<int>(
-                    value: entry.value,
-                    groupValue: null,
-                    onChanged: (value) {
-                      if (value != null) {
-                        onAnswerSelected(value);
-                      }
-                    },
-                  ),
-                );
-              }).toList(),
-            if (type == ActivityType.activity)
-              TextField(
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: 'Enter your answer (e.g., kilometers)',
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-                onChanged: (value) {
-                  final parsedAnswer = int.tryParse(value);
-                  if (parsedAnswer != null) {
-                    onAnswerSelected(parsedAnswer);
-                  }
-                },
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 12),
+              const Text(
+                "Car Trip",
+                style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
               ),
-          ],
+              const SizedBox(height: 24),
+
+              // VEHICLE DETAILS
+              const Text("VEHICLE DETAILS",
+                  style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  children: [
+                    DropdownButtonFormField<String>(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText: "Vehicle Type",
+                      ),
+                      value: selectedVehicleType,
+                      items: emissionFactorsVehicleType.keys.map((type) {
+                        return DropdownMenuItem(
+                            value: type,
+                            child: Text(type));
+                      }).toList(),
+                      onChanged: (value) {
+                        setState(() {
+                          selectedVehicleType = value;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText: "Fuel Type",
+                      ),
+                      value: selectedFuelType,
+                      items: emissionFactorsFuelType.keys.map((type) {
+                        return DropdownMenuItem(
+                          value: type,
+                          child: Text(type),
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        setState(() {
+                          selectedFuelType = value;
+                        });
+                      },
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // TRIP DETAILS
+              const Text("TRIP DETAILS",
+                  style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  children: [
+                    TextField(
+                      controller: distanceController,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(
+                        labelText: 'Distance (km)',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText: "Trip Type",
+                      ),
+                      value: selectedTripType,
+                      items: emissionFactorsTripType.keys.map((type) {
+                        return DropdownMenuItem(
+                          value: type,
+                          child: Text(type),
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        setState(() {
+                          selectedTripType = value;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: distanceController,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(
+                        labelText: 'Fuel Efficiency (L/100km)',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // OCCUPANCY
+              const Text("OCCUPANCY",
+                  style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text("Number of passengers:", style: TextStyle(fontSize: 16)),
+                    Row(
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.remove),
+                          onPressed: () {
+                            if (passengers > 1) {
+                              setState(() {
+                              passengers--;
+                            });// Implement decrease
+                            };
+                          }
+                        ),
+                        Text(passengers.toString()),
+                        IconButton(
+                          icon: const Icon(Icons.add),
+                          onPressed: () {
+                            setState(() {
+                              passengers++;
+                            });// Implement increase
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              const Spacer(),
+
+              // CALCULATE BUTTON
+              Center(
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.8,
+                  child: ElevatedButton(
+                    onPressed: () => _handleCompleteFlight(context),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.greenAccent,
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text("Calculate Footprint", style: TextStyle(fontWeight: FontWeight.bold)),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
+
     );
   }
 }
+

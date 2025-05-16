@@ -2,46 +2,53 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../widgets/Activity.dart';
 import 'ActivitiesMain.dart';
 
-class Publictransportation extends StatefulWidget {
-  const Publictransportation({super.key});
+class PublicTransportation extends StatefulWidget {
+  const PublicTransportation({super.key});
 
   @override
-  State<Publictransportation> createState() => PublicTransportationState();
+  State<PublicTransportation> createState() => PublicTransportationState();
 }
+//hufir
+class PublicTransportationState extends State<PublicTransportation> {
+  String? selectedPublicTransportType;
+  final TextEditingController distanceController = TextEditingController();
 
-class PublicTransportationState extends State<Publictransportation> {
-  List<ActivityData> activities = [
-    ActivityData(question: 'Distance (kilometers)', type: ActivityType.activity),
-    ActivityData(question: 'Type of public transport', type: ActivityType.question, choices: {
-      'Bus': 5,
-      'Train': 3,
-      'Subway': 2,
-      'Tram': 1,
-    }),
-    // Add more activities or questions as needed
-  ];
+  final Map<String, double> emissionFactors = {
+    'Bus': 0.115,
+    'Train': 0.181,
+    'Subway/Metro': 0.311,
+    'Tram': 0.1
+  };
 
-  List<int> answers = [];
+  Future<void> _handleCompleteFlight(BuildContext context) async {
+    final publicTransportType = selectedPublicTransportType;
+    final distanceText = distanceController.text;
 
-  int calculateTotal() {
-    return answers[0] * answers[1];
-  }
-
-  Future<void> _handleCompleteQuiz(BuildContext context) async {
-    if (answers.length < activities.length) {
+    if (publicTransportType == null || distanceText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text("Please answer all questions before proceeding."),
+          content: Text("Please select flight type and enter distance."),
           backgroundColor: Colors.redAccent,
         ),
       );
       return;
     }
 
-    final total = calculateTotal();
+    final distance = double.tryParse(distanceText);
+    if (distance == null || distance <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please enter a valid distance."),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+      return;
+    }
+
+    final factor = emissionFactors[publicTransportType] ?? 0;
+    final emission = factor * distance;
 
     try {
       final firebaseInstance = FirebaseFirestore.instance;
@@ -54,27 +61,29 @@ class PublicTransportationState extends State<Publictransportation> {
             .collection('users')
             .doc(uid)
             .collection('activities')
-            .doc('main') // your chosen or previously created doc ID
+            .doc('publicTransportation')
             .set({
-          'PublicTransportationActivities': total,
+          'public_transport_type': publicTransportType,
+          'distance_km': distance,
+          'emission': emission,
+          'timestamp': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
 
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('PublicTransportationActivities', total);
-
-        await Future.delayed(const Duration(milliseconds: 300));
+        await prefs.setDouble('public_transportation_emission', emission);
 
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(builder: (context) => const Activitiesmain()),
               (Route<dynamic> route) => false,
         );
       } else {
-        print("No user is currently signed in.");
+        debugPrint("No user is currently signed in.");
       }
     } catch (e) {
-      print("Error storing result: $e");
+      debugPrint("Error storing activity data: $e");
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -82,68 +91,102 @@ class PublicTransportationState extends State<Publictransportation> {
       backgroundColor: const Color(0xFF011526),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: const Text('Public Transportation', style: TextStyle(color: Colors.greenAccent)),
+        elevation: 0,
+        title: const Text('UNI GREEN', style: TextStyle(
+          color: Colors.greenAccent,
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+        ),),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
-      body: SafeArea(
-        child: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF011526),
-                Color(0xFF012E40),
-                Color(0xFF025959),
-                Color(0xFF02735E),
-                Color(0xFF038C65),
-              ],
-            ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF011526),
+              Color(0xFF012E40),
+              Color(0xFF025959),
+              Color(0xFF02735E),
+              Color(0xFF038C65),
+            ],
           ),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              children: [
-                Text(
-                  "Daily Quizzes",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                "Public Transport",
+                style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              const Text("PUBLIC TRANSPORT DETAILS", style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                const Divider(),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: activities.length,
-                    itemBuilder: (context, index) {
-                      return ActivityQuestionWidget(
-                        question: activities[index].question,
-                        type: activities[index].type,
-                        choices: activities[index].choices,
-                        onAnswerSelected: (answer) {
-                          setState(() {
-                            if (answers.length > index) {
-                              answers[index] = answer;
-                            } else {
-                              answers.add(answer);
-                            }
-                          });
-                        },
-                      );
-                    },
-                  ),
+                child: Column(
+                  children: [
+                    DropdownButtonFormField<String>(
+                      decoration: const InputDecoration(
+                          border: OutlineInputBorder(),
+                          labelText: "Transport type"
+                      ),
+                      value: selectedPublicTransportType,
+                      items: emissionFactors.keys.map((type) {
+                        return DropdownMenuItem(
+                          value: type,
+                          child: Text(type),
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        setState(() {
+                          selectedPublicTransportType = value;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: distanceController,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(
+                        labelText: 'Distance (km)',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 20),
-                ElevatedButton(
-                  onPressed: () => _handleCompleteQuiz(context),
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.black, backgroundColor: Colors.greenAccent,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+              ),
+              const Spacer(),
+              Center(
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                  child: ElevatedButton(
+                    onPressed: () => _handleCompleteFlight(context),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.greenAccent,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text(
+                      "Calculate Footprint",
+                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black
+                      ),
                     ),
                   ),
-                  child: const Text("Complete Quiz"),
                 ),
-              ],
-            ),
+              ),
+
+            ],
           ),
         ),
       ),
@@ -151,70 +194,3 @@ class PublicTransportationState extends State<Publictransportation> {
   }
 }
 
-class ActivityQuestionWidget extends StatelessWidget {
-  final String question;
-  final ActivityType type;
-  final Map<String, int>? choices;
-  final Function(int) onAnswerSelected;
-
-  const ActivityQuestionWidget({
-    super.key,
-    required this.question,
-    required this.type,
-    this.choices,
-    required this.onAnswerSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
-      child: Container(
-        padding: const EdgeInsets.all(16.0),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          children: [
-            Text(
-              question,
-              style: const TextStyle(fontSize: 18, color: Colors.black),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 16),
-            if (type == ActivityType.question)
-              ...choices!.entries.map((entry) {
-                return ListTile(
-                  title: Text(entry.key),
-                  leading: Radio<int>(
-                    value: entry.value,
-                    groupValue: null,
-                    onChanged: (value) {
-                      if (value != null) {
-                        onAnswerSelected(value);
-                      }
-                    },
-                  ),
-                );
-              }).toList(),
-            if (type == ActivityType.activity)
-              TextField(
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: 'Enter your answer',
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-                onChanged: (value) {
-                  final parsedAnswer = int.tryParse(value);
-                  if (parsedAnswer != null) {
-                    onAnswerSelected(parsedAnswer);
-                  }
-                },
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
