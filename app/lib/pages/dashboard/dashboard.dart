@@ -2,8 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:unigreen/pages/dashboard/activities/ActivitiesMain.dart';
 import 'package:unigreen/pages/dashboard/quizz/frame.dart';
+import 'activities/ActivitiesMain.dart';
 
 
 class Dashboard extends StatefulWidget {
@@ -16,7 +16,7 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> with RouteAware {
   late SharedPreferences prefs;
   bool isLoading = true;
-  bool showdaily = true;
+  bool showdaily = false;
   double CARBON = 0.0;
   String username = 'user';
 
@@ -35,27 +35,51 @@ class _DashboardState extends State<Dashboard> with RouteAware {
       if (route != null && route.isCurrent) {
         prefs = await SharedPreferences.getInstance();
 
+        final user = FirebaseAuth.instance.currentUser;
+        final userId = user?.uid;
+
         bool allCategoriesCompleted = prefs.containsKey('transportation') &&
             prefs.containsKey('home') &&
             prefs.containsKey('consumption') &&
             prefs.containsKey('diet');
 
-        bool firstTime = prefs.getBool('isFirstTimeUser') ?? true;
+        bool firstTime = prefs.getBool('showdaily') ?? true;
+
+        // Try to sync with Firestore
+        if (userId != null) {
+          final userDoc = await FirebaseFirestore.instance
+              .collection('users')
+              .doc(userId)
+              .get();
+
+          if (userDoc.exists && userDoc.data()?['showdaily'] != null) {
+            firstTime = userDoc['showdaily'];
+            await prefs.setBool('showdaily', firstTime); // keep local copy updated
+          }
+        }
 
         if (!allCategoriesCompleted && firstTime) {
           _showWelcomeDialog();
-          prefs.setBool('isFirstTimeUser', false);
+
+          // Update only if still marked as first time
+          await prefs.setBool('showdaily', false);
+          if (userId != null) {
+            await FirebaseFirestore.instance
+                .collection('users')
+                .doc(userId)
+                .set({'showdaily': true}, SetOptions(merge: true));
+          }
+
           setState(() {
             showdaily = true;
           });
-        } else if (allCategoriesCompleted){
+        } else if (allCategoriesCompleted) {
           setState(() {
             showdaily = false;
           });
         }
-
       } else {
-        _checkWelcomeDialog();
+        _checkWelcomeDialog(); // retry
       }
     });
   }
@@ -97,8 +121,6 @@ class _DashboardState extends State<Dashboard> with RouteAware {
       final publicTransportEmission = results[4].data()?['emission'] ?? 0.0;
       final transportEmission = results[5].data()?['emission'] ?? 0.0;
 
-      if (!quizDoc.exists) return;
-
       final quizData = quizDoc.data() ?? {};
       final userData = userDoc.data() ?? {};
 
@@ -132,8 +154,6 @@ class _DashboardState extends State<Dashboard> with RouteAware {
       });
     }
   }
-
-
 
   Future<void> loadInfo() async {
     prefs = await SharedPreferences.getInstance();
