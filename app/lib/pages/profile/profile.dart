@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'AboutWidget.dart';
 
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -239,7 +240,7 @@ class _ProfileState extends State<Profile> {
 
                                   if (allGranted) {
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(content: Text('Permissões concedidas!')),
+                                      const SnackBar(content: Text('Permissions granted!')),
                                     );
                                   } else {
                                     // Verificar se alguma foi permanentemente negada
@@ -248,9 +249,9 @@ class _ProfileState extends State<Profile> {
                                     if (anyPermanentlyDenied) {
                                       ScaffoldMessenger.of(context).showSnackBar(
                                         SnackBar(
-                                          content: const Text('Algumas permissões foram negadas permanentemente. Ative nas definições.'),
+                                          content: const Text('Some permissions have been permanently denied. Enable in settings.'),
                                           action: SnackBarAction(
-                                            label: 'Abrir definições',
+                                            label: 'Open settings',
                                             onPressed: () {
                                               openAppSettings(); // Do permission_handler
                                             },
@@ -260,7 +261,7 @@ class _ProfileState extends State<Profile> {
                                     } else {
                                       // Permissões negadas mas não permanentemente
                                       ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(content: Text('Algumas permissões foram negadas. Clique novamente para tentar.')),
+                                        const SnackBar(content: Text('Some permissions have been denied. Click again to try.')),
                                       );
                                     }
                                   }
@@ -269,19 +270,21 @@ class _ProfileState extends State<Profile> {
                               const SizedBox(height: 10),
                               _buildProfileButton(
                                 context,
-                                iconPath: 'assets/images/feedback.png',
-                                text: 'Feedback',
-                                onTap: () {
-                                  // por fazer
-                                },
-                              ),
-                              const SizedBox(height: 10),
-                              _buildProfileButton(
-                                context,
                                 iconPath: 'assets/images/info.png',
                                 text: 'About',
                                 onTap: () {
-                                  // por fazer
+                                  showDialog(
+                                    context: context,
+                                    barrierDismissible: true, // permite fechar ao tocar fora
+                                    barrierColor: Colors.black54, // cor de fundo escura
+                                    builder: (BuildContext context) {
+                                      return const Dialog(
+                                        backgroundColor: Colors.transparent, // para transparência total
+                                        insetPadding: EdgeInsets.all(16), // margem do popup
+                                        child: AboutWidget(),
+                                      );
+                                    },
+                                  );
                                 },
                               ),
                               const SizedBox(height: 10),

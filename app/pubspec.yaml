@@ -93,9 +93,9 @@ flutter:
     - assets/images/footprint.png
     - assets/images/default_profile.png
     - assets/images/permissions.png
-    - assets/images/feedback.png
     - assets/images/info.png
     - assets/images/version.png
+    - assets/images/logo.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
