@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
+import 'package:permission_handler/permission_handler.dart';
 
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -227,8 +227,43 @@ class _ProfileState extends State<Profile> {
                                 context,
                                 iconPath: 'assets/images/permissions.png',
                                 text: 'Permissions',
-                                onTap: () {
-                                  // por fazer
+                                onTap: () async {
+                                  // Pedir permissões
+                                  Map<Permission, PermissionStatus> statuses = await [
+                                    Permission.location,
+                                    Permission.notification,
+                                  ].request();
+
+                                  // Verificar se todas foram concedidas
+                                  bool allGranted = statuses.values.every((status) => status.isGranted);
+
+                                  if (allGranted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(content: Text('Permissões concedidas!')),
+                                    );
+                                  } else {
+                                    // Verificar se alguma foi permanentemente negada
+                                    bool anyPermanentlyDenied = statuses.values.any((status) => status.isPermanentlyDenied);
+
+                                    if (anyPermanentlyDenied) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: const Text('Algumas permissões foram negadas permanentemente. Ative nas definições.'),
+                                          action: SnackBarAction(
+                                            label: 'Abrir definições',
+                                            onPressed: () {
+                                              openAppSettings(); // Do permission_handler
+                                            },
+                                          ),
+                                        ),
+                                      );
+                                    } else {
+                                      // Permissões negadas mas não permanentemente
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('Algumas permissões foram negadas. Clique novamente para tentar.')),
+                                      );
+                                    }
+                                  }
                                 },
                               ),
                               const SizedBox(height: 10),
