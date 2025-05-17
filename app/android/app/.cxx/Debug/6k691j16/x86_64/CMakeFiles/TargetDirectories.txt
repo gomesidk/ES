@@ -1,2 +1,0 @@
-C:/Users/joaog/Documents/GitHub/2LEIC04T4/app/android/app/.cxx/Debug/6k691j16/x86_64/CMakeFiles/edit_cache.dir
-C:/Users/joaog/Documents/GitHub/2LEIC04T4/app/android/app/.cxx/Debug/6k691j16/x86_64/CMakeFiles/rebuild_cache.dir
