@@ -92,18 +92,6 @@ class Activitiesmain extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF011526),
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.greenAccent),
-          onPressed: () {
-            // Navega para Dashboard, substituindo a rota atual
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (_) => const Dashboard()),
-            );
-            // Alternativamente, se a página anterior já for Dashboard, pode usar:
-            // Navigator.pop(context);
-          },
-        ),
         title: const Text(
           "UNI GREEN",
           style: TextStyle(
