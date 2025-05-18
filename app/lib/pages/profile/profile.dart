@@ -1,6 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'AboutWidget.dart';
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
@@ -203,6 +205,101 @@ class _ProfileState extends State<Profile> {
                       const SizedBox(height: 10),
                       const Divider(color: Colors.white),
                       const SizedBox(height: 30),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.1),
+                                blurRadius: 6,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            children: [
+                              _buildProfileButton(
+                                context,
+                                iconPath: 'assets/images/permissions.png',
+                                text: 'Permissions',
+                                onTap: () async {
+                                  // Pedir permissões
+                                  Map<Permission, PermissionStatus> statuses = await [
+                                    Permission.location,
+                                    Permission.notification,
+                                  ].request();
+
+                                  // Verificar se todas foram concedidas
+                                  bool allGranted = statuses.values.every((status) => status.isGranted);
+
+                                  if (allGranted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(content: Text('Permissions granted!')),
+                                    );
+                                  } else {
+                                    // Verificar se alguma foi permanentemente negada
+                                    bool anyPermanentlyDenied = statuses.values.any((status) => status.isPermanentlyDenied);
+
+                                    if (anyPermanentlyDenied) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: const Text('Some permissions have been permanently denied. Enable in settings.'),
+                                          action: SnackBarAction(
+                                            label: 'Open settings',
+                                            onPressed: () {
+                                              openAppSettings(); // Do permission_handler
+                                            },
+                                          ),
+                                        ),
+                                      );
+                                    } else {
+                                      // Permissões negadas mas não permanentemente
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('Some permissions have been denied. Click again to try.')),
+                                      );
+                                    }
+                                  }
+                                },
+                              ),
+                              const SizedBox(height: 10),
+                              _buildProfileButton(
+                                context,
+                                iconPath: 'assets/images/info.png',
+                                text: 'About',
+                                onTap: () {
+                                  showDialog(
+                                    context: context,
+                                    barrierDismissible: true, // permite fechar ao tocar fora
+                                    barrierColor: Colors.black54, // cor de fundo escura
+                                    builder: (BuildContext context) {
+                                      return const Dialog(
+                                        backgroundColor: Colors.transparent, // para transparência total
+                                        insetPadding: EdgeInsets.all(16), // margem do popup
+                                        child: AboutWidget(),
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                              const SizedBox(height: 10),
+                              _buildProfileButton(
+                                context,
+                                iconPath: 'assets/images/version.png',
+                                text: 'Version',
+                                trailing: const Text(
+                                  'v2.0.0',
+                                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -213,4 +310,44 @@ class _ProfileState extends State<Profile> {
       ),
     );
   }
+
+  Widget _buildProfileButton(
+      BuildContext context, {
+        required String iconPath,
+        required String text,
+        VoidCallback? onTap,
+        Widget? trailing,
+      }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: Colors.transparent,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Image.asset(iconPath, width: 24, height: 24),
+                const SizedBox(width: 12),
+                Text(
+                  text,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+            if (trailing != null) trailing,
+          ],
+        ),
+      ),
+    );
+  }
+
 }

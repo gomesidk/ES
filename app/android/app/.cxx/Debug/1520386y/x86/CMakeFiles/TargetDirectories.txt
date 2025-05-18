@@ -1,0 +1,2 @@
+C:/Users/gcm05/Documents/ES/app/android/app/.cxx/Debug/1520386y/x86/CMakeFiles/edit_cache.dir
+C:/Users/gcm05/Documents/ES/app/android/app/.cxx/Debug/1520386y/x86/CMakeFiles/rebuild_cache.dir
