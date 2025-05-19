@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:unigreen/pages/profile/qrcodes/tabpage.dart';
 import 'package:unigreen/pages/profile/surelogout.dart';
 
 import '../../providers/themeprovider.dart';
@@ -41,6 +42,19 @@ class MenuPage extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
+              const SizedBox(height: 12),
+              _buildMenuCard(
+                context,
+                icon: Icons.qr_code,
+                title: "QR Code",
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    barrierColor: Colors.black.withOpacity(0.4), // Blacked-out background
+                    builder: (context) => QrTabPage(),
+                  );
+                },
+              ),
               const SizedBox(height: 8),
               _buildMenuCard(
                 context,
