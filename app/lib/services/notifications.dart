@@ -42,8 +42,8 @@ Future<void> sendNotification() async {
 
   await flutterLocalNotificationsPlugin.show(
     0,
-    'Speed Alert',
-    'You are moving at more than 20 km/h!',
+    'Are you travelling?',
+    'Take 30 seconds to log your travel onto the app!',
     notificationDetails,
   );
 }

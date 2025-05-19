@@ -25,7 +25,7 @@ Future<void> checkSpeed() async {
     ),
   ).listen((Position position) {
     double speed = position.speed;  // Speed in m/s
-    if (speed > 1 / 3.6) {  // 20 km/h converted to m/s
+    if (speed > 20 / 3.6) {  // 20 km/h converted to m/s
       sendNotification();
     }
   });
