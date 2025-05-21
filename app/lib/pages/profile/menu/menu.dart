@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:unigreen/pages/profile/qrcodes/tabpage.dart';
-import 'package:unigreen/pages/profile/surelogout.dart';
+import 'package:unigreen/pages/profile/menu/surelogout.dart';
 
-import '../../providers/themeprovider.dart';
-import '../../theme/theme.dart';
+import '../../../providers/themeprovider.dart';
+import '../../../theme/theme.dart';
 import 'editprofile.dart';
 
 class MenuPage extends StatelessWidget {

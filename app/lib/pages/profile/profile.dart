@@ -2,11 +2,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'AboutWidget.dart';
+import '../events/prizes.dart';
+import 'about.dart';
 import 'dart:io';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
-import 'menu.dart';
+import 'menu/menu.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -52,6 +53,24 @@ class _ProfileState extends State<Profile> {
         const SnackBar(content: Text('Failed to upload profile image')),
       );
     }
+  }
+
+  Future<Map<String, dynamic>?> _fetchFirstReward() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return null;
+
+    final snapshot = await FirebaseFirestore.instance
+        .collection('users')
+        .doc(user.uid)
+        .collection('rewards')
+        .limit(1)
+        .get();
+
+    if (snapshot.docs.isNotEmpty) {
+      return snapshot.docs.first.data();
+    }
+
+    return null;
   }
 
   Future<void> _loadUserInfo() async {
@@ -205,7 +224,66 @@ class _ProfileState extends State<Profile> {
                       const SizedBox(height: 10),
                       const Divider(color: Colors.white),
                       const SizedBox(height: 30),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => const Prizes()),
+                            );
+                          },
+                          child: Container(
+                            width: double.infinity, // 👈 Full width
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.surface,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center, // 👈 Center column content
+                              children: [
+                                const Text(
+                                  'Rewards',
+                                  textAlign: TextAlign.center, // 👈 Center the text
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                FutureBuilder<Map<String, dynamic>?>(
+                                  future: _fetchFirstReward(),
+                                  builder: (context, snapshot) {
+                                    if (snapshot.connectionState == ConnectionState.waiting) {
+                                      return const Center(child: CircularProgressIndicator());
+                                    }
 
+                                    if (!snapshot.hasData || snapshot.data == null) {
+                                      return const Text('No rewards available.');
+                                    }
+                                    //Todo: alterar as informções da firebase
+                                    final reward = snapshot.data!;
+                                    final title = reward['name'] ?? 'Unnamed Reward';
+                                    final description = reward['description'] ?? 'No description';
+
+                                    return Card(
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                      child: ListTile(
+                                        leading: const Icon(Icons.card_giftcard, color: Colors.green),
+                                        title: Text(title),
+                                        subtitle: Text(description),
+                                        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 30),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Container(

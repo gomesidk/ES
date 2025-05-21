@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:unigreen/widgets/widget_prize.dart'; // Your PrizeWidget import
+import 'package:unigreen/widgets/widget_prize.dart';
 
 class Prizes extends StatefulWidget {
   const Prizes({Key? key}) : super(key: key);
@@ -17,7 +17,6 @@ class _PrizesState extends State<Prizes> {
   int points = 0;
   bool isLoading = true;
 
-  // Initialize points and load user data
   @override
   void initState() {
     super.initState();
@@ -47,41 +46,75 @@ class _PrizesState extends State<Prizes> {
     }
   }
 
-  // Function to redeem prize
-  Future<void> userRedeemsPrize(String prizeName, int pointsNeeded) async {
+  Future<void> userRedeemsPrize(int prizeIdField, int pointsNeeded) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
 
     try {
       final userDoc = await _firestore.collection('users').doc(userId).get();
-      final prizeDoc = await _firestore.collection('prizes').doc(prizeName).get();
+
+      final prizeQuery = await _firestore
+          .collection('rewards')
+          .where('id', isEqualTo: prizeIdField)
+          .limit(1)
+          .get();
+
+      if (prizeQuery.docs.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Prize not found for id "$prizeIdField".')),
+        );
+        return;
+      }
+
+      final prizeDoc = prizeQuery.docs.first;
+      final prizeData = prizeDoc.data();
 
       if (userDoc.exists && userDoc.data()?['points'] != null) {
         int currentPoints = userDoc['points'];
-        int stock = prizeDoc['stock'];
+        int stock = prizeData['stock'] ?? 0;
+        String prizeName = prizeData['title'] ?? 'Unnamed prize';
 
         if (currentPoints >= pointsNeeded && stock > 0) {
           int newPoints = currentPoints - pointsNeeded;
 
-          // Update user's points in Firestore
+          // Update user points
           await _firestore.collection('users').doc(userId).update({
             'points': newPoints,
           });
 
-          // Log the prize redemption
+          // Decrease root prize stock
+          await _firestore.collection('rewards').doc(prizeDoc.id).update({
+            'stock': stock - 1,
+          });
+
+          // Copy prize data to user subcollection
+          await _firestore
+              .collection('users')
+              .doc(userId)
+              .collection('rewards')
+              .add({
+            ...prizeData,
+            'redeemedAt': FieldValue.serverTimestamp(),
+          });
+
+          // Optional: log globally
           await _firestore.collection('prize_redemptions').add({
             'userId': userId,
+            'prizeId': prizeIdField,
             'prizeName': prizeName,
             'pointsUsed': pointsNeeded,
             'redeemedAt': FieldValue.serverTimestamp(),
           });
 
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Congratulations! You redeemed the $prizeName prize.')),
+            SnackBar(content: Text('Congratulations! You redeemed "$prizeName"!')),
           );
+
+          // Refresh points after claiming
+          loadUserPoints();
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('You don\'t have enough points for this prize or this prize is out of stock')),
+            SnackBar(content: Text('Not enough points or prize out of stock.')),
           );
         }
       }
@@ -89,6 +122,7 @@ class _PrizesState extends State<Prizes> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error redeeming prize: $e')),
       );
+      print(e);
     }
   }
 
@@ -128,27 +162,41 @@ class _PrizesState extends State<Prizes> {
             ],
           ),
         ),
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            PrizeWidget(
-              prizeName: "Passe Geral Queima",
-              pointsNeeded: 2000,
-              currentPoints: points,
-              onClaim: (prizeName, pointsNeeded) {
-                userRedeemsPrize(prizeName, pointsNeeded);
-              },
-            ),
-            const SizedBox(height: 16),
-            PrizeWidget(
-              prizeName: "Almoço Grátis na Cantina",
-              pointsNeeded: 500,
-              currentPoints: points,
-              onClaim: (prizeName, pointsNeeded) {
-                userRedeemsPrize(prizeName, pointsNeeded);
-              },
-            ),
-          ],
+        child: StreamBuilder<QuerySnapshot>(
+          stream: _firestore.collection('rewards').snapshots(),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator(color: Colors.greenAccent));
+            }
+
+            if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+              return const Center(child: Text('No prizes available.', style: TextStyle(color: Colors.white)));
+            }
+
+            return ListView(
+              padding: const EdgeInsets.all(16),
+              children: snapshot.data!.docs.map((doc) {
+                final data = doc.data() as Map<String, dynamic>;
+                final prizeId = data['id'] ?? doc.id;
+                final title = data['name'] ?? 'Unnamed';
+                final pointsNeeded = data['points'] ?? 0;
+
+                return Column(
+                  children: [
+                    PrizeWidget(
+                      prizeName: title,
+                      pointsNeeded: pointsNeeded,
+                      currentPoints: points,
+                      onClaim: (prizeName, _) {
+                        userRedeemsPrize(prizeId, pointsNeeded); // << pass correct ID here
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                );
+              }).toList(),
+            );
+          },
         ),
       ),
     );
