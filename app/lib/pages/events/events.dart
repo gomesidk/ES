@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:unigreen/pages/events/forms/MatosinhosBeach.dart';
+import 'package:unigreen/pages/events/forms/VianaBeach.dart';
+import 'forms/LeçaRiver.dart';
+import 'prizes.dart';// Make sure the correct import path is here
 
 class Events extends StatefulWidget {
   const Events({super.key});
