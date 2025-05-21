@@ -225,50 +225,6 @@ class _ProfileState extends State<Profile> {
                             children: [
                               _buildProfileButton(
                                 context,
-                                iconPath: 'assets/images/permissions.png',
-                                text: 'Permissions',
-                                onTap: () async {
-                                  // Pedir permissões
-                                  Map<Permission, PermissionStatus> statuses = await [
-                                    Permission.location,
-                                    Permission.notification,
-                                  ].request();
-
-                                  // Verificar se todas foram concedidas
-                                  bool allGranted = statuses.values.every((status) => status.isGranted);
-
-                                  if (allGranted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(content: Text('Permissions granted!')),
-                                    );
-                                  } else {
-                                    // Verificar se alguma foi permanentemente negada
-                                    bool anyPermanentlyDenied = statuses.values.any((status) => status.isPermanentlyDenied);
-
-                                    if (anyPermanentlyDenied) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(
-                                          content: const Text('Some permissions have been permanently denied. Enable in settings.'),
-                                          action: SnackBarAction(
-                                            label: 'Open settings',
-                                            onPressed: () {
-                                              openAppSettings(); // Do permission_handler
-                                            },
-                                          ),
-                                        ),
-                                      );
-                                    } else {
-                                      // Permissões negadas mas não permanentemente
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(content: Text('Some permissions have been denied. Click again to try.')),
-                                      );
-                                    }
-                                  }
-                                },
-                              ),
-                              const SizedBox(height: 10),
-                              _buildProfileButton(
-                                context,
                                 iconPath: 'assets/images/info.png',
                                 text: 'About',
                                 onTap: () {
