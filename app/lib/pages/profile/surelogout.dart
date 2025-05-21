@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:unigreen/auth/login.dart';
 
 class SureLogout extends StatefulWidget {
   const SureLogout({super.key});
@@ -27,7 +28,12 @@ class _surelogoutState extends State<SureLogout> {
           ),
           onPressed: () async {
             await FirebaseAuth.instance.signOut();
-            Navigator.of(context).pop();
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(
+                  builder: (context) => LoginPage()
+              ),
+                  (route) =>  false,
+            );
           },
           child: const Text('Logout', style: TextStyle(color: Colors.white)),
         ),
