@@ -1,21 +1,23 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import '../../widgets/widget_prize.dart';  // Your PrizeWidget import
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:unigreen/widgets/widget_prize.dart'; // Your PrizeWidget import
 
 class Prizes extends StatefulWidget {
   const Prizes({Key? key}) : super(key: key);
+
   @override
   _PrizesState createState() => _PrizesState();
 }
 
 class _PrizesState extends State<Prizes> {
-  final user = FirebaseAuth.instance.currentUser;
-  final firebaseInstance = FirebaseFirestore.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   int points = 0;
   bool isLoading = true;
 
+  // Initialize points and load user data
   @override
   void initState() {
     super.initState();
@@ -23,7 +25,7 @@ class _PrizesState extends State<Prizes> {
   }
 
   Future<void> loadUserPoints() async {
-    final userId = user?.uid;
+    final userId = _auth.currentUser?.uid;
     if (userId == null) {
       setState(() {
         points = 0;
@@ -31,7 +33,7 @@ class _PrizesState extends State<Prizes> {
       });
       return;
     }
-    final userDoc = await firebaseInstance.collection('users').doc(userId).get();
+    final userDoc = await _firestore.collection('users').doc(userId).get();
     if (userDoc.exists && userDoc.data()?['points'] != null) {
       setState(() {
         points = userDoc['points'];
@@ -45,13 +47,56 @@ class _PrizesState extends State<Prizes> {
     }
   }
 
+  // Function to redeem prize
+  Future<void> userRedeemsPrize(String prizeName, int pointsNeeded) async {
+    final userId = _auth.currentUser?.uid;
+    if (userId == null) return;
+
+    try {
+      final userDoc = await _firestore.collection('users').doc(userId).get();
+      final prizeDoc = await _firestore.collection('prizes').doc(prizeName).get();
+
+      if (userDoc.exists && userDoc.data()?['points'] != null) {
+        int currentPoints = userDoc['points'];
+        int stock = prizeDoc['stock'];
+
+        if (currentPoints >= pointsNeeded && stock > 0) {
+          int newPoints = currentPoints - pointsNeeded;
+
+          // Update user's points in Firestore
+          await _firestore.collection('users').doc(userId).update({
+            'points': newPoints,
+          });
+
+          // Log the prize redemption
+          await _firestore.collection('prize_redemptions').add({
+            'userId': userId,
+            'prizeName': prizeName,
+            'pointsUsed': pointsNeeded,
+            'redeemedAt': FieldValue.serverTimestamp(),
+          });
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Congratulations! You redeemed the $prizeName prize.')),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('You don\'t have enough points for this prize or this prize is out of stock')),
+          );
+        }
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error redeeming prize: $e')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
       return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(color: Colors.greenAccent),
-        ),
+        body: Center(child: CircularProgressIndicator(color: Colors.greenAccent)),
       );
     }
 
@@ -90,12 +135,18 @@ class _PrizesState extends State<Prizes> {
               prizeName: "Passe Geral Queima",
               pointsNeeded: 2000,
               currentPoints: points,
+              onClaim: (prizeName, pointsNeeded) {
+                userRedeemsPrize(prizeName, pointsNeeded);
+              },
             ),
             const SizedBox(height: 16),
             PrizeWidget(
               prizeName: "Almoço Grátis na Cantina",
               pointsNeeded: 500,
               currentPoints: points,
+              onClaim: (prizeName, pointsNeeded) {
+                userRedeemsPrize(prizeName, pointsNeeded);
+              },
             ),
           ],
         ),
@@ -103,4 +154,3 @@ class _PrizesState extends State<Prizes> {
     );
   }
 }
-

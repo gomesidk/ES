@@ -4,12 +4,14 @@ class PrizeWidget extends StatelessWidget {
   final String prizeName;
   final int pointsNeeded;
   final int currentPoints; // New parameter
+  final Function(String, int) onClaim; // Callback to handle the prize redemption
 
   const PrizeWidget({
     Key? key,
     required this.prizeName,
     required this.pointsNeeded,
     required this.currentPoints,  // required
+    required this.onClaim, // Required callback
   }) : super(key: key);
 
   @override
@@ -69,6 +71,20 @@ class PrizeWidget extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
+          const SizedBox(height: 12),
+          // Check if the user has enough points
+          if (currentPoints >= pointsNeeded)
+            ElevatedButton(
+              onPressed: () {
+                // Call the redemption function
+                onClaim(prizeName, pointsNeeded); // Call the passed callback
+              },
+              style: ElevatedButton.styleFrom(
+                foregroundColor: Colors.white, backgroundColor: Colors.green, // Text color
+                padding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+              child: const Text('Claim Prize'),
+            ),
         ],
       ),
     );
