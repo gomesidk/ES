@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:unigreen/pages/profile/qrcodes/tabpage.dart';
 import 'package:unigreen/pages/profile/surelogout.dart';
@@ -70,10 +71,44 @@ class MenuPage extends StatelessWidget {
               const SizedBox(height: 12),
               _buildMenuCard(
                 context,
-                icon: Icons.help_outline,
-                title: "Help Center",
-                onTap: () {
-                  // Navigate to help center
+                icon: Icons.lock_outline,
+                title: "Permissions",
+                onTap: () async {
+                  // Request permissions
+                  Map<Permission, PermissionStatus> statuses = await [
+                    Permission.location,
+                    Permission.notification,
+                  ].request();
+
+                  // Check if all granted
+                  bool allGranted = statuses.values.every((status) => status.isGranted);
+
+                  if (allGranted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Permissions granted!')),
+                    );
+                  } else {
+                    // Check for permanent denial
+                    bool anyPermanentlyDenied = statuses.values.any((status) => status.isPermanentlyDenied);
+
+                    if (anyPermanentlyDenied) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: const Text('Some permissions have been permanently denied. Enable in settings.'),
+                          action: SnackBarAction(
+                            label: 'Open settings',
+                            onPressed: () {
+                              openAppSettings(); // from permission_handler
+                            },
+                          ),
+                        ),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Some permissions have been denied. Click again to try.')),
+                      );
+                    }
+                  }
                 },
               ),
               const SizedBox(height: 12),
@@ -101,7 +136,6 @@ class MenuPage extends StatelessWidget {
                     builder: (context) => const SureLogout(),
                   );
                 },
-
               ),
             ],
           ),
