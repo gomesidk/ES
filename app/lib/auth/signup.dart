@@ -5,10 +5,8 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unigreen/auth/login.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:email_validator/email_validator.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:unigreen/main.dart';
-
 import '../utils.dart';
 
 class SignUpPage extends StatefulWidget {
