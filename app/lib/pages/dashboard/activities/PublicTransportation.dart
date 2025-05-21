@@ -2,88 +2,98 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../home.dart';
 import 'ActivitiesMain.dart';
 
 class PublicTransportation extends StatefulWidget {
   const PublicTransportation({super.key});
 
   @override
-  State<PublicTransportation> createState() => PublicTransportationState();
+  State<PublicTransportation> createState() => _PublicTransportationState();
 }
-//hufir
-class PublicTransportationState extends State<PublicTransportation> {
-  String? selectedPublicTransportType;
-  final TextEditingController distanceController = TextEditingController();
 
-  final Map<String, double> emissionFactors = {
+class _PublicTransportationState extends State<PublicTransportation> {
+  String? selectedType;
+  final TextEditingController distanceController = TextEditingController();
+  bool _isLoading = false;
+
+  static const Map<String, double> emissionFactors = {
     'Bus': 0.115,
     'Train': 0.181,
     'Subway/Metro': 0.311,
-    'Tram': 0.1
+    'Tram': 0.1,
   };
 
-  Future<void> _handleCompleteFlight(BuildContext context) async {
-    final publicTransportType = selectedPublicTransportType;
-    final distanceText = distanceController.text;
+  Future<void> _handleSubmit(BuildContext context) async {
+    setState(() => _isLoading = true);
 
-    if (publicTransportType == null || distanceText.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please select flight type and enter distance."),
-          backgroundColor: Colors.redAccent,
-        ),
-      );
+    final type = selectedType;
+    final distanceText = distanceController.text.trim();
+
+    if (type == null || distanceText.isEmpty) {
+      _showSnackBar("Please select a transport type and enter the distance.");
+      setState(() => _isLoading = false);
       return;
     }
 
     final distance = double.tryParse(distanceText);
     if (distance == null || distance <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please enter a valid distance."),
-          backgroundColor: Colors.redAccent,
-        ),
-      );
+      _showSnackBar("Please enter a valid positive number for distance.");
+      setState(() => _isLoading = false);
       return;
     }
 
-    final factor = emissionFactors[publicTransportType] ?? 0;
-    final emission = factor * distance;
+    final emission = (emissionFactors[type] ?? 0) * distance;
 
     try {
-      final firebaseInstance = FirebaseFirestore.instance;
       final user = FirebaseAuth.instance.currentUser;
-
-      if (user != null) {
-        final uid = user.uid;
-
-        await firebaseInstance
-            .collection('users')
-            .doc(uid)
-            .collection('activities')
-            .doc('publicTransportation')
-            .set({
-          'public_transport_type': publicTransportType,
-          'distance_km': distance,
-          'emission': emission,
-          'timestamp': FieldValue.serverTimestamp(),
-        }, SetOptions(merge: true));
-
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setDouble('public_transportation_emission', emission);
-
-        Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => const Activitiesmain()),
-              (Route<dynamic> route) => false,
-        );
-      } else {
-        debugPrint("No user is currently signed in.");
+      if (user == null) {
+        debugPrint("No user signed in.");
+        return;
       }
+
+      final docRef = FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .collection('activities')
+          .doc('public-transportation');
+
+      await docRef.set({
+        'public_transport_type': FieldValue.arrayUnion([type]),
+        'distance_km': FieldValue.arrayUnion([distance]),
+        'emission': FieldValue.arrayUnion([emission]),
+        'timestamp': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setDouble('public_transportation_emission', emission);
+
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const Home()),
+            (_) => false,
+      );
+
+      Future.delayed(Duration.zero, () {
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const Activitiesmain()),
+        );
+      });
     } catch (e) {
-      debugPrint("Error storing activity data: $e");
+      debugPrint("Error saving public transport activity: $e");
+      _showSnackBar("Failed to save data. Try again.");
+    } finally {
+      setState(() => _isLoading = false);
     }
   }
 
+  void _showSnackBar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.redAccent,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -92,11 +102,14 @@ class PublicTransportationState extends State<PublicTransportation> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text('UNI GREEN', style: TextStyle(
-          color: Colors.greenAccent,
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-        ),),
+        title: const Text(
+          'UNI GREEN',
+          style: TextStyle(
+            color: Colors.greenAccent,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
       body: Container(
@@ -120,10 +133,20 @@ class PublicTransportationState extends State<PublicTransportation> {
             children: [
               const Text(
                 "Public Transport",
-                style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 16),
-              const Text("PUBLIC TRANSPORT DETAILS", style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+              const Text(
+                "PUBLIC TRANSPORT DETAILS",
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.all(16),
@@ -135,10 +158,10 @@ class PublicTransportationState extends State<PublicTransportation> {
                   children: [
                     DropdownButtonFormField<String>(
                       decoration: const InputDecoration(
-                          border: OutlineInputBorder(),
-                          labelText: "Transport type"
+                        border: OutlineInputBorder(),
+                        labelText: "Transport type",
                       ),
-                      value: selectedPublicTransportType,
+                      value: selectedType,
                       items: emissionFactors.keys.map((type) {
                         return DropdownMenuItem(
                           value: type,
@@ -146,9 +169,7 @@ class PublicTransportationState extends State<PublicTransportation> {
                         );
                       }).toList(),
                       onChanged: (value) {
-                        setState(() {
-                          selectedPublicTransportType = value;
-                        });
+                        setState(() => selectedType = value);
                       },
                     ),
                     const SizedBox(height: 12),
@@ -166,9 +187,9 @@ class PublicTransportationState extends State<PublicTransportation> {
               const Spacer(),
               Center(
                 child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                  width: MediaQuery.of(context).size.width * 0.8,
                   child: ElevatedButton(
-                    onPressed: () => _handleCompleteFlight(context),
+                    onPressed: _isLoading ? null : () => _handleSubmit(context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.greenAccent,
                       foregroundColor: Colors.white,
@@ -177,15 +198,20 @@ class PublicTransportationState extends State<PublicTransportation> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
+                    child: _isLoading
+                        ? const CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                    )
+                        : const Text(
                       "Calculate Footprint",
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
                       ),
                     ),
                   ),
                 ),
               ),
-
             ],
           ),
         ),
@@ -193,4 +219,3 @@ class PublicTransportationState extends State<PublicTransportation> {
     );
   }
 }
-

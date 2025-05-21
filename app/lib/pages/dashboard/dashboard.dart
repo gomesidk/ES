@@ -20,7 +20,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
   double CARBON = 0.0;
   String username = 'user';
 
-  int tr = 0, dt = 0, hm = 0, cs = 0;
+  double tr = 0, dt = 0, hm = 0, cs = 0;
   late int tr_max = 62;
   late int dt_max = 35;
   late int hm_max = 33;
@@ -87,8 +87,9 @@ class _DashboardState extends State<Dashboard> with RouteAware {
   double progress = 0.0;
 
   Future<void> loadCarbon() async {
+    if (!mounted) return;
     setState(() {
-      isLoading = true; // Start loading
+      isLoading = true;
     });
 
     final user = FirebaseAuth.instance.currentUser;
@@ -99,44 +100,65 @@ class _DashboardState extends State<Dashboard> with RouteAware {
     try {
       final userDocRef = firebaseInstance.collection('users').doc(user.uid);
       final quizDocRef = userDocRef.collection('quiz').doc('main');
-      final flightActivitiesDocRef = userDocRef.collection('activities').doc('flights');
-      final foodActivitiesDocRef = userDocRef.collection('activities').doc('food');
-      final publicTransportationActivitiesDocRef = userDocRef.collection('activities').doc('publicTransportation');
-      final TransportationActivitiesDocRef = userDocRef.collection('activities').doc('Transportation');
+      final activitiesCollection = userDocRef.collection('activities');
 
-
+      // Fetch all documents
       final results = await Future.wait([
-        userDocRef.get(),
-        quizDocRef.get(),
-        flightActivitiesDocRef.get(),
-        foodActivitiesDocRef.get(),
-        publicTransportationActivitiesDocRef.get(),
-        TransportationActivitiesDocRef.get(),
+        userDocRef.get(), // 0
+        quizDocRef.get(), // 1
+        activitiesCollection.doc('transportation').get(),         // 2 -> tr
+        activitiesCollection.doc('public-transportation').get(),            // 3 -> hm
+        activitiesCollection.doc('food').get(),            // 4 -> dt
+        activitiesCollection.doc('flights').get(),     // 5 -> cs
       ]);
 
-      final userDoc = results[0];
-      final quizDoc = results[1];
-      final flightEmission = results[2].data()?['emission'] ?? 0.0;
-      final foodEmission = results[3].data()?['emission'] ?? 0.0;
-      final publicTransportEmission = results[4].data()?['emission'] ?? 0.0;
-      final transportEmission = results[5].data()?['emission'] ?? 0.0;
+      double getAverageFromEmissionField(DocumentSnapshot doc, String label) {
+        final data = doc.data() as Map<String, dynamic>?;
 
-      final quizData = quizDoc.data() ?? {};
-      final userData = userDoc.data() ?? {};
+        if (data == null) {
+          print('$label: Document is null');
+          return 0.0;
+        }
 
-      tr = quizData['transportation'] ?? 0;
-      cs = quizData['consumption'] ?? 0;
-      dt = quizData['diet'] ?? 0;
-      hm = quizData['home'] ?? 0;
-      CARBON = double.parse((
-          (userData['carbon_score'] ?? 0).toDouble()
-              + flightEmission
-              + foodEmission
-              + publicTransportEmission
-              + transportEmission
-      ).toStringAsFixed(2));
+        if (!data.containsKey('emission')) {
+          print('$label: No emission field');
+          return 0.0;
+        }
 
+        final emissionsList = data['emission'];
+        if (emissionsList is! List) {
+          print('$label: Emission is not a list: $emissionsList');
+          return 0.0;
+        }
 
+        if (emissionsList.isEmpty) {
+          print('$label: Emission list is empty');
+          return 0.0;
+        }
+
+        final converted = emissionsList.map((e) => (e as num).toDouble()).toList();
+        final sum = converted.reduce((a, b) => a + b);
+        final avg = double.parse((sum / converted.length).toStringAsFixed(2));
+        print('$label: Average = $avg');
+        return avg;
+      }
+
+      // Declare as double
+      tr = getAverageFromEmissionField(results[2], 'transportation'); // flights
+      hm = getAverageFromEmissionField(results[3], 'home');    // home
+      dt = getAverageFromEmissionField(results[4], 'food');    // diet
+      cs = getAverageFromEmissionField(results[5], 'flights'); // consumption
+
+      // Compute overall average (carbon score)
+      final validEmissions = [tr, hm, dt, cs].where((v) => v > 0).toList();
+      final averageCarbon = validEmissions.isEmpty
+          ? 0.0
+          : double.parse((validEmissions.reduce((a, b) => a + b) / validEmissions.length).toStringAsFixed(2));
+
+      // Update carbon_score
+      await userDocRef.set({'carbon_score': averageCarbon}, SetOptions(merge: true));
+
+      // Count completed categories
       int completed = 0;
       if (tr != 0) completed++;
       if (cs != 0) completed++;
@@ -144,13 +166,14 @@ class _DashboardState extends State<Dashboard> with RouteAware {
       if (hm != 0) completed++;
 
       setState(() {
+        CARBON = averageCarbon;
         progress = completed / 4.0;
-        isLoading = false; // Finished loading
+        isLoading = false;
       });
     } catch (e) {
       print("Error loading carbon data: $e");
       setState(() {
-        isLoading = false; // Stop loading if there's an error
+        isLoading = false;
       });
     }
   }

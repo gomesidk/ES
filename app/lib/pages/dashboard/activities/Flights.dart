@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../home.dart';
 import 'ActivitiesMain.dart';
 
 class Flights extends StatefulWidget {
@@ -15,6 +16,8 @@ class FlightsState extends State<Flights> {
   String? selectedFlightType;
   final TextEditingController distanceController = TextEditingController();
 
+  bool _isLoading = false;
+
   final Map<String, double> emissionFactors = {
     'Economical': 0.115,
     'First class': 0.181,
@@ -22,6 +25,10 @@ class FlightsState extends State<Flights> {
   };
 
   Future<void> _handleCompleteFlight(BuildContext context) async {
+    setState(() {
+      _isLoading = true;
+    });
+
     final flightType = selectedFlightType;
     final distanceText = distanceController.text;
 
@@ -62,24 +69,37 @@ class FlightsState extends State<Flights> {
             .collection('activities')
             .doc('flights')
             .set({
-          'flight_type': flightType,
-          'distance_km': distance,
-          'emission': emission,
+          'flight_type': FieldValue.arrayUnion([flightType]),
+          'distance_km': FieldValue.arrayUnion([distance]),
+          'emission': FieldValue.arrayUnion([emission]),
           'timestamp': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
 
         final prefs = await SharedPreferences.getInstance();
         await prefs.setDouble('flight_emission', emission);
 
+        // Navigate to Home, remove previous routes
         Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => const Activitiesmain()),
+          MaterialPageRoute(builder: (context) => const Home()),
               (Route<dynamic> route) => false,
         );
+
+        // Then push Activitiesmain
+        Future.delayed(Duration.zero, () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => const Activitiesmain()),
+          );
+        });
+
       } else {
         debugPrint("No user is currently signed in.");
       }
     } catch (e) {
       debugPrint("Error storing flight data: $e");
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
     }
   }
 
@@ -112,7 +132,11 @@ class FlightsState extends State<Flights> {
             ],
           ),
         ),
-        child: Padding(
+        child: _isLoading
+            ? const Center(
+              child: CircularProgressIndicator(color: Colors.black)
+            )
+            :  Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

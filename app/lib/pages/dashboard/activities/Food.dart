@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import '../../../home.dart';
 import 'ActivitiesMain.dart';
 
 class Food extends StatefulWidget {
@@ -11,68 +11,45 @@ class Food extends StatefulWidget {
   @override
   State<Food> createState() => FoodState();
 }
-//hufir
+
 class FoodState extends State<Food> {
-  String? selectedFoodType;
-  String? selectedSourceType;
-  String? selectedTransportType;
+  String? selectedMealType;
+  final TextEditingController quantityController = TextEditingController();
 
-  final TextEditingController distanceController = TextEditingController();
+  bool _isLoading = false;
 
-  final Map<String, double> emissionFactorsFoodType = {
-    'Fruits': 0.115,
-    'Vegetables': 0.181,
-    'Dairy': 0.311,
-    'Grains': 0.1,
+  final Map<String, double> emissionFactors = {
+    'Beef': 27.0,
+    'Pork': 12.1,
+    'Chicken': 6.9,
+    'Fish': 6.1,
+    'Vegetarian': 2.0,
+    'Vegan': 1.5,
   };
 
-  final Map<String, double> emissionFactorsSourceType = {
-    'Local (<100 Km)': 0.115,
-    'Regional (100 - 500 Km)': 0.181,
-    'National (500 - 3000 Km)': 0.311,
-    'International (>3000 Km)': 0.1,
-  };
-
-  final Map<String, double> emissionFactorsTransportType = {
-    'Road': 0.115,
-    'Rail': 0.181,
-    'Air': 0.311,
-    'Ship': 0.1,
-  };
-
-  Future<void> _handleCompleteFlight(BuildContext context) async {
-    final foodType = selectedFoodType;
-    final sourceType = selectedSourceType;
-    final transportType = selectedTransportType;
-    final distanceText = distanceController.text;
-
-    if (foodType == null || distanceText.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please select flight type and enter distance."),
-          backgroundColor: Colors.redAccent,
-        ),
-      );
-      return;
-    }
-
-    final distance = double.tryParse(distanceText);
-    if (distance == null || distance <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please enter a valid distance."),
-          backgroundColor: Colors.redAccent,
-        ),
-      );
-      return;
-    }
-
-    final foodTypeEmission = emissionFactorsFoodType[foodType] ?? 0;
-    final sourceTypeEmission = emissionFactorsSourceType[sourceType] ?? 0;
-    final transportTypeEmission = emissionFactorsTransportType[transportType] ?? 0;
-    final emission = (foodTypeEmission + sourceTypeEmission + transportTypeEmission) * distance;
+  Future<void> _handleComplete(BuildContext context) async {
+    setState(() {
+      _isLoading = true;
+    });
 
     try {
+      final mealType = selectedMealType;
+      final quantityText = quantityController.text;
+
+      if (mealType == null || quantityText.isEmpty) {
+        _showError("Please select a meal type and enter quantity.");
+        return;
+      }
+
+      final quantity = double.tryParse(quantityText);
+      if (quantity == null || quantity <= 0) {
+        _showError("Please enter a valid quantity.");
+        return;
+      }
+
+      final factor = emissionFactors[mealType] ?? 0;
+      final emission = factor * quantity;
+
       final firebaseInstance = FirebaseFirestore.instance;
       final user = FirebaseAuth.instance.currentUser;
 
@@ -85,29 +62,48 @@ class FoodState extends State<Food> {
             .collection('activities')
             .doc('food')
             .set({
-          'food_type': foodType,
-          'amount': distance,
-          'source_type': sourceType,
-          'transport_type': transportType,
-          'emission': emission,
+          'meal_type': FieldValue.arrayUnion([mealType]),
+          'quantity': FieldValue.arrayUnion([quantity]),
+          'emission': FieldValue.arrayUnion([emission]),
           'timestamp': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true));
 
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setDouble('flight_emission', emission);
+        await prefs.setDouble('food_emission', emission);
 
         Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => const Activitiesmain()),
+          MaterialPageRoute(builder: (context) => const Home()),
               (Route<dynamic> route) => false,
         );
+
+        Future.delayed(Duration.zero, () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (context) => const Activitiesmain()),
+          );
+        });
       } else {
         debugPrint("No user is currently signed in.");
       }
     } catch (e) {
-      debugPrint("Error storing flight data: $e");
+      debugPrint("Error storing food data: $e");
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
     }
   }
 
+  void _showError(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.redAccent,
+      ),
+    );
+    setState(() {
+      _isLoading = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +116,7 @@ class FoodState extends State<Food> {
           color: Colors.greenAccent,
           fontSize: 16,
           fontWeight: FontWeight.bold,
-        ),),
+        )),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
       ),
       body: Container(
@@ -137,17 +133,23 @@ class FoodState extends State<Food> {
             ],
           ),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+        child: _isLoading
+            ? const Center(child: CircularProgressIndicator(color: Colors.black))
+            : Padding(
+          padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(height: 12),
               const Text(
-                "Food",
+                "Food Consumption",
                 style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 16),
-              const Text("FOOD DETAILS", style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 24),
+              const Text(
+                "MEAL DETAILS",
+                style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),
+              ),
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.all(16),
@@ -159,11 +161,11 @@ class FoodState extends State<Food> {
                   children: [
                     DropdownButtonFormField<String>(
                       decoration: const InputDecoration(
-                          border: OutlineInputBorder(),
-                          labelText: "Food type"
+                        border: OutlineInputBorder(),
+                        labelText: "Meal Type",
                       ),
-                      value: selectedFoodType,
-                      items: emissionFactorsFoodType.keys.map((type) {
+                      value: selectedMealType,
+                      items: emissionFactors.keys.map((type) {
                         return DropdownMenuItem(
                           value: type,
                           child: Text(type),
@@ -171,54 +173,16 @@ class FoodState extends State<Food> {
                       }).toList(),
                       onChanged: (value) {
                         setState(() {
-                          selectedFoodType = value;
-                        });
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<String>(
-                      decoration: const InputDecoration(
-                          border: OutlineInputBorder(),
-                          labelText: "Source Type"
-                      ),
-                      value: selectedSourceType,
-                      items: emissionFactorsSourceType.keys.map((type) {
-                        return DropdownMenuItem(
-                          value: type,
-                          child: Text(type),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        setState(() {
-                          selectedSourceType = value;
-                        });
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<String>(
-                      decoration: const InputDecoration(
-                          border: OutlineInputBorder(),
-                          labelText: "Transport Type"
-                      ),
-                      value: selectedTransportType,
-                      items: emissionFactorsTransportType.keys.map((type) {
-                        return DropdownMenuItem(
-                          value: type,
-                          child: Text(type),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        setState(() {
-                          selectedTransportType = value;
+                          selectedMealType = value;
                         });
                       },
                     ),
                     const SizedBox(height: 12),
                     TextField(
-                      controller: distanceController,
+                      controller: quantityController,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
-                        labelText: 'Amount',
+                        labelText: 'Quantity (kg)',
                         border: OutlineInputBorder(),
                       ),
                     ),
@@ -228,26 +192,21 @@ class FoodState extends State<Food> {
               const Spacer(),
               Center(
                 child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                  width: MediaQuery.of(context).size.width * 0.8,
                   child: ElevatedButton(
-                    onPressed: () => _handleCompleteFlight(context),
+                    onPressed: () => _handleComplete(context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.greenAccent,
-                      foregroundColor: Colors.white,
+                      foregroundColor: Colors.black,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
-                      "Calculate Footprint",
-                      style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black
-                      ),
-                    ),
+                    child: const Text("Calculate Footprint", style: TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ),
               ),
-
             ],
           ),
         ),
@@ -255,4 +214,3 @@ class FoodState extends State<Food> {
     );
   }
 }
-
