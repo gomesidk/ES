@@ -37,7 +37,7 @@ class HomeState extends State<HomeQuiz> {
           await firebaseInstance
               .collection('users')
               .doc(uid)
-              .collection('quiz')
+              .collection('activities')
               .doc('main') // <--- your chosen or previously created doc ID
               .set({
             'home': total,

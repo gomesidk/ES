@@ -123,7 +123,7 @@ class DietState extends State<DietQuiz> {
           await firebaseInstance
               .collection('users')
               .doc(uid)
-              .collection('quiz')
+              .collection('activities')
               .doc('main') // <--- your chosen or previously created doc ID
               .set({
             'diet': total,

@@ -128,7 +128,7 @@ class TransportationState extends State<Transportation> {
           await firebaseInstance
               .collection('users')
               .doc(uid)
-              .collection('quiz')
+              .collection('activities')
               .doc('main') // <--- your chosen or previously created doc ID
               .set({
             'transportation': total,

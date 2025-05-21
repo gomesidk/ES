@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
+import 'package:unigreen/pages/profile/menu/suredelete.dart';
 import 'package:unigreen/pages/profile/qrcodes/tabpage.dart';
 import 'package:unigreen/pages/profile/menu/surelogout.dart';
 
@@ -133,7 +134,7 @@ class MenuPage extends StatelessWidget {
                   showDialog(
                     context: context,
                     barrierColor: Colors.black.withOpacity(0.4), // Blacked-out background
-                    builder: (context) => const SureLogout(),
+                    builder: (context) => const SureDelete(),
                   );
                 },
               ),

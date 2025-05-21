@@ -123,7 +123,7 @@ class consumptionState extends State<ConsumptionQuiz> {
           await firebaseInstance
               .collection('users')
               .doc(uid)
-              .collection('quiz')
+              .collection('activities')
               .doc('main') // <--- your chosen or previously created doc ID
               .set({
             'consumption': total,
