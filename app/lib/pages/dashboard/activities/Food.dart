@@ -114,7 +114,7 @@ class FoodState extends State<Food> {
         elevation: 0,
         title: const Text('UNI GREEN', style: TextStyle(
           color: Colors.greenAccent,
-          fontSize: 18,
+          fontSize: 16,
           fontWeight: FontWeight.bold,
         )),
         iconTheme: const IconThemeData(color: Colors.greenAccent),

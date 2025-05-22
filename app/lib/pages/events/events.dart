@@ -45,7 +45,7 @@ class _EventsState extends State<Events> {
           'UNI GREEN',
           style: TextStyle(
             color: Colors.greenAccent,
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -73,7 +73,7 @@ class _EventsState extends State<Events> {
               const Text(
                 'Events',
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),

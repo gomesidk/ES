@@ -106,7 +106,7 @@ class PublicTransportationState extends State<PublicTransportation> {
           'UNI GREEN',
           style: TextStyle(
             color: Colors.greenAccent,
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
         ),

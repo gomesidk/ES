@@ -288,7 +288,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       "UNI GREEN",
                       style: TextStyle(
                         color: Colors.greenAccent,
-                        fontSize: 18,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

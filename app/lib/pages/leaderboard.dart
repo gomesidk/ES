@@ -46,7 +46,7 @@ class _LeaderboardPageState extends State<Leaderboard> {
               const Text(
                 'Leaderboard',
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),

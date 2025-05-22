@@ -113,7 +113,7 @@ class _ProfileState extends State<Profile> {
         title: const Text('UNI GREEN',
           style: const TextStyle(
           color: Colors.greenAccent,
-          fontSize: 18,
+          fontSize: 16,
           fontWeight: FontWeight.bold,
         ),),
         actions: [
@@ -155,7 +155,7 @@ class _ProfileState extends State<Profile> {
                     child: Text(
                       'Profile',
                       style: TextStyle(
-                        fontSize: 26,
+                        fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
