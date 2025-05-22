@@ -114,7 +114,7 @@ class FoodState extends State<Food> {
         elevation: 0,
         title: const Text('UNI GREEN', style: TextStyle(
           color: Colors.greenAccent,
-          fontSize: 16,
+          fontSize: 18,
           fontWeight: FontWeight.bold,
         )),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
@@ -140,12 +140,12 @@ class FoodState extends State<Food> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               const Text(
                 "Food Consumption",
-                style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
               const Text(
                 "MEAL DETAILS",
                 style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold),

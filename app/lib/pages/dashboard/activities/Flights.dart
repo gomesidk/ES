@@ -113,7 +113,7 @@ class FlightsState extends State<Flights> {
         elevation: 0,
         title: const Text('UNI GREEN', style: TextStyle(
           color: Colors.greenAccent,
-          fontSize: 16,
+          fontSize: 18,
           fontWeight: FontWeight.bold,
         ),),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
@@ -141,9 +141,10 @@ class FlightsState extends State<Flights> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(height: 8),
               const Text(
                 "Flight",
-                style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
               const Text("FLIGHT DETAILS", style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),

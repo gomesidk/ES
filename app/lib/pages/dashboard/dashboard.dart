@@ -292,7 +292,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height:16),
                     Text(
                       "Welcome $username",
                       style: const TextStyle(
@@ -374,9 +374,9 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                           ),
                           const SizedBox(height: 12),
                           activityRow(Icons.directions_car, tr),  // Convert int to double
-                          activityRow(Icons.home, hm),  // Convert int to double
-                          activityRow(Icons.shopping_cart, dt),  // Convert int to double
-                          activityRow(Icons.bolt, cs),  // Convert int to double
+                          activityRow(Icons.fastfood, hm),  // Convert int to double
+                          activityRow(Icons.directions_bus, dt),  // Convert int to double
+                          activityRow(Icons.airplanemode_active, cs),  // Convert int to double
                         ],
                       ),
                     ),
@@ -447,7 +447,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                                       'Complete Your Habits Quiz!',
                                       style: TextStyle(
                                         color: Colors.green,
-                                        fontSize: 16,
+                                        fontSize: 18,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),

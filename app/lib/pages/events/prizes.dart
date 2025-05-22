@@ -143,7 +143,9 @@ class _PrizesState extends State<Prizes> {
           'Prizes',
           style: TextStyle(
             color: Colors.greenAccent,
+            fontSize: 18,
             fontWeight: FontWeight.bold,
+
           ),
         ),
         iconTheme: const IconThemeData(color: Colors.greenAccent),

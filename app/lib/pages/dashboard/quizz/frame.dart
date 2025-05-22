@@ -7,8 +7,35 @@ import 'home.dart';
 import 'diet.dart';
 import 'consumption.dart';
 
-class QuizFrame extends StatelessWidget {
+class QuizFrame extends StatefulWidget {
   const QuizFrame({super.key});
+
+  @override
+  State<QuizFrame> createState() => _QuizFrameState();
+}
+class _QuizFrameState extends State<QuizFrame> {
+  // Estado que guarda quais quizzes estão preenchidos
+  final Map<String, bool> _quizStatus = {
+    'transportation': false,
+    'home': false,
+    'diet': false,
+    'consumption': false,
+  };
+
+  // Quando o ecrã abre, carrega o estado dos quizzes
+  @override
+  void initState() {
+    super.initState();
+    _loadQuizStatus();
+  }
+
+  // Lê os dados do SharedPreferences e atualiza o mapa _quizStatus
+  Future<void> _loadQuizStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _quizStatus.updateAll((key, _) => prefs.containsKey(key));
+    });
+  }
 
   Future<void> _handleCompleteQuiz(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
@@ -63,7 +90,6 @@ class QuizFrame extends StatelessWidget {
             .doc(uid)
             .update({'carbon_score': average});
 
-        // Update both local and cloud flags
         await prefs.setBool('showdaily', false);
         await firebaseInstance
             .collection('users')
@@ -72,7 +98,6 @@ class QuizFrame extends StatelessWidget {
 
         Navigator.of(context).popUntil((route) => route.isFirst);
       } else {
-        print("Not all quiz documents found.");
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text("Some quiz data is missing or incorrect."),
@@ -81,7 +106,7 @@ class QuizFrame extends StatelessWidget {
         );
       }
     } catch (e) {
-      print("Error calculating average: $e");
+      print("Error completing quiz: $e");
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text("Error completing quiz: $e"),
@@ -90,7 +115,6 @@ class QuizFrame extends StatelessWidget {
       );
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -101,100 +125,122 @@ class QuizFrame extends StatelessWidget {
           "UNI GREEN",
           style: TextStyle(
             color: Colors.greenAccent,
-            fontSize: 16,
+            fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.report_gmailerrorred),
-          ),
-        ],
         backgroundColor: Colors.transparent,
         iconTheme: const IconThemeData(color: Colors.greenAccent),
+        elevation: 0, // remove sombra, mais limpo
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(16.0),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Daily Quizzes',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const Divider(),
-                      quizButton(context, 'Transportation', const Transportation()),
-                      quizButton(context, 'Home Activity', const HomeQuiz()),
-                      quizButton(context, 'Diet', const DietQuiz()),
-                      quizButton(context, 'Consumption', const ConsumptionQuiz()),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => _handleCompleteQuiz(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.greenAccent,
-                    foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    shape: RoundedRectangleBorder(
+        child: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF011526),
+                Color(0xFF012E40),
+                Color(0xFF025959),
+                Color(0xFF02735E),
+                Color(0xFF038C65),
+              ],
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(16.0),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
                     ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Habits Quiz',
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const Divider(),
+                        quizButtonWithStatus(context, 'Transportation', const Transportation(),_quizStatus['transportation']!),
+                        quizButtonWithStatus(context, 'Home Activity', const HomeQuiz(),_quizStatus['home']!),
+                        quizButtonWithStatus(context, 'Diet', const DietQuiz(),_quizStatus['diet']!),
+                        quizButtonWithStatus(context, 'Consumption', const ConsumptionQuiz(),_quizStatus['consumption']!),
+                      ],
+                    ),
                   ),
-                  child: const Text("Complete Quiz"),
                 ),
-              ),
-            ],
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () => _handleCompleteQuiz(context),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.greenAccent,
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: const Text("Complete Quiz"),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget quizButton(BuildContext context, String title, Widget page) {
-    return TextButton(
-      onPressed: () {
+  Widget quizButtonWithStatus(BuildContext context, String title, Widget page, bool isCompleted) {
+    return InkWell(
+      onTap: () {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => page),
         );
       },
-      style: TextButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 12.0),
-        alignment: Alignment.centerLeft,
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.arrow_right),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 16,
-                color: Colors.black,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF5F5F5),
+          borderRadius: BorderRadius.circular(10),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Icon(
+              isCompleted ? Icons.check_circle : Icons.radio_button_unchecked,
+              color: isCompleted ? Colors.greenAccent : Colors.grey,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               ),
             ),
-          ),
-        ],
+            const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+          ],
+        ),
       ),
     );
   }
