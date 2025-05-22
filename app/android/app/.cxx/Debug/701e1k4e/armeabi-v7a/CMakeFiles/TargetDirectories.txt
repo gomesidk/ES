@@ -1,0 +1,2 @@
+C:/Users/anita/ES/2LEIC04T4/app/android/app/.cxx/Debug/701e1k4e/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Users/anita/ES/2LEIC04T4/app/android/app/.cxx/Debug/701e1k4e/armeabi-v7a/CMakeFiles/rebuild_cache.dir

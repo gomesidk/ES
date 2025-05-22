@@ -83,71 +83,71 @@ class HomeState extends State<HomeQuiz> {
     Question(
       question: 'How many people live in your home?',
       choices: {
-        '1-2 people': 1,
-        '3-4 people': 2,
-        '5-6 people': 3,
-        '7 or more people': 4,
+        '1-2 people': 2500,
+        '3-4 people': 2000,
+        '5-6 people': 1500,
+        '7 or more people': 1200,
       },
     ),
     Question(
       question: 'How many bedrooms does your home have?',
       choices: {
-        '1-2 bedrooms': 1,
-        '3-4 bedrooms': 2,
-        '5 or more bedrooms': 3,
+        '1-2 bedrooms': 1000,
+        '3-4 bedrooms': 2000,
+        '5 or more bedrooms': 3000,
       },
     ),
     Question(
       question: 'How is your home home/cooling system?/ How do you heat and cool your home?',
       choices: {
-        'Gas': 3,
-        'Oil': 4,
-        'Electricity': 2,
-        'Wood': 5,
-        'Heatpump': 1,
+        'Gas': 1800,
+        'Oil': 2500,
+        'Electricity': 1600,
+        'Wood': 1200,
+        'Heatpump': 800,
       },
     ),
     Question(
       question: 'Do you generate any of your own energy? Select any that apply',
       choices: {
-        'Solar': -5,  // Negative because it reduces carbon footprint
-        'Wind': -4,
-        'Hydropower': -3,
-        'None': 0,
+        'Solar': 400,  // Negative because it reduces carbon footprint
+        'Wind': 300,
+        'Hydropower': 300,
+        'None': 1000,
       },
     ),
     Question(
       question: 'Is your electricity coming from renewable generation?',
       choices: {
-        'Yes, 100%': -5,  // Fully renewable energy is good
-        'Yes, but not at 100%': -3,
-        'I don’t know': 0,
-        'No': 5,  // High impact if not renewable
+        'Yes, 100%': 400,  // Fully renewable energy is good
+        'Yes, but not at 100%': 800,
+        'I don’t know': 1200,
+        'No': 1500,  // High impact if not renewable
       },
     ),
     Question(
       question: 'Do you regularly turn off lights and not leave your appliances on standby?',
       choices: {
-        'Yes': -5,  // Positive impact
-        'No': 5,    // Negative impact
+        'Yes': 300,  // Positive impact
+        'No': 1000,    // Negative impact
       },
     ),
     Question(
       question: 'How warm do you keep your home in winter?',
       choices: {
-        'Below 14C': 1,  // Lower temperature, lower energy use
-        '14-17 C': 2,
-        '18-21 C': 3,
-        'Over 21 C': 4,  // High temperature, higher energy use
+        'Below 14C': 300,  // Lower temperature, lower energy use
+        '14-17 C': 600,
+        '18-21 C': 1000,
+        'Over 21 C': 1500,  // High temperature, higher energy use
       },
     ),
     Question(
       question: 'What is your annual electricity consumption? (kWh)',
       choices: {
-        'Less than 1,000 kWh': 1,
-        '1,000-2,000 kWh': 2,
-        '2,000-4,000 kWh': 3,
-        'More than 4,000 kWh': 4,
+        'Less than 1,000 kWh': 300,
+        '1,000-2,000 kWh': 600,
+        '2,000-4,000 kWh': 1200,
+        'More than 4,000 kWh': 2000,
       },
     ),
   ];

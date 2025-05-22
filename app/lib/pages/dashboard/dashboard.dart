@@ -287,7 +287,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       "UNI GREEN",
                       style: TextStyle(
                         color: Colors.greenAccent,
-                        fontSize: 16,
+                        fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -296,7 +296,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       "Welcome $username",
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 22,
+                        fontSize: 24,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -327,7 +327,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                                   "Your Impact So Far",
                                   style: TextStyle(
                                     color: Colors.green,
-                                    fontSize: 16,
+                                    fontSize: 18,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -367,7 +367,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                             "Activities",
                             style: TextStyle(
                               color: Colors.green,
-                              fontSize: 16,
+                              fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -380,7 +380,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    // White Square to Login Daily Activities
+                    // Login Daily Activities
                     GestureDetector(
                       onTap: () {
                         Navigator.push(
@@ -393,23 +393,31 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                         decoration: BoxDecoration(
                           color: Theme.of(context).colorScheme.surface,
                           borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
-                              blurRadius: 6,
-                              spreadRadius: 2,
-                            ),
-                          ],
                         ),
-                        child: Center(
-                          child: Text(
-                            'Login your daily activities',
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.primary,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
+                        child: const Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    'Daily Activities!',
+                                    style: TextStyle(
+                                      color: Colors.green,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
+                            SizedBox(height: 12),
+                            Text(
+                              'Click here to fill out your daily activity log!',
+                              style: TextStyle(fontSize: 14),
+                            ),
+                            SizedBox(height: 12),
+                          ],
                         ),
                       ),
                     ),
