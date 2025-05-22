@@ -67,7 +67,7 @@ class _QuizFrameState extends State<QuizFrame> {
       final quizCollection = await firebaseInstance
           .collection('users')
           .doc(uid)
-          .collection('quiz')
+          .collection('activities')
           .get();
 
       double total = 0;
