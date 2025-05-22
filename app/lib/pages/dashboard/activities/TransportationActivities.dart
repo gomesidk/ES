@@ -23,21 +23,21 @@ class TransportationState extends State<Transportation> {
   bool _isLoading = false;
 
 
-  final Map<String, double> emissionFactorsVehicleType = {
+  static const Map<String, double> emissionFactorsVehicleType = {
     'Small': 0.115,
     'Medium': 0.181,
     'Large car/SUV': 0.311,
     'Eletric vehicle': 0.1
   };
 
-  final Map<String, double> emissionFactorsFuelType = {
+  static const Map<String, double> emissionFactorsFuelType = {
     'Petrol': 0.115,
     'Diesel': 0.181,
     'Hybrid': 0.311,
     'Eletric': 0.1
   };
 
-  final Map<String, double> emissionFactorsTripType = {
+  static const Map<String, double> emissionFactorsTripType = {
     'Urban': 0.115,
     'Highway': 0.181,
     'Mixed': 0.311,
