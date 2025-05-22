@@ -21,11 +21,6 @@ class _DashboardState extends State<Dashboard> with RouteAware {
   String username = 'user';
 
   double tr = 0, dt = 0, hm = 0, cs = 0;
-  double get tr_max => (CARBON > 0) ? (tr / CARBON).clamp(0.0, 1.0) : 0.0;
-  double get dt_max => (CARBON > 0) ? (dt / CARBON).clamp(0.0, 1.0) : 0.0;
-  double get hm_max => (CARBON > 0) ? (hm / CARBON).clamp(0.0, 1.0) : 0.0;
-  double get st_max => (CARBON > 0) ? (cs / CARBON).clamp(0.0, 1.0) : 0.0;
-
 
   void _checkWelcomeDialog() {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -104,12 +99,13 @@ class _DashboardState extends State<Dashboard> with RouteAware {
 
       // Fetch all documents
       final results = await Future.wait([
-        userDocRef.get(), // 0
-        quizDocRef.get(), // 1
-        activitiesCollection.doc('transportation').get(),         // 2 -> tr
-        activitiesCollection.doc('public-transportation').get(),  // 3 -> hm
-        activitiesCollection.doc('food').get(),                   // 4 -> dt
-        activitiesCollection.doc('flights').get(),                // 5 -> cs
+        userDocRef.get(),                                     // 0
+        quizDocRef.get(),                                     // 1
+        activitiesCollection.doc('transportation').get(),     // 2 -> tr
+        activitiesCollection.doc('public-transportation').get(), // 3 -> hm
+        activitiesCollection.doc('food').get(),               // 4 -> dt
+        activitiesCollection.doc('flights').get(),            // 5 -> cs
+        activitiesCollection.doc('main').get(),               // 6 -> main activity values
       ]);
 
       double getAverageFromEmissionField(DocumentSnapshot doc, String label) {
@@ -143,31 +139,53 @@ class _DashboardState extends State<Dashboard> with RouteAware {
         return avg;
       }
 
-      //Todo: Change the get average line to include the 4 avlues of main (initial quizz) in the average. + 1 value per category (the value of main)
-      // Extract emissions averages
+      double sum = 0.0;
+      int count = 0;
+
+      for (int i = 2; i <= 5; i++) {
+        final doc = results[i];
+        final data = doc.data();
+        if (data != null && data['emission'] is List) {
+          final emissionsList = (data['emission'] as List).map((e) => (e as num).toDouble()).toList();
+          sum += emissionsList.fold(0.0, (a, b) => a + b);
+          count += emissionsList.length;
+        }
+      }
+
+      // Extract values from "main" activity doc
+      final mainActivityData = results[6].data();
+
+      if (mainActivityData != null) {
+        List<String> mainFields = ['transportation', 'home', 'consumption', 'diet'];
+        for (final field in mainFields) {
+          final value = mainActivityData[field];
+          if (value is num) {
+            sum += value.toDouble();
+            count++;
+          }
+        }
+      }
+
+      final averageCarbon = (count == 0) ? 0.0 : double.parse((sum / count).toStringAsFixed(2));
+
+      // Save average to Firestore
+      await userDocRef.set({'carbon_score': averageCarbon}, SetOptions(merge: true));
+
+      // Compute category-specific averages (still used for percentages)
       tr = getAverageFromEmissionField(results[2], 'transportation');
       hm = getAverageFromEmissionField(results[3], 'public-transportation');
       dt = getAverageFromEmissionField(results[4], 'food');
       cs = getAverageFromEmissionField(results[5], 'flights');
 
-
-      // Compute average carbon score from non-zero values
-      final validEmissions = [tr, hm, dt, cs].where((v) => v > 0).toList();
-      final averageCarbon = validEmissions.isEmpty
-          ? 0.0
-          : double.parse(
-          (validEmissions.reduce((a, b) => a + b) / validEmissions.length)
-              .toStringAsFixed(2));
-
-      // Update carbon_score in Firestore
-      await userDocRef.set({'carbon_score': averageCarbon}, SetOptions(merge: true));
-
-      // Count how many categories have non-zero emission values
       int completed = 0;
-      if (tr > 0) completed++;
-      if (cs > 0) completed++;
-      if (dt > 0) completed++;
-      if (hm > 0) completed++;
+      if (mainActivityData != null) {
+        List<String> mainFields = ['transportation', 'home', 'consumption', 'diet'];
+        for (final field in mainFields) {
+          if (mainActivityData[field] != null) {
+            completed++;
+          }
+        }
+      }
 
       setState(() {
         CARBON = averageCarbon;
@@ -454,7 +472,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: 12),
+                              const SizedBox(height: 12),
                               const Text(
                                 'Answer a few questions to calculate your carbon footprint',
                                 style: TextStyle(fontSize: 14),
