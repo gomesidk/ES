@@ -7,10 +7,10 @@ class QRScannerPage extends StatefulWidget {
   const QRScannerPage({super.key});
 
   @override
-  State<QRScannerPage> createState() => _QRScannerPageState();
+  State<QRScannerPage> createState() => QRScannerPageState();
 }
 
-class _QRScannerPageState extends State<QRScannerPage> {
+class QRScannerPageState extends State<QRScannerPage> {
   final _eventIdController = TextEditingController();
 
   Map<String, dynamic>? _eventData;
@@ -21,7 +21,7 @@ class _QRScannerPageState extends State<QRScannerPage> {
   Future<void> _loadEventData() async {
     final input = _eventIdController.text.trim();
     if (input.isEmpty || int.tryParse(input) == null) {
-      _showMessage("Please enter a valid numeric Event ID.");
+      showMessage("Please enter a valid numeric Event ID.");
       return;
     }
 
@@ -41,7 +41,7 @@ class _QRScannerPageState extends State<QRScannerPage> {
           .get();
 
       if (eventQuery.docs.isEmpty) {
-        _showMessage("Event ID not found.");
+        showMessage("Event ID not found.");
         setState(() {
           _eventData = null;
         });
@@ -49,16 +49,16 @@ class _QRScannerPageState extends State<QRScannerPage> {
         setState(() {
           _eventData = eventQuery.docs.first.data();
         });
-        _showMessage("Event loaded! You can now scan QR codes.");
+        showMessage("Event loaded! You can now scan QR codes.");
       }
     } catch (e) {
-      _showMessage("Failed to load event. Try again.");
+      showMessage("Failed to load event. Try again.");
     } finally {
       setState(() => _isLoadingEvent = false);
     }
   }
 
-  Future<void> _handleQRScan(String rawData) async {
+  Future<void> handleQRScan(String rawData) async {
     if (_isProcessingScan || _eventData == null) return;
     _isProcessingScan = true;
 
@@ -71,7 +71,7 @@ class _QRScannerPageState extends State<QRScannerPage> {
       final isRecent = (now - timestamp) <= 60000; // 60 seconds
 
       if (!isRecent || uid == null || uid is! String || uid.isEmpty) {
-        _showMessage("Invalid or expired QR code");
+        showMessage("Invalid or expired QR code");
         return;
       }
 
@@ -87,7 +87,7 @@ class _QRScannerPageState extends State<QRScannerPage> {
 
       if (participationQuery.docs.isNotEmpty) {
         // Already participated in this event
-        _showMessage("This QR code has already been scanned for this event.");
+        showMessage("This QR code has already been scanned for this event.");
         return;
       }
 
@@ -109,19 +109,21 @@ class _QRScannerPageState extends State<QRScannerPage> {
       await Future.delayed(const Duration(seconds: 2));
       setState(() => _showSuccess = false);
 
-      _showMessage("Points added and participation recorded!");
+      showMessage("Points added and participation recorded!");
     } catch (e) {
-      _showMessage("Failed to process QR code");
+      showMessage("Failed to process QR code");
     } finally {
       await Future.delayed(const Duration(seconds: 2));
       _isProcessingScan = false;
     }
   }
 
-  void _showMessage(String msg) {
+  bool showMessage(String msg) {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+      return true;
     }
+    return false;
   }
 
   @override
@@ -228,7 +230,7 @@ class _QRScannerPageState extends State<QRScannerPage> {
                               for (final barcode in barcodes) {
                                 final raw = barcode.rawValue;
                                 if (raw != null) {
-                                  _handleQRScan(raw);
+                                  handleQRScan(raw);
                                   break;
                                 }
                               }

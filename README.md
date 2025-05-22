@@ -587,6 +587,26 @@ In this sprint, we focused on developing the "Daily Activities" form, allowing u
 
 ### Sprint 3
 
+#### Sprint retrospective
+
+- **What went well:**
+  - Clear Communication: Team collaboration was productive, with effective decision-making.
+  - Clear ideias about the decisions in making 
+  - We successfully defined the app's core features, ensuring a focused development approach.
+
+- **What could be improved:**
+  - Have better communication between teammates in terms of app updates: have more team meetings.
+
+
+- **what didn't work out so well:**
+  - Misunderstandings in Task Execution: Merge conflicts between branches.
+  - Make it easier to give structured feedback on app updates. Currently, feedback is given in a
+  unstructured and disorganized manner.
+
+#### Hapiness Meters
+
+![alt text](hapiness_meters/HapinessMeter_sprint1.png)
+
 ### Sprint 4
 
 ### Final Release

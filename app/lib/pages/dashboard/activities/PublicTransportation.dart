@@ -9,10 +9,10 @@ class PublicTransportation extends StatefulWidget {
   const PublicTransportation({super.key});
 
   @override
-  State<PublicTransportation> createState() => _PublicTransportationState();
+  State<PublicTransportation> createState() => PublicTransportationState();
 }
 
-class _PublicTransportationState extends State<PublicTransportation> {
+class PublicTransportationState extends State<PublicTransportation> {
   String? selectedType;
   final TextEditingController distanceController = TextEditingController();
   bool _isLoading = false;

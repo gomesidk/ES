@@ -15,7 +15,7 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> with RouteAware {
   late SharedPreferences prefs;
-  bool isLoading = true;
+  bool isLoading = false;
   bool showdaily = false;
   double CARBON = 0.0;
   String username = 'user';
@@ -143,6 +143,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
         return avg;
       }
 
+      //Todo: Change the get average line to include the 4 avlues of main (initial quizz) in the average. + 1 value per category (the value of main)
       // Extract emissions averages
       tr = getAverageFromEmissionField(results[2], 'transportation');
       hm = getAverageFromEmissionField(results[3], 'public-transportation');
