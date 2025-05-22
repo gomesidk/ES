@@ -56,9 +56,11 @@ class _LeaderboardPageState extends State<Leaderboard> {
                 child: FutureBuilder<QuerySnapshot>(
                   future: FirebaseFirestore.instance
                       .collection('users')
+                      .where('carbon_score', isNotEqualTo: 0)
                       .orderBy('carbon_score', descending: false)
                       .limit(10)
                       .get(),
+
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const Center(
