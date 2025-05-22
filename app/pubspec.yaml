@@ -73,6 +73,9 @@ dependencies:
   qr_flutter: ^4.1.0
   mobile_scanner: ^3.4.1
 
+  #SplashScreen animations:
+  animated_splash_screen: ^1.3.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -109,6 +112,7 @@ flutter:
     - assets/images/info.png
     - assets/images/version.png
     - assets/images/logo.png
+    - assets/unigreensplashscreen.gif
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
