@@ -140,10 +140,12 @@ class _PrizesState extends State<Prizes> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const Text(
-          'Prizes',
+          'UNI GREEN',
           style: TextStyle(
             color: Colors.greenAccent,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
+
           ),
         ),
         iconTheme: const IconThemeData(color: Colors.greenAccent),
@@ -162,41 +164,62 @@ class _PrizesState extends State<Prizes> {
             ],
           ),
         ),
-        child: StreamBuilder<QuerySnapshot>(
-          stream: _firestore.collection('rewards').snapshots(),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(child: CircularProgressIndicator(color: Colors.greenAccent));
-            }
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Your Available Rewards',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Expanded(
+                child: StreamBuilder<QuerySnapshot>(
+                  stream: _firestore.collection('rewards').snapshots(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(
+                          child: CircularProgressIndicator(color: Colors.greenAccent));
+                    }
 
-            if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-              return const Center(child: Text('No prizes available.', style: TextStyle(color: Colors.white)));
-            }
+                    if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                      return const Center(
+                          child: Text('No prizes available.',
+                              style: TextStyle(color: Colors.white)));
+                    }
 
-            return ListView(
-              padding: const EdgeInsets.all(16),
-              children: snapshot.data!.docs.map((doc) {
-                final data = doc.data() as Map<String, dynamic>;
-                final prizeId = data['id'] ?? doc.id;
-                final title = data['name'] ?? 'Unnamed';
-                final pointsNeeded = data['points'] ?? 0;
+                    return ListView(
+                      children: snapshot.data!.docs.map((doc) {
+                        final data = doc.data() as Map<String, dynamic>;
+                        final prizeId = data['id'] ?? doc.id;
+                        final title = data['name'] ?? 'Unnamed';
+                        final pointsNeeded = data['points'] ?? 0;
 
-                return Column(
-                  children: [
-                    PrizeWidget(
-                      prizeName: title,
-                      pointsNeeded: pointsNeeded,
-                      currentPoints: points,
-                      onClaim: (prizeName, _) {
-                        userRedeemsPrize(prizeId, pointsNeeded); // << pass correct ID here
-                      },
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                );
-              }).toList(),
-            );
-          },
+                        return Column(
+                          children: [
+                            PrizeWidget(
+                              prizeName: title,
+                              pointsNeeded: pointsNeeded,
+                              currentPoints: points,
+                              onClaim: (prizeName, _) {
+                                userRedeemsPrize(prizeId, pointsNeeded);
+                              },
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                        );
+                      }).toList(),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

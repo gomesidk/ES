@@ -179,12 +179,12 @@ class TransportationState extends State<Transportation> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               const Text(
                 "Car Trip",
-                style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
               const Text(
                   "VEHICLE DETAILS",
                   style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),

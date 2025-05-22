@@ -141,9 +141,10 @@ class FlightsState extends State<Flights> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(height: 8),
               const Text(
                 "Flight",
-                style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
               const Text("FLIGHT DETAILS", style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),

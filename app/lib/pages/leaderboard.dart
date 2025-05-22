@@ -7,7 +7,6 @@ class Leaderboard extends StatefulWidget {
   @override
   State<Leaderboard> createState() => _LeaderboardPageState();
 }
-
 class _LeaderboardPageState extends State<Leaderboard> {
   @override
   Widget build(BuildContext context) {
@@ -17,9 +16,10 @@ class _LeaderboardPageState extends State<Leaderboard> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const Text(
-          'Leaderboard',
+          'UNI GREEN',
           style: TextStyle(
             color: Colors.greenAccent,
+            fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -40,88 +40,115 @@ class _LeaderboardPageState extends State<Leaderboard> {
         ),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
-          child: FutureBuilder<QuerySnapshot>(
-            future: FirebaseFirestore.instance
-                .collection('users')
-                .orderBy('carbon_score', descending: false) // Less is better
-                .limit(10)
-                .get(),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(child: CircularProgressIndicator(color: Colors.greenAccent,));
-              }
-
-              if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                return Center(
-                  child: Text(
-                    'No data found',
-                    style: TextStyle(color: Theme.of(context).colorScheme.primary),
-                  ),
-                );
-              }
-
-              final users = snapshot.data!.docs;
-
-              return ListView.separated(
-                itemCount: users.length,
-                separatorBuilder: (context, index) => const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  final user = users[index];
-                  final name = user['display_name'] ?? 'User';
-                  final score = user['carbon_score']?.toDouble() ?? 0.0;
-
-                  return Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.surface,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 4,
-                          spreadRadius: 2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Leaderboard',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Expanded(
+                child: FutureBuilder<QuerySnapshot>(
+                  future: FirebaseFirestore.instance
+                      .collection('users')
+                      .orderBy('carbon_score', descending: false)
+                      .limit(10)
+                      .get(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: Colors.greenAccent,
                         ),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        Text(
-                          "#${index + 1}",
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                            color: Colors.green,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Icon(Icons.person, color: Theme.of(context).colorScheme.primary),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            name,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          "${score.toStringAsFixed(1)} Kg CO₂",
+                      );
+                    }
+
+                    if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                      return Center(
+                        child: Text(
+                          'No data found',
                           style: TextStyle(
-                            fontSize: 14,
-                            color: Theme.of(context).colorScheme.primary.withOpacity(0.5),
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                         ),
-                      ],
-                    ),
-                  );
-                },
-              );
-            },
+                      );
+                    }
+
+                    final users = snapshot.data!.docs;
+
+                    return ListView.separated(
+                      itemCount: users.length,
+                      separatorBuilder: (context, index) =>
+                      const SizedBox(height: 12),
+                      itemBuilder: (context, index) {
+                        final user = users[index];
+                        final name = user['display_name'] ?? 'User';
+                        final score =
+                            user['carbon_score']?.toDouble() ?? 0.0;
+
+                        return Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.05),
+                                blurRadius: 4,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
+                              Text(
+                                "#${index + 1}",
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                  color: Colors.green,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Icon(Icons.person,
+                                  color: Theme.of(context).colorScheme.primary),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  name,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                "${score.toStringAsFixed(1)} Kg CO₂",
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .primary
+                                      .withOpacity(0.5),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 }
-
