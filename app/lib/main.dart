@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_background/flutter_background.dart';
 import 'auth/login.dart';
 import 'home.dart';
+import 'package:animated_splash_screen/animated_splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,9 +34,9 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
       ],
-      child: MyApp(),
+      child: const MyApp(),
     ),
   );
 }
@@ -51,7 +52,7 @@ Future<void> startBackgroundTask() async {
 final navigatorKey = GlobalKey<NavigatorState>();
 
 class MyApp extends StatelessWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +61,15 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: Utils.messengerKey,
       theme: Provider.of<ThemeProvider>(context).themeData,
-      home: const AuthStreamBuilder(),
+      home: AnimatedSplashScreen(
+        splash: 'assets/unigreensplashscreen.gif',
+        splashIconSize: 2000.0,
+        nextScreen: const AuthStreamBuilder(),
+        backgroundColor: Colors.black,
+        duration: 3000,
+        splashTransition: SplashTransition.fadeTransition,
+        centered: true,
+      ),
     );
   }
 }
@@ -78,7 +87,7 @@ class AuthStreamBuilder extends StatelessWidget {
         } else if (snapshot.hasData) {
           return const Home();
         } else if (snapshot.hasError) {
-          return const Center(child: Text('Error'));
+          return const Scaffold(body: Center(child: Text('Error')));
         } else {
           return const LoginPage();
         }

@@ -21,10 +21,10 @@ class _DashboardState extends State<Dashboard> with RouteAware {
   String username = 'user';
 
   double tr = 0, dt = 0, hm = 0, cs = 0;
-  late int tr_max = 62;
-  late int dt_max = 35;
-  late int hm_max = 33;
-  late int st_max = 40;
+  double get tr_max => (CARBON > 0) ? (tr / CARBON).clamp(0.0, 1.0) : 0.0;
+  double get dt_max => (CARBON > 0) ? (dt / CARBON).clamp(0.0, 1.0) : 0.0;
+  double get hm_max => (CARBON > 0) ? (hm / CARBON).clamp(0.0, 1.0) : 0.0;
+  double get st_max => (CARBON > 0) ? (cs / CARBON).clamp(0.0, 1.0) : 0.0;
 
 
   void _checkWelcomeDialog() {
@@ -107,9 +107,9 @@ class _DashboardState extends State<Dashboard> with RouteAware {
         userDocRef.get(), // 0
         quizDocRef.get(), // 1
         activitiesCollection.doc('transportation').get(),         // 2 -> tr
-        activitiesCollection.doc('public-transportation').get(),            // 3 -> hm
-        activitiesCollection.doc('food').get(),            // 4 -> dt
-        activitiesCollection.doc('flights').get(),     // 5 -> cs
+        activitiesCollection.doc('public-transportation').get(),  // 3 -> hm
+        activitiesCollection.doc('food').get(),                   // 4 -> dt
+        activitiesCollection.doc('flights').get(),                // 5 -> cs
       ]);
 
       double getAverageFromEmissionField(DocumentSnapshot doc, String label) {
@@ -143,33 +143,48 @@ class _DashboardState extends State<Dashboard> with RouteAware {
         return avg;
       }
 
-      // Declare as double
-      tr = getAverageFromEmissionField(results[2], 'transportation'); // flights
-      hm = getAverageFromEmissionField(results[3], 'home');    // home
-      dt = getAverageFromEmissionField(results[4], 'food');    // diet
-      cs = getAverageFromEmissionField(results[5], 'flights'); // consumption
+      // Extract emissions averages
+      tr = getAverageFromEmissionField(results[2], 'transportation');
+      hm = getAverageFromEmissionField(results[3], 'public-transportation');
+      dt = getAverageFromEmissionField(results[4], 'food');
+      cs = getAverageFromEmissionField(results[5], 'flights');
 
-      // Compute overall average (carbon score)
+
+      // Compute average carbon score from non-zero values
       final validEmissions = [tr, hm, dt, cs].where((v) => v > 0).toList();
       final averageCarbon = validEmissions.isEmpty
           ? 0.0
-          : double.parse((validEmissions.reduce((a, b) => a + b) / validEmissions.length).toStringAsFixed(2));
+          : double.parse(
+          (validEmissions.reduce((a, b) => a + b) / validEmissions.length)
+              .toStringAsFixed(2));
 
-      // Update carbon_score
+      // Update carbon_score in Firestore
       await userDocRef.set({'carbon_score': averageCarbon}, SetOptions(merge: true));
 
-      // Count completed categories
+      // Count how many categories have non-zero emission values
       int completed = 0;
-      if (tr != 0) completed++;
-      if (cs != 0) completed++;
-      if (dt != 0) completed++;
-      if (hm != 0) completed++;
+      if (tr > 0) completed++;
+      if (cs > 0) completed++;
+      if (dt > 0) completed++;
+      if (hm > 0) completed++;
 
       setState(() {
         CARBON = averageCarbon;
         progress = completed / 4.0;
         isLoading = false;
       });
+
+      final sumEmissions = tr + hm + dt + cs;
+
+      if (sumEmissions > 0) {
+        tr = double.parse((tr / sumEmissions).toStringAsFixed(2));
+        hm = double.parse((hm / sumEmissions).toStringAsFixed(2));
+        dt = double.parse((dt / sumEmissions).toStringAsFixed(2));
+        cs = double.parse((cs / sumEmissions).toStringAsFixed(2));
+      } else {
+        print("Sum of emissions is zero, cannot normalize.");
+      }
+
     } catch (e) {
       print("Error loading carbon data: $e");
       setState(() {
@@ -357,10 +372,10 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          activityRow(Icons.directions_car, tr.toDouble(), tr_max),  // Convert int to double
-                          activityRow(Icons.home, hm.toDouble(), hm_max),  // Convert int to double
-                          activityRow(Icons.shopping_cart, dt.toDouble(), dt_max),  // Convert int to double
-                          activityRow(Icons.bolt, cs.toDouble(), st_max),  // Convert int to double
+                          activityRow(Icons.directions_car, tr),  // Convert int to double
+                          activityRow(Icons.home, hm),  // Convert int to double
+                          activityRow(Icons.shopping_cart, dt),  // Convert int to double
+                          activityRow(Icons.bolt, cs),  // Convert int to double
                         ],
                       ),
                     ),
@@ -457,7 +472,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
   }
 
 
-  Widget activityRow(IconData icon, double progress, int max) {
+  Widget activityRow(IconData icon, double progress) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6.0),
       child: Row(
@@ -468,7 +483,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(6),
               child: LinearProgressIndicator(
-                value: progress/max, // Pass the progress value (between 0.0 and 1.0)
+                value: progress,
                 backgroundColor: Colors.grey[300], // Color for the background of the progress bar
                 valueColor: const AlwaysStoppedAnimation<Color>(Colors.green), // Color for the filled part of the progress bar
                 minHeight: 12, // Height of the progress bar
