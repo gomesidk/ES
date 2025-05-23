@@ -587,21 +587,41 @@ In this sprint, we focused on developing the "Daily Activities" form, allowing u
 
 ### Sprint 3
 
+Beginning
+![alt text](sprint_prints/sprint3_begin1.png)
+![alt text](sprint_prints/sprint3_begin2.png)
+![alt text](sprint_prints/sprint3_begin3.png)
+
+
+End
+![alt text](sprint_prints/sprint3_end1.png)
+![alt text](sprint_prints/sprint3_end2.png)
+![alt text](sprint_prints/sprint3_end3.png)
+
+
+#### Sprint review
+
+In this sprint, we implemented dynamic event logic triggered by QR codes, improved the carbon score calculation, and enabled background geolocation. We also made the rewards display functional, enhanced the user profile features, and fixed navigation and authentication issues for a smoother, more interactive user experience.
+
 #### Sprint retrospective
 
-- **What went well:**
-  - Clear Communication: Team collaboration was productive, with effective decision-making.
-  - Clear ideias about the decisions in making 
-  - We successfully defined the app's core features, ensuring a focused development approach.
+### What went well
+- The team worked well together, especially on tricky features like QR code events and background location.  
+- We made clear decisions about the app’s main features, which helped keep the work focused.
 
-- **What could be improved:**
-  - Have better communication between teammates in terms of app updates: have more team meetings.
+### What could be improved
+- We should improve how we test new features before merging, to catch bugs earlier.  
+- Some ideas, especially related to design, were not always written down, which caused misunderstandings. Documenting these would help avoid confusion.  
+- Feedback should be more organized so everyone knows what needs to be fixed or improved.
 
+### What didn’t work out so well
+- Merge conflicts caused delays when combining code from different team members.  
+- Feedback on app updates was sometimes unclear and hard to follow.
 
-- **what didn't work out so well:**
-  - Misunderstandings in Task Execution: Merge conflicts between branches.
-  - Make it easier to give structured feedback on app updates. Currently, feedback is given in a
-  unstructured and disorganized manner.
+### Actions to take in the next sprint (if any)
+- Use a simple form or a dedicated chat to collect feedback in an organized way.  
+- Set clear rules for working with code branches to avoid conflicts and make merging easier.  
+- Make sure to write down important ideas and design decisions to keep everyone aligned.
 
 #### Hapiness Meters
 
