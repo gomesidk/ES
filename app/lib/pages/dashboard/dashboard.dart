@@ -342,14 +342,44 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  "Your Impact So Far",
-                                  style: TextStyle(
-                                    color: Colors.green,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    const Text(
+                                      "Your Impact So Far",
+                                      style: TextStyle(
+                                        color: Colors.green,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    IconButton(
+                                      icon: const Icon(Icons.info_outline, color: Colors.green),
+                                      onPressed: () {
+                                        showDialog(
+                                          context: context,
+                                          builder: (context) => AlertDialog(
+                                            title: const Text('Como é calculada a sua pegada de carbono?'),
+                                            content: const Text(
+                                              'A sua pegada de carbono (em kg de CO₂) é calculada com base nos valores das suas atividades diárias em 4 categorias:\n\n'
+                                                  '• Transporte\n• Habitação\n• Dieta\n• Consumo\n\n'
+                                                  'Cada barra representa a percentagem da sua emissão total proveniente dessa categoria. '
+                                                  'Só são consideradas categorias com emissões registadas.\n\n'
+                                                  'A média total é usada como base e cada valor é normalizado em relação ao total.',
+                                            ),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(context),
+                                                child: const Text('Fechar'),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ],
                                 ),
+
                                 const SizedBox(height: 12),
                                 Text(
                                   (CARBON.toString()), // Convert CARBON to a String if it's not null
