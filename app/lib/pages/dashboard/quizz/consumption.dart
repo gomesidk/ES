@@ -49,15 +49,6 @@ class consumptionState extends State<ConsumptionQuiz> {
       },
     ),
     Question(
-      question: 'How do you handle broken or damaged products in your home (electronics, furniture, etc.)?',
-      choices: {
-        'I try to repair or reuse them': 50,  // Positive impact
-        'I take them for professional repairs': 100,
-        'I throw them away and buy new ones': 400,
-        'I’ve never had a problem with this': 200,
-      },
-    ),
-    Question(
       question: 'How often do you buy new electronic products?',
       choices: {
         'Once a year or less': 150,
