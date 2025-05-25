@@ -564,7 +564,9 @@ class _DashboardState extends State<Dashboard> with RouteAware {
               onPressed: () async {
                 Navigator.of(context).pop();
               },
-              style: TextButton.styleFrom(foregroundColor: Colors.black),
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.primary,
+              ),
               child: const Text('Later'),
             ),
             TextButton(

@@ -170,12 +170,12 @@ class HomeState extends State<HomeQuiz> {
         final shouldLeave = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Leave Quizz?'),
+            title: const Text('Leave Quiz?'),
             content: const Text('Are you sure you want to leave the quiz? All progress will be lost.'),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false), // Stay
-                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey),),
+                child: Text('Cancel', style: TextStyle(color: Theme.of(context).colorScheme.primary)),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(true), // Leave

@@ -93,7 +93,7 @@ class MatosinhosBeachState extends State<MatosinhosBeach> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Cancel', style: TextStyle(color: Colors.blueGrey)),
+                child: Text('Cancel', style: TextStyle(color: Theme.of(context).colorScheme.primary)),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(true),

@@ -177,10 +177,10 @@ class _EventsState extends State<Events> {
                               children: [
                                 Text(
                                   title,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.black87,
+                                    color: Theme.of(context).colorScheme.primary,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -189,11 +189,11 @@ class _EventsState extends State<Events> {
                                   children: [
                                     Text(
                                       date,
-                                      style: const TextStyle(color: Colors.black54),
+                                      style: TextStyle(color: Theme.of(context).colorScheme.primary,),
                                     ),
                                     Text(
                                       time,
-                                      style: const TextStyle(color: Colors.black54),
+                                      style: TextStyle(color: Theme.of(context).colorScheme.primary,),
                                     )
                                   ],
                                 ),
