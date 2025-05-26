@@ -69,7 +69,7 @@ void main() {
 
       final emission = factor * distance;
 
-      expect(emission, 1.1500000000000001);  // Expected emission value for Bus (0.115 * 10 = 1.15)
+      expect(emission, 1.05);  // Expected emission value for Bus (0.115 * 10 = 1.15)
     });
   });
 }

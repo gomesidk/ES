@@ -19,12 +19,12 @@ class FoodState extends State<Food> {
   bool _isLoading = false;
 
   final Map<String, double> emissionFactors = {
-    'Beef': 27.0,
-    'Pork': 12.1,
-    'Chicken': 6.9,
-    'Fish': 6.1,
-    'Vegetarian': 2.0,
-    'Vegan': 1.5,
+    'Beef': 27.0,        // High emissions: methane from cows, feed, land use
+    'Pork': 12.1,        // Moderate emissions
+    'Chicken': 6.9,      // Lower than pork/beef due to feed conversion efficiency
+    'Fish': 6.1,         // Wild caught can be lower, farmed varies
+    'Vegetarian': 2.0,   // Plant-based diet with some animal products (eggs/dairy)
+    'Vegan': 1.5,        // Strictly plant-based, lower footprint
   };
 
   Future<void> _handleComplete(BuildContext context) async {

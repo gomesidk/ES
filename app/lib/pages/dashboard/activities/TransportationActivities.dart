@@ -24,24 +24,25 @@ class TransportationState extends State<Transportation> {
 
 
   static const Map<String, double> emissionFactorsVehicleType = {
-    'Small': 0.115,
-    'Medium': 0.181,
-    'Large car/SUV': 0.311,
-    'Eletric vehicle': 0.1
+    'Small': 0.12,           // small cars
+    'Medium': 0.18,          // mid-size cars
+    'Large car/SUV': 0.25,   // SUVs and large cars
+    'Electric vehicle': 0.04 // assuming mostly clean electricity
   };
 
   static const Map<String, double> emissionFactorsFuelType = {
-    'Petrol': 0.115,
-    'Diesel': 0.181,
-    'Hybrid': 0.311,
-    'Eletric': 0.1
+    'Petrol': 1.0,           // petrol factor multiplier
+    'Diesel': 0.9,           // diesel factor multiplier, often slightly lower
+    'Hybrid': 0.5,           // hybrid assumed lower emissions
+    'Electric': 0.1          // very low, depends on electricity source
   };
 
   static const Map<String, double> emissionFactorsTripType = {
-    'Urban': 0.115,
-    'Highway': 0.181,
-    'Mixed': 0.311,
+    'Urban': 1.2,            // urban trips often less efficient (stop/start)
+    'Highway': 0.8,          // highway driving more efficient
+    'Mixed': 1.0,
   };
+
 
 
   Future<void> _handleComplete(BuildContext context) async {
@@ -77,7 +78,13 @@ class TransportationState extends State<Transportation> {
       final vehicleTypeEmission = emissionFactorsVehicleType[vehicleType] ?? 0;
       final fuelTypeEmission = emissionFactorsFuelType[fuelType] ?? 0;
       final tripTypeEmission = emissionFactorsTripType[tripType] ?? 0;
-      final emission = (fuelEfficiency * vehicleTypeEmission) * (fuelTypeEmission + tripTypeEmission);
+
+      final emission = (vehicleTypeEmission ?? 0)  // E_v
+          * (fuelTypeEmission ?? 1)                  // M_f
+          * (tripTypeEmission ?? 1)                  // M_t
+          * distance                                                  // D
+          / passengers;                                              // P
+
 
       final firebaseInstance = FirebaseFirestore.instance;
       final user = FirebaseAuth.instance.currentUser;

@@ -18,10 +18,10 @@ class PublicTransportationState extends State<PublicTransportation> {
   bool _isLoading = false;
 
   static const Map<String, double> emissionFactors = {
-    'Bus': 0.115,
-    'Train': 0.181,
-    'Subway/Metro': 0.311,
-    'Tram': 0.1,
+    'Bus': 0.105,           // Diesel or gas buses average
+    'Train': 0.041,         // Electric or diesel trains, lower per passenger
+    'Subway/Metro': 0.065,  // Urban electric metros
+    'Tram': 0.060,          // Light rail/tram emissions
   };
 
   Future<void> _handleSubmit(BuildContext context) async {
