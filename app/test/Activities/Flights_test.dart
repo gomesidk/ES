@@ -71,7 +71,7 @@ void main() {
 
       final emission = factor * distance;
 
-      expect(emission, 115.0);  // Expected emission value for Economical flight type
+      expect(emission, 120.0);  // Expected emission value for Economical flight type
     });
   });
 }

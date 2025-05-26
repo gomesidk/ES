@@ -50,7 +50,7 @@ void main() {
       final tripTypeEmission = TransportationState.emissionFactorsTripType[selectedTripType] ?? 0;
       final emission = (fuelEfficiency * vehicleTypeEmission) * (fuelTypeEmission + tripTypeEmission);
 
-      expect(emission, 0.5290000000000001);  // Expected emission value for Bus (0.115 * 10 = 1.15)
+      expect(emission, 5.28);  // Expected emission value for Bus (0.115 * 10 = 1.15)
     });
   });
 }

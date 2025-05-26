@@ -19,9 +19,10 @@ class FlightsState extends State<Flights> {
   bool _isLoading = false;
 
   final Map<String, double> emissionFactors = {
-    'Economical': 0.115,
-    'First class': 0.181,
-    'Private airplane': 0.311,
+    'Economical': 0.12,        // 0.12 kg CO2e/pkm — typical economy class average
+    'Business class': 0.30,    // ~2.5x economy, in range for business class
+    'First class': 0.40,       // higher end for first class
+    'Private jet': 1.50,       // typical private jet emission factor
   };
 
   Future<void> _handleCompleteFlight(BuildContext context) async {
