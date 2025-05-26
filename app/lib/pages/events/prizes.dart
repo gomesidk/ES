@@ -177,6 +177,15 @@ class _PrizesState extends State<Prizes> {
                   color: Colors.white,
                 ),
               ),
+              const SizedBox(height: 8),
+              Text(
+                'Your Points: $points',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.greenAccent,
+                ),
+              ),
               const SizedBox(height: 16),
               Expanded(
                 child: StreamBuilder<QuerySnapshot>(
