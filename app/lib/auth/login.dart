@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                             const Text(
                               "Sign in to your\naccount",
                               textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 30),
+                              style: TextStyle(fontSize: 30, color: Colors.black),
                             ),
                             SizedBox(height: 16,),
                             TextFormField(

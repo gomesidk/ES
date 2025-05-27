@@ -243,7 +243,7 @@ class _ProfileState extends State<Profile> {
                       ),
                       const SizedBox(height: 10),
                       const Divider(color: Colors.white),
-                      const SizedBox(height: 30),
+                      const SizedBox(height: 15),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: GestureDetector(
@@ -303,7 +303,7 @@ class _ProfileState extends State<Profile> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 30),
+                      const SizedBox(height: 15),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Container(
@@ -328,7 +328,7 @@ class _ProfileState extends State<Profile> {
                                 onTap: () {
                                   showDialog(
                                     context: context,
-                                    barrierDismissible: true, // permite fechar ao tocar fora
+                                    barrierDismissible: true,
                                     barrierColor: Colors.black54, // cor de fundo escura
                                     builder: (BuildContext context) {
                                       return const Dialog(

@@ -414,8 +414,8 @@ class _DashboardState extends State<Dashboard> with RouteAware {
                           ),
                           const SizedBox(height: 12),
                           activityRow(Icons.directions_car, tr),  // Convert int to double
-                          activityRow(Icons.fastfood, hm),  // Convert int to double
-                          activityRow(Icons.directions_bus, dt),  // Convert int to double
+                          activityRow(Icons.fastfood, dt),  // Convert int to double
+                          activityRow(Icons.directions_bus, hm),  // Convert int to double
                           activityRow(Icons.airplanemode_active, cs),  // Convert int to double
                         ],
                       ),
