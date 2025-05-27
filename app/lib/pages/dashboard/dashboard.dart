@@ -16,7 +16,7 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> with RouteAware {
   late SharedPreferences prefs;
   bool isLoading = false;
-  bool showdaily = false;
+  bool showdaily = true;
   double CARBON = 0.0;
   String username = 'user';
 
@@ -28,42 +28,34 @@ class _DashboardState extends State<Dashboard> with RouteAware {
 
       final route = ModalRoute.of(context);
       if (route != null && route.isCurrent) {
-        prefs = await SharedPreferences.getInstance();
-
         final user = FirebaseAuth.instance.currentUser;
         final userId = user?.uid;
 
-        bool allCategoriesCompleted = prefs.containsKey('transportation') &&
-            prefs.containsKey('home') &&
-            prefs.containsKey('consumption') &&
-            prefs.containsKey('diet');
+        if (userId == null) return;
 
-        bool firstTime = prefs.getBool('showdaily') ?? true;
+        // Fetch both user document and activities/main document
+        final userDocRef = FirebaseFirestore.instance.collection('users').doc(userId);
+        final activitiesDocRef = userDocRef.collection('activities').doc('main');
 
-        // Try to sync with Firestore
-        if (userId != null) {
-          final userDoc = await FirebaseFirestore.instance
-              .collection('users')
-              .doc(userId)
-              .get();
+        final userDoc = await userDocRef.get();
+        final activitiesDoc = await activitiesDocRef.get();
 
-          if (userDoc.exists && userDoc.data()?['showdaily'] != null) {
-            firstTime = userDoc['showdaily'];
-            await prefs.setBool('showdaily', firstTime); // keep local copy updated
-          }
-        }
+        // Determine if showdaily is true in user doc
+        bool firstTime = userDoc.data()?['showdaily'] ?? true;
+
+        // Determine if all required fields are completed in activities/main
+        final data = activitiesDoc.data();
+        bool allCategoriesCompleted = data != null &&
+            data.containsKey('transportation') &&
+            data.containsKey('home') &&
+            data.containsKey('consumption') &&
+            data.containsKey('diet');
 
         if (!allCategoriesCompleted && firstTime) {
           _showWelcomeDialog();
 
-          // Update only if still marked as first time
-          await prefs.setBool('showdaily', false);
-          if (userId != null) {
-            await FirebaseFirestore.instance
-                .collection('users')
-                .doc(userId)
-                .set({'showdaily': true}, SetOptions(merge: true));
-          }
+          // Update showdaily to false after showing the dialog
+          await userDocRef.set({'showdaily': false}, SetOptions(merge: true));
 
           setState(() {
             showdaily = true;
@@ -74,7 +66,7 @@ class _DashboardState extends State<Dashboard> with RouteAware {
           });
         }
       } else {
-        _checkWelcomeDialog(); // retry
+        _checkWelcomeDialog(); // Retry
       }
     });
   }

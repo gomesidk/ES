@@ -5,6 +5,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unigreen/auth/signup.dart';
 
+import '../home.dart';
 import '../main.dart';
 import '../utils.dart';
 import 'forgotpassword.dart';
@@ -26,26 +27,6 @@ class _LoginPageState extends State<LoginPage> {
   bool _isPasswordVisible = false;
 
   Future<User?> signInWithEmail() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (context) => const Center(child: CircularProgressIndicator())
-    );
-    try {
-      await prefs.clear();
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: _emailController.text.trim(),
-        password: _passwordController.text.trim(),
-      );
-    } on FirebaseAuthException catch (e) {
-      Utils.showSnackBar(e.message);
-    }
-    navigatorKey.currentState!.popUntil((route) => route.isFirst);
-    return null;
-  }
-
-  Future<User?> signInWithGoogle() async {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -53,30 +34,28 @@ class _LoginPageState extends State<LoginPage> {
     );
 
     try {
-      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
-      if (googleUser == null) {
-        // User canceled the sign-in
-        Navigator.of(context).pop();
-        return null;
-      }
-
-      final GoogleSignInAuthentication googleAuth = await googleUser
-          .authentication;
-      final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
+      // Sign in with Firebase Auth
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
       );
 
-      UserCredential userCredential = await FirebaseAuth.instance
-          .signInWithCredential(credential);
-      Navigator.of(context).pop();
-      return userCredential.user;
-    } on FirebaseAuthException catch (e) {
-      Navigator.of(context).pop();
-      return null;
-    } catch (e) {
-      Navigator.of(context).pop();
+      // Dismiss the loading dialog
+      if (context.mounted) Navigator.of(context).pop();
 
+      // Navigate to Home and remove all previous routes
+      if (context.mounted) {
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => const Home()),
+              (route) => false, // Remove all previous routes
+        );
+      }
+
+      return credential.user;
+
+    } on FirebaseAuthException catch (e) {
+      if (context.mounted) Navigator.of(context).pop(); // Remove dialog if error
+      Utils.showSnackBar(e.message);
       return null;
     }
   }
